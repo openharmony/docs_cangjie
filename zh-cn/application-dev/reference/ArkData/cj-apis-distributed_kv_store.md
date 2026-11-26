@@ -728,7 +728,7 @@ public func closeKVStore(appId: String, storeId: String): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|appId|String|是|-|应用的BundleName，不可为空且长度不大于256。|
+|appId|String|是|-|应用的BundleName，不可为空且长度范围为1-256字节（Byte）。|
 |storeId|String|是|-|要关闭的数据库唯一标识符，长度不大于[MAX_STORE_ID_LENGTH](#static-let-max_store_id_length)，且只能包含字母数字或下划线_。|
 
 **示例：**
@@ -766,7 +766,7 @@ public func deleteKVStore(appId: String, storeId: String): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|appId|String|是|-|应用的BundleName，不可为空且长度不大于256。|
+|appId|String|是|-|应用的BundleName，不可为空且长度范围为1-256字节（Byte）。|
 |storeId|String|是|-|要删除的数据库唯一标识符，长度不大于[MAX_STORE_ID_LENGTH](#static-let-max_store_id_length)，且只能包含字母数字或下划线_。|
 
 **异常：**
@@ -812,7 +812,7 @@ public func getAllKVStoreId(appId: String): Array<String>
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|appId|String|是|-|应用的BundleName，不可为空且长度不大于256。|
+|appId|String|是|-|应用的BundleName，不可为空且长度范围为1-256字节（Byte）。|
 
 **返回值：**
 

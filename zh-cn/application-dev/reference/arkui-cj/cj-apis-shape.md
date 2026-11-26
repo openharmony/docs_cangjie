@@ -60,7 +60,7 @@ public func height(height: ?Length): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|height|?[Length](./cj-common-types.md#interface-length)|是|-|图形高度。|
+|height|?[Length](./cj-common-types.md#interface-length)|是|-|图形高度。<br>单位：vp<br>取值为异常值时按照0vp处理。|
 
 ### func offset(?Length, ?Length)
 
@@ -116,7 +116,7 @@ public func width(width: ?Length): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|width|?[Length](./cj-common-types.md#interface-length)|是|-|图形宽度。|
+|width|?[Length](./cj-common-types.md#interface-length)|是|-|图形宽度。<br>单位：vp<br>取值为异常值时按照0vp处理。|
 
 ## class CircleShape
 
@@ -227,7 +227,7 @@ public init(commands!: ?ResourceStr = None)
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|commands|?[ResourceStr](./cj-common-types.md#interface-resourcestr)|否|None| **命名参数。** 路径的绘制指令。<br>初始值：""。<br>更多说明请参考commands支持的[绘制命令](./cj-graphic-drawing-path.md#func-commandsresourcestr)。|
+|commands|?[ResourceStr](./cj-common-types.md#interface-resourcestr)|否|None| **命名参数。** 路径的绘制指令。<br>初始值：""，此时不绘制路径。<br>更多说明请参考commands支持的[绘制命令](./cj-graphic-drawing-path.md#func-commandsresourcestr)。|
 
 ### init(?Length, ?Length, ?ResourceStr)
 
@@ -302,7 +302,7 @@ public func radius(value: ?Length): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形圆角半径。<br>初始值：0.vp。|
+|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形圆角半径。<br>初始值：0vp。<br>类型为number时取值范围是[0, +∞)，string时是[Length](./cj-common-types.md#interface-length)。<br>单位：vp<br>取值为异常值时按照0vp处理。|
 
 ### func radiusHeight(?Length)
 
@@ -320,7 +320,7 @@ public func radiusHeight(value: ?Length): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形垂直圆角半径。<br>初始值：0.vp。|
+|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形垂直圆角半径。<br>初始值：0vp。<br>类型为number时取值范围是[0, +∞)，string时是[Length](./cj-common-types.md#interface-length)。<br>单位：vp<br>取值为异常值时按照0vp处理。|
 
 ### func radiusWidth(?Length)
 
@@ -338,4 +338,4 @@ public func radiusWidth(value: ?Length): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形水平圆角半径。<br>初始值：0.vp。|
+|value|?[Length](./cj-common-types.md#interface-length)|是|-|矩形水平圆角半径。<br>初始值：0vp。<br>类型为number时取值范围是[0, +∞)，string时是[Length](./cj-common-types.md#interface-length)。<br>单位：vp<br>取值为异常值时按照0vp处理。|
