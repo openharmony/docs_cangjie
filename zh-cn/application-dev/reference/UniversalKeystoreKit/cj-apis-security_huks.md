@@ -127,7 +127,7 @@ public func anonAttestKeyItem(keyAlias: String, options: HuksOptions): Array<Str
   | :---- | :--- |
   | 201 | check permission failed. |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000004 | operating file failed. |
   | 12000005 | IPC communication failed. |
   | 12000006 | error occurred in crypto engine. |
@@ -282,7 +282,7 @@ public func exportKeyItem(keyAlias: String, _: HuksOptions): Bytes
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000004 | operating file failed. |
   | 12000005 | IPC communication failed. |
   | 12000006 | error occurred in crypto engine. |
@@ -358,7 +358,7 @@ public func finishSession(handle: HuksHandleId, options: HuksOptions, token!: By
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
@@ -431,7 +431,7 @@ public func generateKeyItem(keyAlias: String, options: HuksOptions): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
@@ -504,7 +504,7 @@ public func getKeyItemProperties(keyAlias: String, _: HuksOptions): Array<HuksPa
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000004 | operating file failed. |
   | 12000005 | IPC communication failed. |
   | 12000006 | error occurred in crypto engine. |
@@ -557,7 +557,7 @@ public func importKeyItem(keyAlias: String, options: HuksOptions): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
@@ -630,7 +630,7 @@ public func importWrappedKeyItem(keyAlias: String, wrappingKeyAlias: String, opt
   | :---- | :--- |
   | 201 | check permission failed. |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
@@ -709,7 +709,7 @@ public func initSession(keyAlias: String, options: HuksOptions): HuksSessionHand
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
@@ -736,14 +736,12 @@ try {
     let keyAlias = "KEY_ALIAS" // 密钥别名，在生成密钥时指定，在加密、解密和删除密钥时使用
     let options = HuksOptions(properties:
         [
-            HuksParam(HuksTag.HUKS_TAG_ALGORITHM, Uint32Value(HuksKeyAlg.HUKS_ALG_AES)),
-            HuksParam(HuksTag.HUKS_TAG_KEY_SIZE, Uint32Value(HuksKeySize.HUKS_AES_KEY_SIZE_128)),
-            HuksParam(
-                HuksTag.HUKS_TAG_PURPOSE,
-                Uint32Value(HuksKeyPurpose.HUKS_KEY_PURPOSE_ENCRYPT | HuksKeyPurpose.HUKS_KEY_PURPOSE_DECRYPT)
-            ),
-            HuksParam(HuksTag.HUKS_TAG_PADDING, Uint32Value(HuksKeyPadding.HUKS_PADDING_PKCS7)),
-            HuksParam(HuksTag.HUKS_TAG_BLOCK_MODE, Uint32Value(HuksCipherMode.HUKS_MODE_CBC))
+            HuksParam(HuksTag.HUKS_TAG_ALGORITHM, HuksParamValue.Uint32Value(HuksKeyAlg.HUKS_ALG_RSA)),
+            HuksParam(HuksTag.HUKS_TAG_KEY_SIZE, HuksParamValue.Uint32Value(HuksKeySize.HUKS_RSA_KEY_SIZE_2048)),
+            HuksParam(HuksTag.HUKS_TAG_PURPOSE, HuksParamValue.Uint32Value(HuksKeyPurpose.HUKS_KEY_PURPOSE_ENCRYPT)),
+            HuksParam(HuksTag.HUKS_TAG_PADDING, HuksParamValue.Uint32Value(HuksKeyPadding.HUKS_PADDING_PKCS1_V1_5)),
+            HuksParam(HuksTag.HUKS_TAG_DIGEST, HuksParamValue.Uint32Value(HuksKeyDigest.HUKS_DIGEST_SHA256)),
+            HuksParam(HuksTag.HUKS_TAG_BLOCK_MODE, HuksParamValue.Uint32Value(HuksCipherMode.HUKS_MODE_ECB))
         ]
     )
     generateKeyItem(keyAlias, options)
@@ -861,7 +859,7 @@ public func updateSession(handle: HuksHandleId, options: HuksOptions, token!: By
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 801 | api is not supported. |
-  | 12000001 | algorithm mode is not supported. |
+  | 12000001 | The feature or capability is not supported. |
   | 12000002 | algorithm param is missing. |
   | 12000003 | algorithm param is invalid. |
   | 12000004 | operating file failed. |
