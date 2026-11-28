@@ -12,6 +12,7 @@ The Navigation component is the root view container for route navigation, typica
 >
 > - When Navigation is nested within Navigation, the lifecycle of the inner Navigation does not synchronize with the outer Navigation or the lifecycle of [Full Modal](./cj-universal-attribute-bindcontentcover.md).
 > - When NavDestination has no main/subtitle set and no back button, the title bar is not displayed.
+> - You are not advised to use stack operations in [aboutToAppear](./cj-custom-component-lifecycle.md#func-abouttoappear), as the page has not yet finished building at this stage, which may lead to issues such as white screens or navigation failures.
 
 ## Import Module
 
@@ -95,7 +96,7 @@ public func hideTitleBar(hide: ?Bool, animated!: ?Bool = None): This
 public func navDestination(builder: ?(String, Any) -> Unit): This
 ```
 
-**Function:** Creates a NavDestination component. Uses the builder function to construct a NavDestination component based on the name. The builder must have only one root node.
+**Function:** Creates a NavDestination component. Uses the builder function to construct a NavDestination component based on the name. The builder must have only one root node. In the builder, a layer of custom components can wrap the NavDestination component. However, no attributes or events can be set for these custom components. Otherwise, only blank content is displayed.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
