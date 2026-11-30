@@ -117,7 +117,7 @@ ArkTS互操作库里的 `JSContext.requireArkModule` 接口可以加载ArkTS模�
 
 在通过 `requireArkModule` 加载模块后，可以调用模块导出的接口和读取导出的变量。各模块支持的方法列表可通过以下方式查询：
 
-- **系统模块**（@ohos.\*）：系统模块的接口列表可查阅仓颉API参考中对应Kit的接口文档，例如 `@ohos.hilog` 的接口说明（含 `info`、`debug`、`warn`、`error` 等方法）可参见[Hilog接口参考](../../../reference/PerformanceAnalysisKit/cj-apis-hilog.md)；仓颉API参考的总目录参见[仓颉API参考](../../../reference/README_zh.md)。
+- **系统模块**（@ohos.\*）：系统模块的接口列表可查阅仓颉API参考中对应Kit的接口文档，例如 `@ohos.hilog` 的接口说明（含 `info`、`debug`、`warn`、`error` 等方法）请参见[Hilog接口参考](../../../reference/PerformanceAnalysisKit/cj-apis-hilog.md)。
 - **工程内模块**（hap/har/hsp里的文件）：可查阅模块源码或其对应的.d.ts声明文件，其中声明了该模块导出的全部函数、变量及其参数类型。
 
 ## 通用调用流程
