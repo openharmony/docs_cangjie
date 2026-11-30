@@ -70,10 +70,6 @@ public init(byteLength: Int64)
 |:---|:---|:---|:---|:---|
 |byteLength|Int64|是|-|缓冲区的字节长度，取值范围为[0, 2147483647]。|
 
-**异常：**
-
-- IllegalArgumentException：byteLength为负数或超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -213,10 +209,6 @@ public init(values: Array<Float32>)
 |:---|:---|:---|:---|:---|
 |values|Array\<Float32>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -246,10 +238,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造Float32Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** Float32Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（4字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -281,10 +269,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -320,10 +304,6 @@ public operator func [](index: Int64): Float32
 |:---|:---|
 |Float32|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -353,10 +333,6 @@ public operator func [](index: Int64, value!: Float32): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|Float32|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -461,10 +437,6 @@ public init(values: Array<Int16>)
 |:---|:---|:---|:---|:---|
 |values|Array\<Int16>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -494,10 +466,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造Int16Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** Int16Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（2字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -529,10 +497,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -568,10 +532,6 @@ public operator func [](index: Int64): Int16
 |:---|:---|
 |Int16|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -601,10 +561,6 @@ public operator func [](index: Int64, value!: Int16): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|Int16|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -709,10 +665,6 @@ public init(values: Array<Int32>)
 |:---|:---|:---|:---|:---|
 |values|Array\<Int32>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -742,10 +694,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造Int32Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** Int32Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（4字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -777,10 +725,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -816,10 +760,6 @@ public operator func [](index: Int64): Int32
 |:---|:---|
 |Int32|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -849,10 +789,6 @@ public operator func [](index: Int64, value!: Int32): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|Int32|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -957,10 +893,6 @@ public init(values: Array<Int8>)
 |:---|:---|:---|:---|:---|
 |values|Array\<Int8>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -990,10 +922,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造Int8Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** Int8Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（1字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -1025,10 +953,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -1064,10 +988,6 @@ public operator func [](index: Int64): Int8
 |:---|:---|
 |Int8|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1097,10 +1017,6 @@ public operator func [](index: Int64, value!: Int8): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|Int8|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -1205,10 +1121,6 @@ public init(values: Array<UInt16>)
 |:---|:---|:---|:---|:---|
 |values|Array\<UInt16>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1238,10 +1150,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造UInt16Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** UInt16Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（2字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -1273,10 +1181,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -1312,10 +1216,6 @@ public operator func [](index: Int64): UInt16
 |:---|:---|
 |UInt16|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1345,10 +1245,6 @@ public operator func [](index: Int64, value!: UInt16): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|UInt16|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -1453,10 +1349,6 @@ public init(values: Array<UInt32>)
 |:---|:---|:---|:---|:---|
 |values|Array\<UInt32>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1486,10 +1378,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造UInt32Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** UInt32Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（4字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -1521,10 +1409,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -1560,10 +1444,6 @@ public operator func [](index: Int64): UInt32
 |:---|:---|
 |UInt32|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1593,10 +1473,6 @@ public operator func [](index: Int64, value!: UInt32): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|UInt32|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 
@@ -1701,10 +1577,6 @@ public init(values: Array<UInt8>)
 |:---|:---|:---|:---|:---|
 |values|Array\<UInt8>|是|-|元素值序列。|
 
-**异常：**
-
-- IllegalArgumentException：元素值序列对应的总字节数超过2147483647时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1734,10 +1606,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 |buffer|[ArrayBuffer](#class-arraybuffer)|是|-|用于构造UInt8Array的ArrayBuffer对象。|
 |byteOffset|Int64|否|0|**命名参数。** 缓冲区的字节偏移，从0开始。|
 |length|Int64|否|-1|**命名参数。** UInt8Array的元素个数。取-1时表示视图覆盖自字节偏移起的全部剩余字节；显式指定时元素总字节数不能超出剩余字节数。|
-
-**异常：**
-
-- IllegalArgumentException：byteOffset为负数、超出缓冲区范围或不是单个元素字节数（1字节）的整数倍时抛出；length为-1且自字节偏移起的剩余字节数不是单个元素字节数的整数倍时抛出；length为其他负数，或元素总字节数超出剩余字节数时抛出。
 
 **示例：**
 
@@ -1769,10 +1637,6 @@ public init(length: Int64)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |length|Int64|是|-|元素个数。|
-
-**异常：**
-
-- IllegalArgumentException：length为负数或超出该类型允许的最大元素个数时抛出。
 
 **示例：**
 
@@ -1808,10 +1672,6 @@ public operator func [](index: Int64): UInt8
 |:---|:---|
 |UInt8|返回的元素值。|
 
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
-
 **示例：**
 
 <!-- compile -->
@@ -1841,10 +1701,6 @@ public operator func [](index: Int64, value!: UInt8): Unit
 |:---|:---|:---|:---|:---|
 |index|Int64|是|-|元素索引。|
 |value|UInt8|是|-|**命名参数。** 待写入的元素值，通过下标赋值语句`array[0] = value`传入。|
-
-**异常：**
-
-- IllegalArgumentException：index为负数或大于等于元素个数时抛出。
 
 **示例：**
 

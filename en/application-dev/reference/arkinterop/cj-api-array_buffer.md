@@ -70,10 +70,6 @@ public init(byteLength: Int64)
 |:---|:---|:---|:---|:---|
 | byteLength | Int64 | Yes | - | Buffer size in bytes. The value ranges from 0 to 2147483647. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteLength is negative or exceeds 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -213,10 +209,6 @@ public init(values: Array<Float32>)
 |:---|:---|:---|:---|:---|
 | values | Array\<Float32> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -246,10 +238,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the Float32Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the Float32Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (4 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -281,10 +269,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -320,10 +304,6 @@ public operator func [](index: Int64): Float32
 |:---|:---|
 | Float32 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -353,10 +333,6 @@ public operator func [](index: Int64, value!: Float32): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | Float32 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -461,10 +437,6 @@ public init(values: Array<Int16>)
 |:---|:---|:---|:---|:---|
 | values | Array\<Int16> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -494,10 +466,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the Int16Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the Int16Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (2 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -529,10 +497,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -568,10 +532,6 @@ public operator func [](index: Int64): Int16
 |:---|:---|
 | Int16 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -601,10 +561,6 @@ public operator func [](index: Int64, value!: Int16): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | Int16 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -709,10 +665,6 @@ public init(values: Array<Int32>)
 |:---|:---|:---|:---|:---|
 | values | Array\<Int32> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -742,10 +694,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the Int32Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the Int32Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (4 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -777,10 +725,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -816,10 +760,6 @@ public operator func [](index: Int64): Int32
 |:---|:---|
 | Int32 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -849,10 +789,6 @@ public operator func [](index: Int64, value!: Int32): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | Int32 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -957,10 +893,6 @@ public init(values: Array<Int8>)
 |:---|:---|:---|:---|:---|
 | values | Array\<Int8> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -990,10 +922,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the Int8Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the Int8Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (1 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -1025,10 +953,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -1064,10 +988,6 @@ public operator func [](index: Int64): Int8
 |:---|:---|
 | Int8 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -1097,10 +1017,6 @@ public operator func [](index: Int64, value!: Int8): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | Int8 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -1205,10 +1121,6 @@ public init(values: Array<UInt16>)
 |:---|:---|:---|:---|:---|
 | values | Array\<UInt16> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -1238,10 +1150,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the UInt16Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the UInt16Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (2 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -1273,10 +1181,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -1312,10 +1216,6 @@ public operator func [](index: Int64): UInt16
 |:---|:---|
 | UInt16 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -1345,10 +1245,6 @@ public operator func [](index: Int64, value!: UInt16): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | UInt16 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -1453,10 +1349,6 @@ public init(values: Array<UInt32>)
 |:---|:---|:---|:---|:---|
 | values | Array\<UInt32> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -1486,10 +1378,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the UInt32Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the UInt32Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (4 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -1521,10 +1409,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -1560,10 +1444,6 @@ public operator func [](index: Int64): UInt32
 |:---|:---|
 | UInt32 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -1593,10 +1473,6 @@ public operator func [](index: Int64, value!: UInt32): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | UInt32 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
@@ -1701,10 +1577,6 @@ public init(values: Array<UInt8>)
 |:---|:---|:---|:---|:---|
 | values | Array\<UInt8> | Yes | - | Element values. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when the total bytes of the element values exceed 2147483647.
-
 **Example:**
 
 <!-- compile -->
@@ -1734,10 +1606,6 @@ public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
 | buffer | [ArrayBuffer](#class-arraybuffer) | Yes | - | ArrayBuffer object used to construct the UInt8Array. |
 | byteOffset | Int64 | No | 0 | **Named parameter.** Byte offset of the buffer, beginning at 0. |
 | length | Int64 | No | -1 | **Named parameter.** Length of the UInt8Array. The value -1 means the view covers the remaining bytes of the buffer starting from byteOffset; when explicitly specified, the total element bytes must not exceed the remaining bytes. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when byteOffset is negative, out of the buffer range, or not a multiple of the bytes per element (1 bytes); when length is -1 and the remaining bytes starting from byteOffset is not a multiple of the bytes per element; or when length is another negative value or the total element bytes exceed the remaining bytes.
 
 **Example:**
 
@@ -1769,10 +1637,6 @@ public init(length: Int64)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | length | Int64 | Yes | - | Number of elements. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when length is negative or exceeds the maximum number of elements allowed for this type.
 
 **Example:**
 
@@ -1808,10 +1672,6 @@ public operator func [](index: Int64): UInt8
 |:---|:---|
 | UInt8 | Element value returned. |
 
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
-
 **Example:**
 
 <!-- compile -->
@@ -1841,10 +1701,6 @@ public operator func [](index: Int64, value!: UInt8): Unit
 |:---|:---|:---|:---|:---|
 | index | Int64 | Yes | - | Element index. |
 | value | UInt8 | Yes | - | **Named parameter.** Element value to write, passed in through a subscript assignment statement such as `array[0] = value`. |
-
-**Exceptions:**
-
-- IllegalArgumentException: Thrown when index is negative or not less than the number of elements.
 
 **Example:**
 
