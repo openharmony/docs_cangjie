@@ -17,6 +17,10 @@
 
 - 会话切换控制。应用可以通过移除和添加输出流的方式，切换相机模式。如当前会话的输出流为拍照流，应用可以将拍照流移除，然后添加视频流作为输出流，即完成了拍照到录像的切换。
 
+> **说明：**
+>
+> 使用拍照功能时，会话中必须同时添加[预览流](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-previewoutput)和[拍照流](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-photooutput)。
+
 完成会话配置后，应用提交和开启会话，可以开始调用相机相关功能。
 
 ## 开发步骤

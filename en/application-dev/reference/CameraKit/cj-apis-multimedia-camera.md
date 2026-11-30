@@ -2995,6 +2995,10 @@ public func createPhotoOutput(profile!: ?Profile = None): PhotoOutput
 
 **Description:** Creates a photo output object.
 
+> **Note:**
+>
+> When using the photo capture function, you must create both a [preview stream](#class-previewoutput) and a [photo stream](#class-photooutput) and add both of them to the session.
+
 **System Capability:** SystemCapability.Multimedia.Camera.Core
 
 **Since:** 22
@@ -6521,6 +6525,10 @@ public class PhotoSession  Session & Flash & AutoExposure & Focus & Zoom & Color
 ```
 
 **Description:** A standard photo capture session class that provides operations for flash, exposure, focus, zoom, and color space management.
+
+> **Note:**
+>
+> When using the photo capture function, both a [preview stream](#class-previewoutput) and a [photo stream](#class-photooutput) must be added to the session.
 
 **System Capability:** SystemCapability.Multimedia.Camera.Core
 

@@ -17,6 +17,10 @@ Within a session, the following functionalities can be achieved:
 
 - Session switching control. Applications can switch camera modes by removing and adding output streams. For example, if the current session's output stream is for photo capture, the application can remove the photo capture stream and add a video stream as the output, thereby switching from photo capture to video recording.
 
+> **Note:**
+>
+> When using the photo capture function, both a [preview stream](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-previewoutput) and a [photo stream](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-photooutput) must be added to the session.
+
 After completing session configuration, the application can submit and start the session to begin invoking camera-related functions.
 
 ## Development Steps

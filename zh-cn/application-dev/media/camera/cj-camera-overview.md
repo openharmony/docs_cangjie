@@ -24,6 +24,10 @@
 
 - 配置相机的输出流，即将内容以预览流、拍照流或视频流输出。
 
+> **说明：**
+>
+> 使用拍照功能时，必须同时配置[预览流](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-previewoutput)和[拍照流](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-photooutput)。
+
 **图1** 相机工作流程
 
 ![Camera Workflow](./figures/camera-workflow.png)
