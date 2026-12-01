@@ -81,7 +81,7 @@ import kit.CangjieKit.*
 let buffer = ArrayBuffer(8)
 ```
 
-### func slice(Int64, Option<Int64>)
+### func slice(Int64, Option\<Int64>)
 
 ```cangjie
 public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
@@ -96,7 +96,7 @@ public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | begin | Int64 | Yes | - | Start byte index. If a negative number is passed in, it refers to the index of begin + arrayBuffer.byteLength; out-of-range values are truncated automatically. |
-| end | Option<Int64> | No | None | **Named parameter.** End byte index (exclusive). If a negative number is passed in, it refers to the index of end + arrayBuffer.byteLength; when omitted, it is the byte length of the original ArrayBuffer. |
+| end | Option\<Int64> | No | None | **Named parameter.** End byte index (exclusive). If a negative number is passed in, it refers to the index of end + arrayBuffer.byteLength; when omitted, it is the byte length of the original ArrayBuffer. |
 
 **Return Value:**
 
