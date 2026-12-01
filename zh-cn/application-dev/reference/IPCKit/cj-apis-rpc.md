@@ -2912,7 +2912,7 @@ public func writeByteArray(byteArray: Array<Int8>): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|byteArray|Array\<Int8>|是|-|要写入的字节数组。|
+|byteArray|Array\<Int8>|是|-|要写入的字节数组，数组不能为空。|
 
 **异常：**
 
@@ -3275,7 +3275,7 @@ public func writeInt(val: Int32): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|val|Int32|是|-|要写入的整数值。|
+|val|Int32|是|-|要写入的整数值。取值范围：[-2^31, 2^31-1]。|
 
 **异常：**
 
@@ -3320,7 +3320,7 @@ public func writeIntArray(intArray: Array<Int32>): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|intArray|Array\<Int32>|是|-|要写入的整数数组。|
+|intArray|Array\<Int32>|是|-|要写入的整数数组。数组元素的取值范围：[-2^31, 2^31-1]。|
 
 **异常：**
 
@@ -3410,7 +3410,7 @@ public func writeLong(val: Int64): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|val|Int64|是|-|要写入的长整数值。|
+|val|Int64|是|-|要写入的长整数值。取值范围：[-2^63, 2^63-1]。|
 
 **异常：**
 
@@ -3734,7 +3734,7 @@ public func writeShort(val: Int16): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|val|Int16|是|-|要写入的短整数值。|
+|val|Int16|是|-|要写入的短整数值。取值范围：[-2^15, 2^15-1]。|
 
 **异常：**
 
@@ -3779,7 +3779,7 @@ public func writeShortArray(shortArray: Array<Int16>): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|shortArray|Array\<Int16>|是|-|要写入的短整数数组。|
+|shortArray|Array\<Int16>|是|-|要写入的短整数数组。数组元素取值范围[-2^15, 2^15-1]。|
 
 **异常：**
 

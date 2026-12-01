@@ -105,8 +105,8 @@ public func shiftAppWindowFocus(sourceWindowId: Int32, targetWindowId: Int32): U
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|sourceWindowId|Int32|是|-|焦点转移的源窗口ID。|
-|targetWindowId|Int32|是|-|焦点转移的目标窗口ID。|
+|sourceWindowId|Int32|是|-|焦点转移的源窗口ID，必须是获焦状态，该参数应为大于0的整数。|
+|targetWindowId|Int32|是|-|焦点转移的目标窗口ID，该参数应为大于0的整数。|
 
 **异常：**
 
@@ -1134,8 +1134,8 @@ public func moveWindowTo(x: Int32, y: Int32): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|x|Int32|是|-|指示窗口的X坐标。|
-|y|Int32|是|-|指示窗口的Y坐标。|
+|x|Int32|是|-|指示窗口的X坐标，单位为px，值为正表示在原点右侧，值为负表示在原点左侧。|
+|y|Int32|是|-|指示窗口的Y坐标，单位为px，值为正表示在原点下方，值为负表示在原点上方。|
 
 **异常：**
 
@@ -1264,8 +1264,8 @@ public func resize(width: UInt32, height: UInt32): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|width|UInt32|是|-|指示窗口的宽度。|
-|height|UInt32|是|-|指示窗口的高度。|
+|width|UInt32|是|-|指示窗口的宽度，单位为px。|
+|height|UInt32|是|-|指示窗口的高度，单位为px。|
 
 **异常：**
 
@@ -1291,7 +1291,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|ratio|Float64|是|-|窗口除装饰外的宽高比。|
+|ratio|Float64|是|-|窗口除装饰外的宽高比。该参数为浮点数，受窗口最大最小尺寸限制，比例值下限为最小宽度/最大高度，上限为最大宽度/最小高度。|
 
 **异常：**
 
@@ -1372,7 +1372,7 @@ public func setWindowBrightness(brightness: Float32): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|brightness|Float32|是|-|指定的亮度值。|
+|brightness|Float32|是|-|指定的亮度值。取值范围为[0.0, 1.0]或-1.0，1.0表示最亮，-1.0表示恢复成设置窗口亮度前的系统控制中心亮度。|
 
 **异常：**
 
@@ -1424,7 +1424,7 @@ public func setWindowFocusable(isFocusable: Bool): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|isFocusable|Bool|是|-|如果为true则可获得焦点，如果为false则不可获得焦点。|
+|isFocusable|Bool|是|-|如果为true则可获得焦点，如果为false则不可获得焦点。设置为false时，该窗口不支持绑定输入法和接收键盘事件。|
 
 **异常：**
 

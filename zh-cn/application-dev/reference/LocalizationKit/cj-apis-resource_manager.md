@@ -659,7 +659,7 @@ public func getMediaBase64ByName(resName: String, density!: ?ScreenDensity = Non
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|resName|String|是|-|资源ID。|
+|resName|String|是|-|资源名称。|
 |density|?[ScreenDensity](#enum-screendensity)|否|None| **命名参数。** 资源获取需要的屏幕密度，0或缺省表示默认屏幕密度。|
 
 **返回值：**

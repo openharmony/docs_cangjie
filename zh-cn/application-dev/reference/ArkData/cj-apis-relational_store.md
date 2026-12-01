@@ -56,7 +56,7 @@ public func deleteRdbStore(context: UIAbilityContext, name: String): Unit
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |context|[UIAbilityContext](../AbilityKit/cj-apis-app-ability-ui_ability.md#class-uiabilitycontext)|是|-| 应用的上下文。|
-|name|String|是|-|数据库名称。|
+|name|String|是|-|数据库名称，不能为空字符串且不能包含路径分隔符/。|
 
 **异常：**
 
@@ -584,7 +584,7 @@ public func inValues(field: String, value: Array<RelationalStoreValueType>): Rdb
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|field|String|是|-|数据库表中的列名。|
+|field|String|是|-|数据库表中的列名，不能为空字符串。|
 |value|Array\<[RelationalStoreValueType](#enum-relationalstorevaluetype)>|是|-|以RelationalStoreValueType数组形式指定的要匹配的值。|
 
 **返回值：**
@@ -714,7 +714,7 @@ public func beginsWith(field: String, value: String): RdbPredicates
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|String|是|-|指示要与谓词匹配的值。|
+|value|String|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -805,7 +805,7 @@ public func contains(field: String, value: String): RdbPredicates
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|String|是|-|指示要与谓词匹配的值。|
+|value|String|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -932,7 +932,7 @@ public func endsWith(field: String, value: String): RdbPredicates
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|String|是|-|指示要与谓词匹配的值。|
+|value|String|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -977,7 +977,7 @@ public func equalTo(field: String, value: RelationalStoreValueType): RdbPredicat
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1022,7 +1022,7 @@ public func glob(field: String, value: String): RdbPredicates
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|String|是|-|指示要与谓词匹配的值。<br>支持通配符，*表示0个、1个或多个数字或字符，?表示1个数字或字符。|
+|value|String|是|-|指示要与谓词匹配的值，长度不超过1024字节。<br>支持通配符，*表示0个、1个或多个数字或字符，?表示1个数字或字符。|
 
 **返回值：**
 
@@ -1067,7 +1067,7 @@ public func greaterThan(field: String, value: RelationalStoreValueType): RdbPred
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1112,7 +1112,7 @@ public func greaterThanOrEqualTo(field: String, value: RelationalStoreValueType)
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1323,7 +1323,7 @@ public func lessThan(field: String, value: RelationalStoreValueType): RdbPredica
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1368,7 +1368,7 @@ public func lessThanOrEqualTo(field: String, value: RelationalStoreValueType): R
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1549,7 +1549,7 @@ public func notEqualTo(field: String, value: RelationalStoreValueType): RdbPredi
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |field|String|是|-|数据库表中的列名，不能为空字符串。|
-|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值。|
+|value|[RelationalStoreValueType](#enum-relationalstorevaluetype)|是|-|指示要与谓词匹配的值，长度不超过1024字节。|
 
 **返回值：**
 
@@ -1593,7 +1593,7 @@ public func notInValues(field: String, value: Array<RelationalStoreValueType>): 
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|field|String|是|-|数据库表中的列名。|
+|field|String|是|-|数据库表中的列名，不能为空字符串。|
 |value|Array\<[RelationalStoreValueType](#enum-relationalstorevaluetype)>|是|-|以RelationalStoreValueType数组形式指定的要匹配的值。|
 
 **返回值：**
@@ -2390,7 +2390,7 @@ public func off(event: String, interProcess: Bool, observer!: ?Callback0Argument
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|event|String|是|-|取消订阅事件名称。事件名称与on接口调用时订阅事件的名称一致。|
+|event|String|是|-|取消订阅事件名称，取值为'dataChange'，表示数据更改。事件名称与on接口调用时订阅事件的名称一致。|
 |interProcess|Bool|是|-|指定是进程间还是本进程取消订阅。<br/> true：进程间。<br/> false：本进程。|
 |observer|?[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|否|None|**命名参数。** 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。|
 
@@ -2450,7 +2450,7 @@ public func on(event: String, interProcess: Bool, observer: Callback0Argument): 
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|event|String|是|-|订阅事件名称，与emit接口触发事件时的名称一致。|
+|event|String|是|-|订阅事件名称，取值为'dataChange'，表示数据更改。与emit接口触发事件时的名称一致。|
 |interProcess|Bool|是|-|指定是进程间还是本进程订阅。<br/> true：进程间。<br/> false：本进程。|
 |observer|[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|是|-|回调函数对象。|
 
