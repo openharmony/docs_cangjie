@@ -31,7 +31,6 @@ API示例代码使用说明：
 
 ```cangjie
 public class ArrayBuffer {
-    public prop byteLength: Int64
     public init(byteLength: Int64)
 }
 ```
@@ -82,7 +81,7 @@ import kit.CangjieKit.*
 let buffer = ArrayBuffer(8)
 ```
 
-### func slice(Int64, ?Int64)
+### func slice(Int64, Option<Int64>)
 
 ```cangjie
 public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
@@ -97,7 +96,7 @@ public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |begin|Int64|是|-|起始字节索引。传入负数时表示begin + arrayBuffer.byteLength位置的索引；超出范围时自动截断。|
-|end|?Int64|否|None|**命名参数。** 结束字节索引（不含）。传入负数时表示end + arrayBuffer.byteLength位置的索引；缺省时为原ArrayBuffer的字节长度。|
+|end|Option<Int64>|否|None|**命名参数。** 结束字节索引（不含）。传入负数时表示end + arrayBuffer.byteLength位置的索引；缺省时为原ArrayBuffer的字节长度。|
 
 **返回值：**
 
@@ -123,10 +122,6 @@ let tail = buffer.slice(-2)
 
 ```cangjie
 public class Float32Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<Float32>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -351,10 +346,6 @@ array[0] = Float32(1.5)
 
 ```cangjie
 public class Int16Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<Int16>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -579,10 +570,6 @@ array[0] = 100i16
 
 ```cangjie
 public class Int32Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<Int32>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -807,10 +794,6 @@ array[0] = 100
 
 ```cangjie
 public class Int8Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<Int8>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -1035,10 +1018,6 @@ array[0] = 1i8
 
 ```cangjie
 public class UInt16Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<UInt16>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -1263,10 +1242,6 @@ array[0] = 100u16
 
 ```cangjie
 public class UInt32Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<UInt32>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
@@ -1491,10 +1466,6 @@ array[0] = 100u32
 
 ```cangjie
 public class UInt8Array {
-    public prop buffer: ArrayBuffer
-    public prop byteLength: Int64
-    public prop byteOffset: Int64
-    public prop length: Int64
     public init(values: Array<UInt8>)
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1)
     public init(length: Int64)
