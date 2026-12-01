@@ -81,7 +81,7 @@ import kit.CangjieKit.*
 let buffer = ArrayBuffer(8)
 ```
 
-### func slice(Int64, Option<Int64>)
+### func slice(Int64, Option\<Int64>)
 
 ```cangjie
 public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
@@ -96,7 +96,7 @@ public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |begin|Int64|是|-|起始字节索引。传入负数时表示begin + arrayBuffer.byteLength位置的索引；超出范围时自动截断。|
-|end|Option<Int64>|否|None|**命名参数。** 结束字节索引（不含）。传入负数时表示end + arrayBuffer.byteLength位置的索引；缺省时为原ArrayBuffer的字节长度。|
+|end|Option\<Int64>|否|None|**命名参数。** 结束字节索引（不含）。传入负数时表示end + arrayBuffer.byteLength位置的索引；缺省时为原ArrayBuffer的字节长度。|
 
 **返回值：**
 
