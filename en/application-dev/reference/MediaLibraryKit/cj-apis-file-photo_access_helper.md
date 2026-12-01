@@ -621,7 +621,133 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## class ChangeData
+```
+
+## class BaseSelectOptions
+
+```cangjie
+public open class BaseSelectOptions {}
+```
+
+**Description:** Defines the basic options for selecting media files from the gallery.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isPhotoTakingSupported
+
+```cangjie
+public mut prop isPhotoTakingSupported: ?Bool
+```
+
+**Description:** Whether photo taking is supported. **true** if supported, **false** otherwise.
+
+**Type:** ?Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isPreviewForSingleSelectionSupported
+
+```cangjie
+public mut prop isPreviewForSingleSelectionSupported: ?Bool
+```
+
+**Description:** Whether to enable full image preview if a single image is selected. **true** to enable, **false** to disable. The default value is **true**.
+
+**Type:** ?Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isSearchSupported
+
+```cangjie
+public mut prop isSearchSupported: ?Bool
+```
+
+**Description:** Whether the image is searchable. **true** if searchable, **false** otherwise.
+
+**Type:** ?Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop maxSelectNumber
+
+```cangjie
+public mut prop maxSelectNumber: ?Int32
+```
+
+**Description:** Maximum number of media files that can be selected. The default value is 50, and the maximum value is 500.
+
+**Type:** ?Int32
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop mimeType
+
+```cangjie
+public mut prop mimeType: ?PhotoViewMimeTypes
+```
+
+**Description:** Available media file types. **IMAGE_VIDEO_TYPE** is used by default.
+
+**Type:** ?[PhotoViewMimeTypes](#enum-photoviewmimetypes)
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop preselectedUris
+
+```cangjie
+public mut prop preselectedUris: ?Array<String>
+```
+
+**Description:** URI of the preselected image.
+
+**Type:** ?Array\<String>
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop recommendationOptions
+
+```cangjie
+public mut prop recommendationOptions: ?RecommendationOptions
+```
+
+**Description:** Image recommendation options.
+
+**Type:** ?[RecommendationOptions](#class-recommendationoptions)
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+## class ChangeData
 
 ```cangjie
 public class ChangeData {
@@ -1665,7 +1791,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```### func addResource(ResourceType, Array\<Byte>)
+```
+
+### func addResource(ResourceType, Array\<Byte>)
 
 ```cangjie
 public func addResource(resourceType: ResourceType, data: Array<Byte>): Unit
@@ -2078,7 +2206,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```### func getAssets(FetchOptions)
+```
+
+### func getAssets(FetchOptions)
 
 ```cangjie
 public func getAssets(options: FetchOptions): PhotoAssetResult
@@ -2569,11 +2699,23 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let ctx = Global.getAbilityContext() // Context application context required. See usage instructions for details.
+    let ctx = Global.getAbilityContext() // Context application context needs to be obtained. See usage instructions for details.
     let phAccessHelper = getPhotoAccessHelper(ctx)
     let predicates = DataSharePredicates()
     let fetchColumns = [PhotoKeys.Title.toString()]
-    let fetchOptions: FetchOptions = FetchOptions## class PhotoAssetResult
+    let fetchOptions: FetchOptions = FetchOptions(fetchColumns, predicates)
+    let fetchResult = phAccessHelper.getAssets(fetchOptions)
+    let firstPhotoAsset = fetchResult.getFirstObject()
+    let photoAssetTitle = firstPhotoAsset.get('title')
+    let newTitle = "NEW_TITLE"
+    firstPhotoAsset.set('title', newTitle)
+    firstPhotoAsset.commitModify()
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
+```
+
+## class PhotoAssetResult
 
 ```cangjie
 public class PhotoAssetResult <: FetchResult {}
@@ -2833,6 +2975,365 @@ public init(fileNameExtension: String, photoType: PhotoType, title!: String = ""
 | title | String | No | "" | **Named parameter.** Title of the image or video. |
 | subtype | [PhotoSubtype](#enum-photosubtype) | No | Default | **Named parameter.** Subtype of the image or video: Default or MovingPhoto. |
 
+## class PhotoSelectOptions
+
+```cangjie
+public class PhotoSelectOptions <: BaseSelectOptions {
+    public init(
+        mimeType!: ?PhotoViewMimeTypes = None,
+        maxSelectNumber!: ?Int32 = None,
+        isSearchSupported!: ?Bool = None,
+        isPhotoTakingSupported!: ?Bool = None,
+        recommendationOptions!: ?RecommendationOptions = None,
+        preselectedUris!: ?Array<String> = None,
+        isPreviewForSingleSelectionSupported!: ?Bool = None,
+        isEditSupported!: ?Bool = None,
+        isOriginalSupported!: ?Bool = None,
+        subWindowName!: ?String = None
+    )
+}
+```
+
+**Description:** Defines additional options for selecting media assets from the gallery. It inherits from **BaseSelectOptions**.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isEditSupported
+
+```cangjie
+public mut prop isEditSupported: ?Bool
+```
+
+**Description:** Whether the image can be edited. **true** if editable, **false** otherwise.
+
+**Type:** ?Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isOriginalSupported
+
+```cangjie
+public mut prop isOriginalSupported: ?Bool
+```
+
+**Description:** Whether to display the button for selecting the original image. **true** to display, **false** otherwise. The default value is **false**.
+
+**Type:** ?Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop subWindowName
+
+```cangjie
+public mut prop subWindowName: ?String
+```
+
+**Description:** Name of the child window.
+
+**Type:** ?String
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### init(PhotoSelectOptions)
+
+```cangjie
+public init(
+    mimeType!: ?PhotoViewMimeTypes = None,
+    maxSelectNumber!: ?Int32 = None,
+    isSearchSupported!: ?Bool = None,
+    isPhotoTakingSupported!: ?Bool = None,
+    recommendationOptions!: ?RecommendationOptions = None,
+    preselectedUris!: ?Array<String> = None,
+    isPreviewForSingleSelectionSupported!: ?Bool = None,
+    isEditSupported!: ?Bool = None,
+    isOriginalSupported!: ?Bool = None,
+    subWindowName!: ?String = None
+)
+```
+
+**Description:** Constructor of PhotoSelectOptions. Default behavior when a parameter is None: mimeType defaults to IMAGE_VIDEO_TYPE, maxSelectNumber defaults to 50, isSearchSupported/isPhotoTakingSupported/isPreviewForSingleSelectionSupported/isEditSupported default to true, isOriginalSupported defaults to false.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|mimeType|?[PhotoViewMimeTypes](#enum-photoviewmimetypes)|No|None| **Named parameter.** Type of the media file to select. IMAGE_VIDEO_TYPE is used by default.|
+|maxSelectNumber|?Int32|No|None| **Named parameter.** Maximum number of media files that can be selected. The default value is 50, and the maximum value is 500.|
+|isSearchSupported|?Bool|No|None| **Named parameter.** Whether the image is searchable. The default value is true.|
+|isPhotoTakingSupported|?Bool|No|None| **Named parameter.** Whether photo taking is supported. The default value is true.|
+|recommendationOptions|?[RecommendationOptions](#class-recommendationoptions)|No|None| **Named parameter.** Image recommendation options.|
+|preselectedUris|?Array\<String>|No|None| **Named parameter.** URI of the preselected image.|
+|isPreviewForSingleSelectionSupported|?Bool|No|None| **Named parameter.** Whether to enable full image preview if a single image is selected. The default value is true.|
+|isEditSupported|?Bool|No|None| **Named parameter.** Whether the image can be edited. The default value is true.|
+|isOriginalSupported|?Bool|No|None| **Named parameter.** Whether to display the button for selecting the original image. The default value is false.|
+|subWindowName|?String|No|None| **Named parameter.** Name of the child window.|
+
+## class PhotoSelectResult
+
+```cangjie
+public class PhotoSelectResult {}
+```
+
+**Description:** Defines the selection result of the photo picker.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop isOriginalPhoto
+
+```cangjie
+public mut prop isOriginalPhoto: Bool
+```
+
+**Description:** Whether the selected media file is the original image. **true** if yes, **false** otherwise. The default value is **false**.
+
+**Type:** Bool
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop photoUris
+
+```cangjie
+public mut prop photoUris: Array<String>
+```
+
+**Description:** URIs of the media files selected. This URI array has permanent authorization and can be used only by calling the [getAssets](#func-getassetsfetchoptions-1) API.
+
+**Type:** Array\<String>
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+## class PhotoViewPicker
+
+```cangjie
+public class PhotoViewPicker {
+    public init()
+}
+```
+
+**Description:** Provides the photo picker capability for users to select images and videos.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### init()
+
+```cangjie
+public init()
+```
+
+**Description:** Constructor of PhotoViewPicker.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### func select(PhotoSelectOptions, AsyncCallback\<PhotoSelectResult>)
+
+```cangjie
+public func select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSelectResult>): Unit
+```
+
+**Description:** Launches the photoPicker page in selection mode, where the user can select one or more images or videos. The PhotoSelectOptions object is passed in, and the PhotoSelectResult object is returned asynchronously through the callback.
+
+> **Note:**
+>
+> The **photoUris** in the PhotoSelectResult object returned by this API have permanent authorization and can be used by calling the [getAssets](#func-getassetsfetchoptions-1) API.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Name|Type|Mandatory|Description|
+|:---|:---|:---|:---|
+|option|[PhotoSelectOptions](#class-photoselectoptions)|Yes|photoPicker selection options.|
+|callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|Yes|The callback returns the result set after the photoPicker selection.|
+
+**Error codes:**
+
+For details about the error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
+
+| Error ID | Error Message |
+| -------- | ---------------------------------------- |
+| 13900042 | Unknown error. |
+
+**Example:**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.MediaLibraryKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+func example() {
+    let photoPicker = PhotoViewPicker()
+    let photoSelectOptions = PhotoSelectOptions()
+    photoSelectOptions.mimeType = PhotoViewMimeTypes.ImageVideoType
+    photoSelectOptions.maxSelectNumber = 5
+    photoPicker.select(photoSelectOptions, {err: Option<BusinessException>, data: Option<PhotoSelectResult> =>
+        if (let Some(r) <- data) {
+            Hilog.info(0, "test", "select successfully, photoUris: ${r.photoUris.size}")
+        }
+        if (let Some(e) <- err) {
+            Hilog.error(0, "test", "select failed: ${e.code}, ${e.message}")
+        }
+    })
+}
+```
+
+### func select(AsyncCallback\<PhotoSelectResult>)
+
+```cangjie
+public func select(callback: AsyncCallback<PhotoSelectResult>): Unit
+```
+
+**Description:** Launches the photoPicker page in selection mode, where the user can select one or more images or videos. The PhotoSelectResult object is returned asynchronously through the callback.
+
+> **Note:**
+>
+> The **photoUris** in the PhotoSelectResult object returned by this API have permanent authorization and can be used by calling the [getAssets](#func-getassetsfetchoptions-1) API.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Name|Type|Mandatory|Description|
+|:---|:---|:---|:---|
+|callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|Yes|The callback returns the result set after the photoPicker selection.|
+
+**Error codes:**
+
+For details about the error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
+
+| Error ID | Error Message |
+| -------- | ---------------------------------------- |
+| 13900042 | Unknown error. |
+
+**Example:**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.MediaLibraryKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+func example() {
+    let photoPicker = PhotoViewPicker()
+
+    photoPicker.select({err: Option<BusinessException>, data: Option<PhotoSelectResult> =>
+        if (let Some(r) <- data) {
+            Hilog.info(0, "test", "select successfully, photoUris: ${r.photoUris.size}")
+        }
+        if (let Some(e) <- err) {
+            Hilog.error(0, "test", "select failed: ${e.code}, ${e.message}")
+        }
+    })
+}
+```
+
+## class RecommendationOptions
+
+```cangjie
+public class RecommendationOptions {
+    public init(recommendationType!: ?RecommendationType = None, textContextInfo!: ?TextContextInfo = None)
+}
+```
+
+**Description:** Defines the image recommendation options. The image recommendation feature depends on the image data analysis capability, which varies with devices.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop recommendationType
+
+```cangjie
+public mut prop recommendationType: ?RecommendationType
+```
+
+**Description:** Type of the recommended images.
+
+**Type:** ?[RecommendationType](#enum-recommendationtype)
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop textContextInfo
+
+```cangjie
+public mut prop textContextInfo: ?TextContextInfo
+```
+
+**Description:** Text based on which images are recommended. If both recommendationType and textContextInfo are set, textContextInfo takes precedence over recommendationType.
+
+**Type:** ?[TextContextInfo](#class-textcontextinfo)
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### init(?RecommendationType, ?TextContextInfo)
+
+```cangjie
+public init(recommendationType!: ?RecommendationType = None, textContextInfo!: ?TextContextInfo = None)
+```
+
+**Description:** Constructor of RecommendationOptions.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|recommendationType|?[RecommendationType](#enum-recommendationtype)|No|None| **Named parameter.** Type of the recommended images.|
+|textContextInfo|?[TextContextInfo](#class-textcontextinfo)|No|None| **Named parameter.** Text based on which images are recommended.|
+
 ## class RequestOptions
 
 ```cangjie
@@ -2862,6 +3363,54 @@ public var deliveryMode: DeliveryMode
 **System Capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 **Since:** 22
+
+## class TextContextInfo
+
+```cangjie
+public class TextContextInfo {
+    public init(text!: ?String = None)
+}
+```
+
+**Description:** Defines the text information about the recommended images.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### prop text
+
+```cangjie
+public mut prop text: ?String
+```
+
+**Description:** Text based on which images are recommended. The text cannot exceed 250 characters. The default value is an empty string.
+
+**Type:** ?String
+
+**Readability:** Readable and writable
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+### init(?String)
+
+```cangjie
+public init(text!: ?String = None)
+```
+
+**Description:** Constructor of TextContextInfo.
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|text|?String|No|None| **Named parameter.** Text based on which images are recommended. The text cannot exceed 250 characters.|
 
 ## enum AlbumKeys
 
@@ -3514,7 +4063,9 @@ public func toString(): String
 |Type|Description|
 |:----|:----|
 |String|Description of the enum.|
-```## enum MemberType
+```
+
+## enum MemberType
 
 ```cangjie
 public enum MemberType {
@@ -4269,10 +4820,10 @@ public func toString(): String
 |:----|:----|
 | String | Description of the enum. |
 
-## enum PhotoViewMIMETypes
+## enum PhotoViewMimeTypes
 
 ```cangjie
-public enum PhotoViewMIMETypes <: Equatable<PhotoViewMIMETypes> & ToString {
+public enum PhotoViewMimeTypes <: Equatable<PhotoViewMimeTypes> & ToString {
     | ImageType
     | VideoType
     | ImageVideoType
@@ -4280,6 +4831,10 @@ public enum PhotoViewMIMETypes <: Equatable<PhotoViewMIMETypes> & ToString {
     | ...
 }
 ```
+
+**NOTE**
+
+> In earlier revisions of the English documentation, this enum was misspelled as **PhotoViewMIMETypes**. The spelling is corrected in this revision to **PhotoViewMimeTypes**, which is the actual name declared in the SDK since API 22 and is consistent with the Chinese reference. Existing code is not affected because the SDK has always used **PhotoViewMimeTypes**.
 
 **Description:** Selectable media file types.
 
@@ -4289,7 +4844,7 @@ public enum PhotoViewMIMETypes <: Equatable<PhotoViewMIMETypes> & ToString {
 
 **Parent Types:**
 
-- Equatable\<PhotoViewMIMETypes>
+- Equatable\<PhotoViewMimeTypes>
 - ToString
 
 ### ImageType
@@ -4340,10 +4895,10 @@ VideoType
 
 **Since:** 22
 
-### func !=(PhotoViewMIMETypes)
+### func !=(PhotoViewMimeTypes)
 
 ```cangjie
-public operator func !=(other: PhotoViewMIMETypes): Bool
+public operator func !=(other: PhotoViewMimeTypes): Bool
 ```
 
 **Description:** Checks whether two enum values are unequal.
@@ -4352,7 +4907,7 @@ public operator func !=(other: PhotoViewMIMETypes): Bool
 
 | Name | Type | Mandatory | Default | Description |
 |:---|:---|:---|:---|:---|
-| other | [PhotoViewMIMETypes](#enum-photoviewmimetypes) | Yes | - | Another enum value. |
+| other | [PhotoViewMimeTypes](#enum-photoviewmimetypes) | Yes | - | Another enum value. |
 
 **Return Value:**
 
@@ -4360,10 +4915,10 @@ public operator func !=(other: PhotoViewMIMETypes): Bool
 |:----|:----|
 | Bool | Returns true if the two enum values are unequal, otherwise returns false. |
 
-### func ==(PhotoViewMIMETypes)
+### func ==(PhotoViewMimeTypes)
 
 ```cangjie
-public operator func ==(other: PhotoViewMIMETypes): Bool
+public operator func ==(other: PhotoViewMimeTypes): Bool
 ```
 
 **Description:** Checks whether two enum values are equal.
@@ -4372,7 +4927,7 @@ public operator func ==(other: PhotoViewMIMETypes): Bool
 
 | Name | Type | Mandatory | Default | Description |
 |:---|:---|:---|:---|:---|
-| other | [PhotoViewMIMETypes](#enum-photoviewmimetypes) | Yes | - | Another enum value. |
+| other | [PhotoViewMimeTypes](#enum-photoviewmimetypes) | Yes | - | Another enum value. |
 
 **Return Value:**
 
@@ -4596,7 +5151,9 @@ public func toString(): String
 | Type | Description |
 |:----|:----|
 | String | Description of the enum. |
-```## enum ResourceType
+```
+
+## enum ResourceType
 
 ```cangjie
 public enum ResourceType <: Equatable<ResourceType> & ToString {

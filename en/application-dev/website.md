@@ -493,6 +493,7 @@
         - Media Library Kit (Media File Management Service)
             - Restricted Capabilities
                 - [System Album Resource Usage Guide](media/medialibrary/cj-photoAccessHelper-systemAlbum-guidelines.md)
+                - [PhotoViewPicker Usage Guide](media/medialibrary/cj-photoViewPicker-guidelines.md)
     - Graphics
         - ArkGraphics 2D (Ark 2D Graphics Service)
             - [ArkGraphics 2D Introduction](graphics/cj-arkgraphics2D-introduction.md)
