@@ -31,7 +31,7 @@ Based on device security capabilities (e.g., whether it has TEE, secure storage 
 During device networking, you can use the `hidumper -s 3511` command to view the device's security level. If no result is returned, you can start the corresponding process with `service_control start dslm_service` and then use the `hidumper` command to query. For example, the security level query for an rk3568 device is as follows:
 <!--RP1End-->
 <!--Del-->
-![zh-cn_image_0000001542496993](./figures/zh-cn_image_0000001542496993.png)
+![hidumper1](./figures/hidumper1.png)
 <!--DelEnd-->
 
 ## Cross-Device Synchronization Access Control Mechanism
