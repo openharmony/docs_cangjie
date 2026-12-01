@@ -3014,6 +3014,10 @@ public func createPhotoOutput(profile!: ?Profile = None): PhotoOutput
 
 **功能：** 创建拍照输出对象。
 
+> **说明：**
+>
+> 使用拍照功能时，必须同时创建[预览流](#class-previewoutput)和[拍照流](#class-photooutput)，并将二者都添加到会话中。
+
 **系统能力：** SystemCapability.Multimedia.Camera.Core
 
 **起始版本：** 22
@@ -6544,6 +6548,10 @@ public class PhotoSession <: Session & Flash & AutoExposure & Focus & Zoom & Col
 ```
 
 **功能：** 普通拍照模式会话类，提供了对闪光灯、曝光、白平衡、对焦、变焦、色彩空间及微距的操作。
+
+> **说明：**
+>
+> 使用拍照功能时，会话中必须同时添加[预览流](#class-previewoutput)和[拍照流](#class-photooutput)。
 
 **系统能力：** SystemCapability.Multimedia.Camera.Core
 

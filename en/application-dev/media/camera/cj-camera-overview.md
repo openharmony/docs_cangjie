@@ -24,6 +24,10 @@ The camera workflow, as illustrated below, can be summarized into three parts: c
 
 - Configure the camera's output streams, which deliver content as preview streams, photo streams, or video streams.
 
+> **Note:**
+>
+> When using the photo capture function, you must configure both a [preview stream](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-previewoutput) and a [photo stream](../../reference/CameraKit/cj-apis-multimedia-camera.md#class-photooutput).
+
 **Figure 1** Camera Workflow  
 
 ![Camera Workflow](./figures/camera-workflow.png)
