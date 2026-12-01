@@ -55,6 +55,21 @@
 
      ![zoom](./figures/zoom.jpeg)
 
+   - 按指定抗锯齿算法缩放
+
+     <!-- compile -->
+
+     ```cangjie
+     // 宽为原来的2.0倍。
+     // 高为原来的1.5倍。
+     // 采用双线性插值算法进行缩放，可按画质与性能需求选择 AntiAliasingLevel.NoneLevel、Low、Medium、High。
+     pixelMap.applyScaleSync(2.0, 1.5, level: AntiAliasingLevel.Low)
+     ```
+
+     > **说明：**
+     >
+     > 本示例使用的applyScaleSync接口及AntiAliasingLevel枚举从26.1.0版本开始支持。
+
    - 偏移
 
      <!-- compile -->

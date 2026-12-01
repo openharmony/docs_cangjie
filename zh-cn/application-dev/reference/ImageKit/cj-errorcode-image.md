@@ -101,6 +101,42 @@ Failed to get the data from Surface.
 
 检查图像数据来源或使用新的图像数据。
 
+## 7600105 PixelMap已被释放
+
+**错误信息**
+
+The PixelMap has been released.
+
+**错误描述**
+
+PixelMap已被释放。
+
+**可能原因**
+
+PixelMap对象已被释放，其关联的native对象已不存在。
+
+**处理步骤**
+
+检查该PixelMap对象是否存在被提前释放的风险（例如，在异步任务或另一个线程中意外释放），需确保该对象在使用结束前及所有异步方法执行完成前不被释放。
+
+## 7600106 PixelMap已被传递至另一个线程
+
+**错误信息**
+
+The PixelMap has been passed to another thread.
+
+**错误描述**
+
+PixelMap已被传递至另一个线程且被该线程占用，本次访问请求被拒绝。
+
+**可能原因**
+
+PixelMap对象被传递至另一个线程后，其使用权转移至该线程，原线程无法继续对该对象进行操作。
+
+**处理步骤**
+
+不要在PixelMap对象被传递到另一个线程后仍在原线程调用该对象的接口。
+
 ## 7600173 DMA内存不存在
 
 **错误信息**

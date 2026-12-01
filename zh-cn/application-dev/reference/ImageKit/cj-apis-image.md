@@ -2993,6 +2993,128 @@ try {
 }
 ```
 
+### func applyScaleSync(Float32, Float32, ?AntiAliasingLevel)
+
+```cangjie
+public func applyScaleSync(x: Float32, y: Float32, level!: ?AntiAliasingLevel = None): Unit
+```
+
+**功能：** 根据指定的宽高缩放倍数和缩放算法对PixelMap进行缩放。
+
+> **说明：**
+>
+> 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|x|Float32|是|-|宽度的缩放倍数。取值不能为0，建议取正数，否则会产生翻转效果。|
+|y|Float32|是|-|高度的缩放倍数。取值不能为0，建议取正数，否则会产生翻转效果。|
+|level|?[AntiAliasingLevel](#enum-antialiasinglevel)|否|None|采用的缩放算法。|
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Image错误码](./cj-errorcode-image.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 7600104 | Failed to get the data from Surface. |
+  | 7600105 | The PixelMap has been released. |
+  | 7600106 | The PixelMap has been passed to another thread. |
+  | 7600201 | Unsupported operation, e.g. on cross-platform. |
+  | 7600206 | Invalid parameter. |
+  | 7600301 | Memory alloc failed. |
+
+**示例：**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.ImageKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+try {
+    let data: Array<UInt8> = Array<UInt8>(112, repeat: 0)
+    let sourceOptions: SourceOptions = SourceOptions(120)
+    let imageSourceApi: ImageSource = createImageSource(data, sourceOptions)  // 请替换为正确的图片源，参考本文使用说明。
+    let pixelMap = imageSourceApi.createPixelMap()
+    pixelMap.applyScaleSync(2.0, 1.5, level: AntiAliasingLevel.Low)
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
+```
+
+### func convertPixelFormat(PixelMapFormat, AsyncCallback\<Unit>)
+
+```cangjie
+public func convertPixelFormat(targetPixelFormat: PixelMapFormat, callback: AsyncCallback<Unit>): Unit
+```
+
+**功能：** YUV和RGB类型互转。使用callback异步回调。
+
+> **说明：**
+>
+> 支持Nv12/Nv21与Rgb888/Rgba8888/Rgb565/Bgra8888/RgbaF16互转，YcrcbP010/YcbcrP010与Rgba1010102互转。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|targetPixelFormat|[PixelMapFormat](#enum-pixelmapformat)|是|-|目标像素格式。目前仅支持Nv12/Nv21与Rgb888/Rgba8888/Rgb565/Bgra8888/RgbaF16互转，YcrcbP010/YcbcrP010与Rgba1010102互转。|
+|callback|AsyncCallback\<Unit>|是|-|回调函数。转换成功时err为None，否则为Some，包含错误码和错误信息的错误对象。|
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Image错误码](./cj-errorcode-image.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 62980115 | Invalid image parameter. |
+  | 62980111 | The image source data is incomplete. |
+  | 62980274 | The conversion failed. |
+  | 62980276 | The type to be converted is an unsupported target pixel format. |
+  | 62980178 | Failed to create the PixelMap. |
+
+**示例：**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.ImageKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+try {
+    let data: Array<UInt8> = Array<UInt8>(112, repeat: 0)
+    let sourceOptions: SourceOptions = SourceOptions(120)
+    let imageSourceApi: ImageSource = createImageSource(data, sourceOptions)  // 请替换为正确的图片源，参考本文使用说明。
+    let pixelMap = imageSourceApi.createPixelMap()
+    // 设置目标像素格式为Nv12。
+    pixelMap.convertPixelFormat(PixelMapFormat.Nv12, {
+        err, _ =>
+            if (let Some(e) <- err) {
+                Hilog.info(0, "test", "${e.message}")
+            }
+    })
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
+```
+
 ### func createAlphaPixelMap()
 
 ```cangjie
@@ -4383,6 +4505,143 @@ public func toString(): String
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
 **起始版本：** 22
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|String|枚举的说明。|
+
+## enum AntiAliasingLevel
+
+```cangjie
+public enum AntiAliasingLevel <: Equatable<AntiAliasingLevel> & ToString {
+    | NoneLevel
+    | Low
+    | Medium
+    | High
+    | ...
+}
+```
+
+**功能：** 缩放时的插值算法。可根据缩放质量和性能需求选择合适的级别。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+**父类型：**
+
+- Equatable\<[AntiAliasingLevel](#enum-antialiasinglevel)\>
+- ToString
+
+### NoneLevel
+
+```cangjie
+NoneLevel
+```
+
+**功能：** 最近邻插值算法。速度最快，放大时会有明显的马赛克/锯齿感，适合对性能要求高、对画质要求低的快速缩放场景。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+### Low
+
+```cangjie
+Low
+```
+
+**功能：** 双线性插值算法。适合一般缩放场景。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+### Medium
+
+```cangjie
+Medium
+```
+
+**功能：** 双线性插值算法，同时开启Mipmap。适合缩小图片的场景，能极好地消除大幅缩小时的混叠与纹理闪烁。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+### High
+
+```cangjie
+High
+```
+
+**功能：** 三次卷积插值算法。适合对画质要求较高的放大场景。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+### func !=(AntiAliasingLevel)
+
+```cangjie
+public operator func !=(other: AntiAliasingLevel): Bool
+```
+
+**功能：** 判断两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AntiAliasingLevel](#enum-antialiasinglevel)|是|-|另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|两个枚举值不相等返回true，否则返回false。|
+
+### func ==(AntiAliasingLevel)
+
+```cangjie
+public operator func ==(other: AntiAliasingLevel): Bool
+```
+
+**功能：** 判断两个枚举值是否相等。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AntiAliasingLevel](#enum-antialiasinglevel)|是|-|另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|两个枚举值相等返回true，否则返回false。|
+
+### func toString()
+
+```cangjie
+public func toString(): String
+```
+
+**功能：** 获取枚举的值。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**起始版本：** 26.1.0
 
 **返回值：**
 
