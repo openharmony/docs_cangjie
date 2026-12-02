@@ -167,7 +167,7 @@ However, Chrome browsers cannot directly access the domain socket on the device,
 
     (2) Add the local port `localhost:9222` to "Target discovery settings."
 
-    ![chrome_configure](figures/devtools_resources_chrome_configure.jpg)
+    ![chrome_configure](figures/devtools_resources_chrome_configure.png)
 
 3. To debug multiple applications simultaneously, add multiple port numbers in the "configure" section under "Devices" in Chrome's debugging tool page.
 

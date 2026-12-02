@@ -32,7 +32,7 @@ Detection principle: The application's watchdog thread periodically inserts live
 
 Detection principle illustrated below:
 
-![appfreeze2](figures/appfreeze2.png)
+![thread_block](figures/thread_block.png)
 
 ### APP_INPUT_BLOCK - User Input Response Timeout
 
@@ -42,7 +42,7 @@ Detection principle: When a user clicks a button in the application, the input s
 
 Detection principle illustrated below:
 
-![appfreeze1](figures/appfreeze1.png)
+![app_input_block](figures/app_input_block.png)
 
 ### Lifecycle Transition Timeout
 
@@ -54,7 +54,7 @@ Detection principle: By capturing different lifecycle transition processes, a ti
 
 Lifecycle transition timeout consists of two combined events: LIFECYCLE_HALF_TIMEOUT (as a warning event for LIFECYCLE_TIMEOUT) to capture binder information, and LIFECYCLE_TIMEOUT.
 
-![appfreeze3](figures/appfreeze3.png)
+![appfreeze_lifecycle](figures/appfreeze_lifecycle.png)
 
 Different lifecycles have varying timeout durations:
 
@@ -318,7 +318,7 @@ Application Not Responding (ANR) logs are a type of fault log managed by the Fau
 
     ANR logs are prefixed with `appfreeze-` and are generated in the device path `/data/log/faultlog/faultlogger/`. The filename format is `appfreeze-<package_name>-<UID>-<millisecond_timestamp>.log`.
 
-    ![appfreeze_2024111501](figures/appfreeze_2024111501.png)
+    ![appfreeze_12](figures/appfreeze_12.png)
 
 <!--DelEnd-->
 
@@ -469,6 +469,6 @@ Developers can search for `mainHandler dump is` in the logs to find eventHandler
     No. 3 : Event { send thread = 35862, send time = 2024-08-08 12:17:31.526, handle time = 2024-08-08 12:17:31.526, id = 1, caller = [watchdog.cpp(Timer:156)]}
     No. 4 : Event { send thread = 35862, send time = 2024-08-08 12:17:34.530, handle time = 2024-08-08 12:17:34.530, id = 2. Process execution timeout on a function interface.
 
-    ![appfreeze_2024061411](figures/appfreeze_2024061411.png)
+    ![appfreeze_11](figures/appfreeze_11.png)
 
     The case shown above demonstrates: The execution time of the OHOS::AppExecFwk::FormMgrAdapter::GetFormsInfoByApp interface reached 8 seconds.

@@ -2178,11 +2178,11 @@ The APL field in the signing configuration file is incorrect. APL has three leve
 
 1. Verify if the APL field in the p7b signing file is incorrect.
 
-    ![Example Image](./figures/zh-cn_image_9568359.png)
+    ![check_apl](./figures/check_apl.png)
 
 2. If the APL field is incorrect, modify the APL field in the `UnsgnedReleasedProfileTemplate.json` file and re-sign the package.
 
-    ![Example Image](./figures/zh-cn_image_9568359_2.png)
+    ![fix_apl](./figures/fix_apl.png)
 
 ### 9568403 Encryption Verification Failed During Installation
 
