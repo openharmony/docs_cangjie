@@ -7,5 +7,6 @@
         - [ohos.ark_interop_macro (ArkTS Interoperability Macros)](cj-apis-ark_interop_macro.md)(Beta Feature)
         - [ohos.business_exception (Common Exception Information)](cj-api-business_exception.md)(Beta Feature)
         - [ohos.callback_invoke (Common Callback Information)](cj-api-callback_invoke.md)(Beta Feature)
+        - [ohos.array_buffer (Binary Data Buffer and Typed Arrays)](cj-api-array_buffer.md)(Beta Feature)
     - Error Codes
         - [ArkTS Interoperability Library Error Codes](cj-errorcode-ark_interop.md)(Beta Feature)

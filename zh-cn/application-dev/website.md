@@ -916,6 +916,7 @@
                     - [ohos.ark_interop（ArkTS互操作库）](reference/arkinterop/cj-apis-ark_interop.md)
                     - [ohos.ark_interop_helper（ArkTS互操作公共辅助功能函数）](reference/arkinterop/cj-apis-ark_interop_helper.md)
                     - [ohos.ark_interop_macro（ArkTS互操作宏）](reference/arkinterop/cj-apis-ark_interop_macro.md)
+                    - [ohos.array_buffer（二进制数据缓冲区与类型化数组）](reference/arkinterop/cj-api-array_buffer.md)
                     - [ohos.business_exception（通用异常信息）](reference/arkinterop/cj-api-business_exception.md)
                     - [ohos.callback_invoke（通用回调信息）](reference/arkinterop/cj-api-callback_invoke.md)
                 - 错误码
