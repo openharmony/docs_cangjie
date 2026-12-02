@@ -2855,10 +2855,10 @@ try {
 }
 ```
 
-### func setVerifySpec(SignSpecItem, Array\<UInt8>)
+### func setVerifySpec(SignSpecItem, UInt8Array)
 
 ```cangjie
-public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
+public func setVerifySpec(itemType: SignSpecItem, itemValue: UInt8Array): Unit
 ```
 
 **功能：** 设置验签参数，参数值为字节数组类型。
@@ -2872,7 +2872,7 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |itemType|[SignSpecItem](#enum-signspecitem)|是|-|指定要设置的参数项。|
-|itemValue|Array&lt;UInt8&gt;|是|-|参数值。|
+|itemValue|[UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)|是|-|参数值。|
 
 **异常：**
 
@@ -2894,10 +2894,11 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
 ```cangjie
 import kit.CryptoArchitectureKit.*
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("SM2_256|SM3")
-let userId: Array<UInt8> = "testUserId".toUtf8Array()
+let userId = UInt8Array([0x74, 0x65, 0x73, 0x74, 0x55, 0x73, 0x65, 0x72, 0x49, 0x64]) // "testUserId"
 try {
     verify.setVerifySpec(SignSpecItem.Sm2UserIdUint8arr, userId)
     Hilog.info(0, "", "setVerifySpec Sm2UserId success.")
@@ -4057,7 +4058,7 @@ public enum ResultSpec {
     | BigintValue(BigInt)
     | Int32Value(Int32)
     | StringValue(String)
-    | Uint8ArrayValue(Array<UInt8>)
+    | Uint8ArrayValue(UInt8Array)
     | ...
 }
 ```
@@ -4104,13 +4105,13 @@ StringValue(String)
 
 **起始版本：** 26.1.0
 
-### Uint8ArrayValue(Array\<UInt8>)
+### Uint8ArrayValue(UInt8Array)
 
 ```cangjie
-Uint8ArrayValue(Array<UInt8>)
+Uint8ArrayValue(UInt8Array)
 ```
 
-**功能：** 表示返回值为Array<UInt8>类型的密钥参数。
+**功能：** 表示返回值为[UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)类型的密钥参数。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
