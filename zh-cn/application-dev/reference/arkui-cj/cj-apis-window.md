@@ -105,8 +105,8 @@ public func shiftAppWindowFocus(sourceWindowId: Int32, targetWindowId: Int32): U
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|sourceWindowId|Int32|是|-|焦点转移的源窗口ID，必须是获焦状态，该参数应为大于0的整数。|
-|targetWindowId|Int32|是|-|焦点转移的目标窗口ID，该参数应为大于0的整数。|
+|sourceWindowId|Int32|是|-|焦点转移的源窗口ID，必须是获焦状态，该参数应大于0。|
+|targetWindowId|Int32|是|-|焦点转移的目标窗口ID，该参数应大于0。|
 
 **异常：**
 
@@ -1291,7 +1291,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|ratio|Float64|是|-|窗口除装饰外的宽高比。该参数为浮点数，受窗口最大最小尺寸限制，比例值下限为最小宽度/最大高度，上限为最大宽度/最小高度。|
+|ratio|Float64|是|-|窗口除装饰外的宽高比，受窗口最大最小尺寸限制，比例值下限为最小宽度/最大高度，上限为最大宽度/最小高度。|
 
 **异常：**
 
