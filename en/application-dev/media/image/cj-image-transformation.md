@@ -55,6 +55,21 @@ For detailed information about image transformation APIs, refer to the [API Refe
 
      ![zoom](./figures/zoom.jpeg)  
 
+   - Scaling with the specified anti-aliasing algorithm
+
+     <!-- compile -->
+
+     ```cangjie
+     // Width scaled to 2.0 times the original.
+     // Height scaled to 1.5 times the original.
+     // Bilinear interpolation is used. You can choose AntiAliasingLevel.NoneLevel, Low, Medium, or High based on image quality and performance requirements.
+     pixelMap.applyScaleSync(2.0, 1.5, level: AntiAliasingLevel.Low)
+     ```
+
+     > **NOTE:**
+     >
+     > The applyScaleSync API and the AntiAliasingLevel enum used in this example are supported since 26.1.0.
+
    - Translation  
 
      <!-- compile -->  

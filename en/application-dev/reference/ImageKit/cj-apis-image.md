@@ -2513,6 +2513,128 @@ try {
 }
 ```
 
+### func applyScaleSync(Float32, Float32, ?AntiAliasingLevel)
+
+```cangjie
+public func applyScaleSync(x: Float32, y: Float32, level!: ?AntiAliasingLevel = None): Unit
+```
+
+**Function:** Scales the PixelMap based on the specified width and height scale factors and scaling algorithm.
+
+> **NOTE:**
+>
+> Scale factor = Image size after scaling / Image size before scaling.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| x | Float32 | Yes | - | Width scale factor. The value cannot be 0. A positive value is recommended; otherwise, the image is flipped. |
+| y | Float32 | Yes | - | Height scale factor. The value cannot be 0. A positive value is recommended; otherwise, the image is flipped. |
+| level | ?[AntiAliasingLevel](#enum-antialiasinglevel) | No | None | Scaling algorithm. |
+
+**Exceptions:**
+
+- BusinessException: Corresponding error codes are listed below, see [Image Error Codes](./cj-errorcode-image.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 7600104 | Failed to get the data from Surface. |
+  | 7600105 | The PixelMap has been released. |
+  | 7600106 | The PixelMap has been passed to another thread. |
+  | 7600201 | Unsupported operation. |
+  | 7600206 | Invalid parameter. |
+  | 7600301 | Memory alloc failed. |
+
+**Example:**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.ImageKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+try {
+    let data: Array<UInt8> = Array<UInt8>(112, repeat: 0)
+    let sourceOptions: SourceOptions = SourceOptions(120)
+    let imageSourceApi: ImageSource = createImageSource(data, sourceOptions)  // Replace with correct image source, refer to usage instructions.
+    let pixelMap = imageSourceApi.createPixelMap()
+    pixelMap.applyScaleSync(2.0, 1.5, level: AntiAliasingLevel.Low)
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
+```
+
+### func convertPixelFormat(PixelMapFormat, AsyncCallback\<Unit>)
+
+```cangjie
+public func convertPixelFormat(targetPixelFormat: PixelMapFormat, callback: AsyncCallback<Unit>): Unit
+```
+
+**Function:** Converts the PixelMap between YUV and RGB pixel formats. This API uses an asynchronous callback to return the result.
+
+> **NOTE:**
+>
+> Conversion is supported between Nv12/Nv21 and Rgb888/Rgba8888/Rgb565/Bgra8888/RgbaF16, and between YcrcbP010/YcbcrP010 and Rgba1010102.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| targetPixelFormat | [PixelMapFormat](#enum-pixelmapformat) | Yes | - | Target pixel format. Currently, only conversion between Nv12/Nv21 and Rgb888/Rgba8888/Rgb565/Bgra8888/RgbaF16, and between YcrcbP010/YcbcrP010 and Rgba1010102 is supported. |
+| callback | AsyncCallback\<Unit> | Yes | - | Callback function. If the conversion is successful, err is None; otherwise, err is Some, an error object containing the error code and error message. |
+
+**Exceptions:**
+
+- BusinessException: Corresponding error codes are listed below, see [Image Error Codes](./cj-errorcode-image.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 62980111 | The image source data incomplete. |
+  | 62980115 | Invalid image parameter. |
+  | 62980178 | Failed to create the PixelMap. |
+  | 62980274 | The conversion failed. |
+  | 62980276 | The type to be converted is an unsupported target pixel format. |
+
+**Example:**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.ImageKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+try {
+    let data: Array<UInt8> = Array<UInt8>(112, repeat: 0)
+    let sourceOptions: SourceOptions = SourceOptions(120)
+    let imageSourceApi: ImageSource = createImageSource(data, sourceOptions)  // Replace with correct image source, refer to usage instructions.
+    let pixelMap = imageSourceApi.createPixelMap()
+    // Set the target pixel format to Nv12.
+    pixelMap.convertPixelFormat(PixelMapFormat.Nv12, {
+        err, _ =>
+            if (let Some(e) <- err) {
+                Hilog.info(0, "test", "${e.message}")
+            }
+    })
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
+```
+
 ### func createAlphaPixelmap()
 
 ```cangjie
@@ -3881,6 +4003,131 @@ public func toString(): String
 |:----|:----|
 | String | The description of the enumeration. |
 
+## enum AntiAliasingLevel
+
+```cangjie
+public enum AntiAliasingLevel <: Equatable<AntiAliasingLevel> & ToString {
+    | NoneLevel
+    | Low
+    | Medium
+    | High
+    | ...
+}
+```
+
+**Function:** Interpolation algorithm used for scaling. You can choose an appropriate level based on scaling quality and performance requirements.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+**Parent Types:**
+
+- Equatable\<[AntiAliasingLevel](#enum-antialiasinglevel)\>
+- ToString
+
+### High
+
+```cangjie
+High
+```
+
+**Function:** Cubic convolution interpolation. Suitable for enlargement scenarios that require high image quality.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+### Low
+
+```cangjie
+Low
+```
+
+**Function:** Bilinear interpolation. Suitable for general scaling scenarios.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+### Medium
+
+```cangjie
+Medium
+```
+
+**Function:** Bilinear interpolation with Mipmap enabled. Suitable for image downscaling, effectively reducing aliasing and texture flickering during large-scale downscaling.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+### NoneLevel
+
+```cangjie
+NoneLevel
+```
+
+**Function:** Nearest-neighbor interpolation. Relatively fast, but obvious mosaic or jagged edges may appear when enlarging. Suitable for fast scaling scenarios that require high performance and low image quality.
+
+**System Capability:** SystemCapability.Multimedia.Image.Core
+
+**Since:** 26.1.0
+
+### func !=(AntiAliasingLevel)
+
+```cangjie
+public operator func !=(other: AntiAliasingLevel): Bool
+```
+
+**Function:** Determines whether two enum values are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AntiAliasingLevel](#enum-antialiasinglevel) | Yes | - | Another enum value. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are not equal, otherwise returns false. |
+
+### func ==(AntiAliasingLevel)
+
+```cangjie
+public operator func ==(other: AntiAliasingLevel): Bool
+```
+
+**Function:** Determines whether two enum values are equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AntiAliasingLevel](#enum-antialiasinglevel) | Yes | - | Another enum value. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are equal, otherwise returns false. |
+
+### func toString()
+
+```cangjie
+public func toString(): String
+```
+
+**Function:** Gets the value of the enum.
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| String | Description of the enum. |
+
 ## enum DecodingDynamicRange
 
 ```cangjie
@@ -4189,7 +4436,9 @@ public func toString(): String
 
 | Type | Description |
 |:----|:----|
-| String | The description of the enumeration. |## enum PixelMapFormat
+| String | The description of the enumeration. |
+
+## enum PixelMapFormat
 
 ```cangjie
 public enum PixelMapFormat <: Equatable<PixelMapFormat> & ToString {

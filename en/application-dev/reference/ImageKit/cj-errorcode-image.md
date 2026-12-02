@@ -765,6 +765,49 @@ Memory copy failed.
 
 Check if the instance to be copied was released. Verify memory type compatibility.
 
+## 7600104 Failed to Obtain Image Data
+
+**Error Message**
+
+Failed to get the data from Surface.
+
+**Possible Causes**
+
+1. The device does not support this image type.
+2. The image data is corrupted or lost.
+
+**Resolution Steps**
+
+Check the image data source or use new image data.
+
+## 7600105 PixelMap Released
+
+**Error Message**
+
+The PixelMap has been released.
+
+**Possible Causes**
+
+The PixelMap object has been released, and its associated native object no longer exists.
+
+**Resolution Steps**
+
+Check whether the PixelMap object may be released in advance (for example, unexpectedly released in an asynchronous task or another thread). Ensure that the object is not released before it is no longer used or before all asynchronous methods complete.
+
+## 7600106 PixelMap Passed to Another Thread
+
+**Error Message**
+
+The PixelMap has been passed to another thread.
+
+**Possible Causes**
+
+After the PixelMap object is passed to another thread, the usage right is transferred to that thread, and the original thread cannot continue to operate the object.
+
+**Resolution Steps**
+
+Do not call APIs of the PixelMap object on the original thread after the object is passed to another thread.
+
 ## 7600201 Unsupported Operation
 
 **Error Message**
