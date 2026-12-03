@@ -172,9 +172,9 @@ public var maxAccuracy: Float32
 
 该参数生效的情况下，系统会对比GNSS或网络定位服务上报的位置信息与应用的位置信息申请。当位置信息[Location](#class-location)中的精度值（accuracy）小于等于应用要求的精度值（maxAccuracy）时，位置信息会返回给应用；否则系统将丢弃本次收到的位置信息。
 
-当scenario为NAVIGATION/TRAJECTORY_TRACKING/CAR_HAILING或者priority为ACCURACY时建议设置maxAccuracy为大于10的值。
+当scenario为Navigation/TrajectoryTracking/CarHailing或者priority为Accuracy时建议设置maxAccuracy为大于10的值。
 
-当scenario为DAILY_LIFE_SERVICE/NO_POWER或者priority为LOW_POWER/FIRST_FIX时建议设置maxAccuracy为大于100的值。
+当scenario为DailyLifeService/NoPower或者priority为LowPower/FirstFix时建议设置maxAccuracy为大于100的值。
 
 **类型：** Float32
 
@@ -718,13 +718,13 @@ public init(description: String, locale!: ?String = None, country!: ?String = No
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |description|String|是|-|表示位置信息描述，字符串长度不超过100。|
-|locale|?String|否|None|表示位置描述信息的语言。不指定时使用系统语言。|
-|country|?String|否|None|限制查询结果在指定的国家内，采用ISO 3166-1 alpha-2编码。不指定时使用系统地区。|
-|maxItems|?Int32|否|None|表示返回位置信息的最大个数，默认值为1。|
-|minLatitude|?Float64|否|None|表示最小纬度信息，默认值为-90.0。|
-|minLongitude|?Float64|否|None|表示最小经度信息，默认值为-180.0。|
-|maxLatitude|?Float64|否|None|表示最大纬度信息，默认值为90.0。|
-|maxLongitude|?Float64|否|None|表示最大经度信息，默认值为180.0。|
+|locale|?String|否|None|**命名参数。** 表示位置描述信息的语言。不指定时使用系统语言。|
+|country|?String|否|None|**命名参数。** 限制查询结果在指定的国家内，采用ISO 3166-1 alpha-2编码。不指定时使用系统地区。|
+|maxItems|?Int32|否|None|**命名参数。** 表示返回位置信息的最大个数，默认值为1。|
+|minLatitude|?Float64|否|None|**命名参数。** 表示最小纬度信息，默认值为-90.0。|
+|minLongitude|?Float64|否|None|**命名参数。** 表示最小经度信息，默认值为-180.0。|
+|maxLatitude|?Float64|否|None|**命名参数。** 表示最大纬度信息，默认值为90.0。|
+|maxLongitude|?Float64|否|None|**命名参数。** 表示最大经度信息，默认值为180.0。|
 
 ## class GeoLocationManager
 
@@ -1413,11 +1413,11 @@ public init(priority!: ?LocationRequestPriority = None,
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|priority|?LocationRequestPriority|否|None|表示优先级信息，默认值为FirstFix。|
-|scenario|?LocationRequestScenario|否|None|表示场景信息，默认值为Unset。|
-|timeInterval|?Int32|否|None|表示上报位置信息的时间间隔，单位为秒，默认值为1。|
-|distanceInterval|?Float64|否|None|表示上报位置信息的距离间隔，单位为米，默认值为0.0。|
-|maxAccuracy|?Float32|否|None|表示精度值，单位为米，默认值为0.0。|
+|priority|?LocationRequestPriority|否|None|**命名参数。** 表示优先级信息，默认值为FirstFix。|
+|scenario|?LocationRequestScenario|否|None|**命名参数。** 表示场景信息，默认值为Unset。|
+|timeInterval|?Int32|否|None|**命名参数。** 表示上报位置信息的时间间隔，单位为秒，默认值为1。|
+|distanceInterval|?Float64|否|None|**命名参数。** 表示上报位置信息的距离间隔，单位为米，默认值为0.0。|
+|maxAccuracy|?Float32|否|None|**命名参数。** 表示精度值，单位为米，默认值为0.0。|
 
 ## class SatelliteStatusInfo
 
@@ -1673,9 +1673,9 @@ public init(latitude: Float64, longitude: Float64, locale!: ?String = None, coun
 |:---|:---|:---|:---|:---|
 |latitude|Float64|是|-|表示纬度信息，正值表示北纬，负值表示南纬。取值范围为-90到90。|
 |longitude|Float64|是|-|表示经度信息，正值表示东经，负值表示西经。取值范围为-180到180。|
-|locale|?String|否|None|指定位置描述信息的语言。“zh”代表中文，“en”代表英文。不指定时使用系统语言。|
-|country|?String|否|None|限制查询结果在指定的国家内，采用ISO 3166-1 alpha-2编码。不指定时使用系统地区。|
-|maxItems|?Int32|否|None|指定返回位置信息的最大个数，默认值为1。|
+|locale|?String|否|None|**命名参数。** 指定位置描述信息的语言。“zh”代表中文，“en”代表英文。不指定时使用系统语言。|
+|country|?String|否|None|**命名参数。** 限制查询结果在指定的国家内，采用ISO 3166-1 alpha-2编码。不指定时使用系统地区。|
+|maxItems|?Int32|否|None|**命名参数。** 指定返回位置信息的最大个数，默认值为1。|
 
 ## class SingleLocationRequest
 
@@ -2278,7 +2278,7 @@ public enum LocationRequestScenario {
 
 > **说明：**
 >
-> 当使用NAVIGATION/TRAJECTORY_TRACKING/CAR_HAILING场景进行单次定位或持续定位时，会在GNSS提供稳定位置结果之前使用网络定位技术提供服务；在持续定位时，如果超过30秒无法获取GNSS定位结果则会使用网络定位技术获取位置。
+> 当使用Navigation/TrajectoryTracking/CarHailing场景进行单次定位或持续定位时，会在GNSS提供稳定位置结果之前使用网络定位技术提供服务；在持续定位时，如果超过30秒无法获取GNSS定位结果则会使用网络定位技术获取位置。
 
 **系统能力：** SystemCapability.Location.Location.Core
 
@@ -3029,7 +3029,7 @@ public func onLocationChange(request: LocationRequest, callback: Callback1Argume
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onLocationChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onLocationChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3085,7 +3085,7 @@ public func onLocationChange(request: ContinuousLocationRequest, callback: Callb
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onLocationChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onLocationChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3137,7 +3137,7 @@ public func offLocationChange(callback!: ?Callback1Argument<Location> = None): U
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offLocationChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offLocationChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3192,7 +3192,7 @@ public func onLocationError(callback: Callback1Argument<LocationError>): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onLocationError} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onLocationError due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3244,7 +3244,7 @@ public func offLocationError(callback!: ?Callback1Argument<LocationError> = None
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offLocationError} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offLocationError due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3287,7 +3287,7 @@ public func onLocationEnabledChange(callback: Callback1Argument<Bool>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onLocationEnabledChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onLocationEnabledChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3336,7 +3336,7 @@ public func offLocationEnabledChange(callback!: ?Callback1Argument<Bool> = None)
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offLocationEnabledChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offLocationEnabledChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3382,7 +3382,7 @@ public func onSatelliteStatusChange(callback: Callback1Argument<SatelliteStatusI
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onSatelliteStatusChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onSatelliteStatusChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3435,7 +3435,7 @@ public func offSatelliteStatusChange(callback!: ?Callback1Argument<SatelliteStat
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offSatelliteStatusChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offSatelliteStatusChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3482,7 +3482,7 @@ public func onNmeaMessage(callback: Callback1Argument<String>): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onNmeaMessage} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onNmeaMessage due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3535,7 +3535,7 @@ public func offNmeaMessage(callback!: ?Callback1Argument<String> = None): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offNmeaMessage} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offNmeaMessage due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
 
@@ -3579,7 +3579,7 @@ public func onCountryCodeChange(callback: Callback1Argument<CountryCode>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.onCountryCodeChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call onCountryCodeChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301500 | Failed to query the area information. |
 
@@ -3629,7 +3629,7 @@ public func offCountryCodeChange(callback!: ?Callback1Argument<CountryCode> = No
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.offCountryCodeChange} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call offCountryCodeChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301500 | Failed to query the area information. |
 
@@ -3676,7 +3676,7 @@ public func getLastLocation(): Location
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.getLastLocation} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call getLastLocation due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301100 | The location switch is off. |
   | 3301200 | Failed to obtain the geographical location. |
@@ -3723,7 +3723,7 @@ public func getAddressesFromLocation(request: ReverseGeoCodeRequest, callback: A
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.getAddressesFromLocation} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call getAddressesFromLocation due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301300 | Reverse geocoding query failed. |
 
@@ -3777,7 +3777,7 @@ public func getAddressesFromLocationName(request: GeoCodeRequest, callback: Asyn
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.getAddressesFromLocationName} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call getAddressesFromLocationName due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301400 | Geocoding query failed. |
 
@@ -3830,7 +3830,7 @@ public func isGeocoderAvailable(): Bool
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.isGeocoderAvailable} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call isGeocoderAvailable due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3875,7 +3875,7 @@ public func sendCommand(command: LocationCommand, callback: AsyncCallback<Unit>)
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.sendCommand} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call sendCommand due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
@@ -3927,7 +3927,7 @@ public func getCountryCode(callback: AsyncCallback<CountryCode>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.getCountryCode} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call getCountryCode due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
   | 3301500 | Failed to query the area information. |
 
@@ -3979,7 +3979,7 @@ public func getGeofenceSupportedCoordTypes(): Array<CoordinateSystemType>
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 801 | Capability not supported. Failed to call ${geoLocationManager.getGeofenceSupportedCoordTypes} due to limited device capabilities. |
+  | 801 | Capability not supported. Failed to call getGeofenceSupportedCoordTypes due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
 
 **示例：**
