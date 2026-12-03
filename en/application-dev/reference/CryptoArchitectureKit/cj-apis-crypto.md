@@ -3159,7 +3159,7 @@ try {
         }
         if (let Some(kp) <- keyPair) {
             let pubKey = kp.pubKey
-            verify.initialize(pubKey, { err1 =>
+            verify.initialize(pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3214,18 +3214,18 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
+let input: Array<UInt8> = "This is test data".toArray()
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -3234,6 +3234,7 @@ try {
             })
         }
     })
+    Hilog.info(0, "test", "verify.update suucess")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3282,7 +3283,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
+let input: Array<UInt8> = "This is test data".toArray()
 let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
@@ -3290,7 +3291,7 @@ try {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3305,6 +3306,7 @@ try {
             })
         }
     })
+    Hilog.info(0, "test", "verify.verify suucess")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3353,7 +3355,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
+let input: Array<UInt8> = "This is test data".toArray()
 let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
@@ -3361,11 +3363,11 @@ try {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -3377,11 +3379,12 @@ try {
                         if (let Some(r) <- res) {
                             Hilog.info(0, "", "verify result: ${r}")
                         }
-                    }, None)
+                    })
                 })
             })
         }
     })
+    Hilog.info(0, "test", "verify.verify suucess")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3436,7 +3439,7 @@ try {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3451,6 +3454,7 @@ try {
             })
         }
     })
+    Hilog.info(0, "test", "verify.recover suucess")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3546,7 +3550,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("SM2_256|SM3")
-let userId: Array<UInt8> = "testUserId".toUtf8Array()
+let userId: Array<UInt8> = "testUserId".toArray()
 try {
     verify.setVerifySpec(SignSpecItem.Sm2UserIdUint8arr, userId)
     Hilog.info(0, "", "setVerifySpec Sm2UserId success.")
