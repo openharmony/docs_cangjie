@@ -3447,8 +3447,8 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(data) <- rawData) {
-                        Hilog.info(0, "", "recover data size: ${data.data.size}")
+                    if (let Some(_) <- rawData) {
+                        Hilog.info(0, "", "recover success")
                     }
                 })
             })
