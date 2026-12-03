@@ -2827,8 +2827,8 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(_) <- rawData) {
-                        Hilog.info(0, "", "recover success")
+                    if (let Some(data) <- rawData) {
+                        Hilog.info(0, "", "recover data size: %{public}d", Array<String>(["${data.data.size}"]))
                     }
                 })
             })
