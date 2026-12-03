@@ -2237,6 +2237,10 @@ public prop algName: String
 
 **Function:** Gets the algorithm name of the asymmetric key generator.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2440,6 +2444,10 @@ public prop format: String
 
 **Function:** Gets the format of the private key.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2451,6 +2459,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the private key.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2760,6 +2772,10 @@ public prop format: String
 
 **Function:** Gets the format of the public key.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2771,6 +2787,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the public key.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -3038,6 +3058,10 @@ public prop pubKey: PubKey
 
 **Function:** Gets the public key in the key pair.
 
+**Type:** [PubKey](#class-pubkey)
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -3049,6 +3073,10 @@ public prop priKey: PriKey
 ```
 
 **Function:** Gets the private key in the key pair.
+
+**Type:** [PriKey](#class-prikey)
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -3073,6 +3101,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the verifier.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Signature
 
@@ -3166,7 +3198,7 @@ public func update(data: DataBlob, callback: AsyncCallback<Unit>): Unit
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -3234,7 +3266,7 @@ public func verify(data: DataBlob, signatureData: DataBlob, callback: AsyncCallb
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3251,7 +3283,7 @@ import kit.PerformanceAnalysisKit.Hilog
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
 let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
@@ -3305,7 +3337,7 @@ public func verify(signatureData: DataBlob, callback: AsyncCallback<Bool>, data!
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3322,7 +3354,7 @@ import kit.PerformanceAnalysisKit.Hilog
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
 let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
@@ -3381,7 +3413,7 @@ public func recover(signatureData: DataBlob, callback: AsyncCallback<?DataBlob>)
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -3397,7 +3429,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|NoHash|Recover")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
@@ -3499,7 +3531,7 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
   | :---- | :--- |
   | 801 | this operation is not supported. |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17620003 | Parameter check failed. |
   | 17620004 | Invalid function call. |
   | 17630001 | Crypto operation error. |
