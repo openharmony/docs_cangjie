@@ -6,7 +6,7 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-fileuri模块提供通过PATH获取文件统一资源标识符（Uniform Resource Identifier，URI）的能力，后续可通过使用[ohos.file_fs（文件管理）](cj-apis-file_fs.md)进行相关操作，如open、read、write等，以实现文件分享。
+fileuri模块提供通过PATH获取文件统一资源标识符（Uniform Resource Identifier，URI）的能力，后续可通过使用[ohos.file.fs（文件管理）](cj-apis-file_fs.md)进行相关操作，如open、read、write等，以实现文件分享。
 
 ## 导入模块
 

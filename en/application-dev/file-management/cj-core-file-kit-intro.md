@@ -60,7 +60,7 @@ Common usage scenarios for Core File Kit:
 
 ### Application File Access Framework
 
-The application file access framework is implemented through basic file operation interfaces ([ohos.file_fs](../reference/CoreFileKit/cj-apis-file_fs.md)). Developers do not need to understand the internal implementation. For details, refer to [Interface Description](./cj-app-file-access.md#interface-description).
+The application file access framework is implemented through basic file operation interfaces ([ohos.file.fs](../reference/CoreFileKit/cj-apis-file_fs.md)). Developers do not need to understand the internal implementation. For details, refer to [Interface Description](./cj-app-file-access.md#interface-description).
 
 ### User File Access Framework
 
