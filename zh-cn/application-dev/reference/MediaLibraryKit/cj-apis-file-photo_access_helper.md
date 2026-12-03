@@ -699,6 +699,130 @@ try {
 }
 ```
 
+## class BaseSelectOptions
+
+```cangjie
+public open class BaseSelectOptions {}
+```
+
+**功能：** 定义从相册中选择媒体文件的基础选项。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isPhotoTakingSupported
+
+```cangjie
+public mut prop isPhotoTakingSupported: ?Bool
+```
+
+**功能：** 是否支持拍照。true表示支持，false表示不支持。
+
+**类型：** ?Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isPreviewForSingleSelectionSupported
+
+```cangjie
+public mut prop isPreviewForSingleSelectionSupported: ?Bool
+```
+
+**功能：** 选中单张图片时是否启用全图预览。true表示启用，false表示禁用，未设置时默认值为true。
+
+**类型：** ?Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isSearchSupported
+
+```cangjie
+public mut prop isSearchSupported: ?Bool
+```
+
+**功能：** 图片是否可搜索。true表示可搜索，false表示不可搜索。
+
+**类型：** ?Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop maxSelectNumber
+
+```cangjie
+public mut prop maxSelectNumber: ?Int32
+```
+
+**功能：** 可选择媒体文件的最大数量。未设置时默认值为50，最大值为500。
+
+**类型：** ?Int32
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop mimeType
+
+```cangjie
+public mut prop mimeType: ?PhotoViewMimeTypes
+```
+
+**功能：** 可选择的媒体文件类型。未设置时默认为[IMAGE_VIDEO_TYPE](#enum-photoviewmimetypes)。
+
+**类型：** ?[PhotoViewMimeTypes](#enum-photoviewmimetypes)
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop preselectedUris
+
+```cangjie
+public mut prop preselectedUris: ?Array<String>
+```
+
+**功能：** 预选择的图片uri。
+
+**类型：** ?Array\<String>
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop recommendationOptions
+
+```cangjie
+public mut prop recommendationOptions: ?RecommendationOptions
+```
+
+**功能：** 图片推荐选项。
+
+**类型：** ?[RecommendationOptions](#class-recommendationoptions)
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
 ## class ChangeData
 
 ```cangjie
@@ -3398,6 +3522,364 @@ public init(fileNameExtension: String, photoType: PhotoType, title!: String = ""
 |title|String|否|""| **命名参数。** 图片或者视频的标题，不传入时由系统生成。|
 |subtype|[PhotoSubtype](#enum-photosubtype)|否|Default| **命名参数。** 图片或者视频的文件子类型[PhotoSubtype](#enum-photosubtype)，不传入时默认为Default。|
 
+## class PhotoSelectOptions
+
+```cangjie
+public class PhotoSelectOptions <: BaseSelectOptions {
+    public init(
+        mimeType!: ?PhotoViewMimeTypes = None,
+        maxSelectNumber!: ?Int32 = None,
+        isSearchSupported!: ?Bool = None,
+        isPhotoTakingSupported!: ?Bool = None,
+        recommendationOptions!: ?RecommendationOptions = None,
+        preselectedUris!: ?Array<String> = None,
+        isPreviewForSingleSelectionSupported!: ?Bool = None,
+        isEditSupported!: ?Bool = None,
+        isOriginalSupported!: ?Bool = None,
+        subWindowName!: ?String = None
+    )
+}
+```
+
+**功能：** 定义从相册中选择图片或视频的选项，继承自[BaseSelectOptions](#class-baseselectoptions)。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isEditSupported
+
+```cangjie
+public mut prop isEditSupported: ?Bool
+```
+
+**功能：** 图片是否可编辑。true表示可编辑，false表示不可编辑。
+
+**类型：** ?Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isOriginalSupported
+
+```cangjie
+public mut prop isOriginalSupported: ?Bool
+```
+
+**功能：** 是否显示选择原图的按钮。true表示显示，false表示不显示，未设置时默认值为false。
+
+**类型：** ?Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop subWindowName
+
+```cangjie
+public mut prop subWindowName: ?String
+```
+
+**功能：** 子窗口的名称。
+
+**类型：** ?String
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### init(PhotoSelectOptions)
+
+```cangjie
+public init(
+    mimeType!: ?PhotoViewMimeTypes = None,
+    maxSelectNumber!: ?Int32 = None,
+    isSearchSupported!: ?Bool = None,
+    isPhotoTakingSupported!: ?Bool = None,
+    recommendationOptions!: ?RecommendationOptions = None,
+    preselectedUris!: ?Array<String> = None,
+    isPreviewForSingleSelectionSupported!: ?Bool = None,
+    isEditSupported!: ?Bool = None,
+    isOriginalSupported!: ?Bool = None,
+    subWindowName!: ?String = None
+)
+```
+
+**功能：** 构造PhotoSelectOptions对象。各参数未设置（None）时的默认行为：mimeType默认为IMAGE_VIDEO_TYPE，maxSelectNumber默认值为50，isSearchSupported/isPhotoTakingSupported/isPreviewForSingleSelectionSupported/isEditSupported默认值为true，isOriginalSupported默认值为false。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|mimeType|?[PhotoViewMimeTypes](#enum-photoviewmimetypes)|否|None| **命名参数。** 可选择的媒体文件类型，未设置时默认为IMAGE_VIDEO_TYPE。|
+|maxSelectNumber|?Int32|否|None| **命名参数。** 可选择媒体文件的最大数量，未设置时默认值为50，最大值为500。|
+|isSearchSupported|?Bool|否|None| **命名参数。** 图片是否可搜索，未设置时默认值为true。|
+|isPhotoTakingSupported|?Bool|否|None| **命名参数。** 是否支持拍照，未设置时默认值为true。|
+|recommendationOptions|?[RecommendationOptions](#class-recommendationoptions)|否|None| **命名参数。** 图片推荐选项。|
+|preselectedUris|?Array\<String>|否|None| **命名参数。** 预选择的图片uri。|
+|isPreviewForSingleSelectionSupported|?Bool|否|None| **命名参数。** 选中单张图片时是否启用全图预览，未设置时默认值为true。|
+|isEditSupported|?Bool|否|None| **命名参数。** 图片是否可编辑，未设置时默认值为true。|
+|isOriginalSupported|?Bool|否|None| **命名参数。** 是否显示选择原图的按钮，未设置时默认值为false。|
+|subWindowName|?String|否|None| **命名参数。** 子窗口的名称。|
+
+## class PhotoSelectResult
+
+```cangjie
+public class PhotoSelectResult {}
+```
+
+**功能：** 图片选择器的选择结果。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop isOriginalPhoto
+
+```cangjie
+public mut prop isOriginalPhoto: Bool
+```
+
+**功能：** 选择的媒体文件是否为原图。true表示是原图，false表示不是原图，默认值为false。
+
+**类型：** Bool
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop photoUris
+
+```cangjie
+public mut prop photoUris: Array<String>
+```
+
+**功能：** 用户选择的媒体文件uri列表。该uri列表具有永久授权，需通过[getAssets](#func-getassetsfetchoptions-1)接口使用。
+
+**类型：** Array\<String>
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+## class PhotoViewPicker
+
+```cangjie
+public class PhotoViewPicker {
+    public init()
+}
+```
+
+**功能：** PhotoViewPicker提供图片选择相关接口，供用户选择图片或视频。使用PhotoViewPicker的接口前，需要创建PhotoViewPicker实例。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### init()
+
+```cangjie
+public init()
+```
+
+**功能：** 构造PhotoViewPicker对象。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### func select(PhotoSelectOptions, AsyncCallback\<PhotoSelectResult>)
+
+```cangjie
+public func select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSelectResult>): Unit
+```
+
+**功能：** 通过选择模式拉起photoPicker界面，用户可以选择一个或多个图片/视频。传入参数PhotoSelectOptions对象，通过callback异步返回PhotoSelectResult对象。
+
+> **说明：**
+>
+> 此接口返回的PhotoSelectResult对象中的photoUris具有永久授权，可通过调用接口[getAssets](#func-getassetsfetchoptions-1)去使用。具体操作请参考媒体文件URI的使用方式。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|说明|
+|:---|:---|:---|:---|
+|option|[PhotoSelectOptions](#class-photoselectoptions)|是|photoPicker选择选项。|
+|callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|是|callback返回photoPicker选择后的结果集。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 13900042 | Unknown error. |
+
+**示例：**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.MediaLibraryKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+func example() {
+    let photoPicker = PhotoViewPicker()
+    let photoSelectOptions = PhotoSelectOptions()
+    photoSelectOptions.mimeType = PhotoViewMimeTypes.ImageVideoType
+    photoSelectOptions.maxSelectNumber = 5
+    photoPicker.select(photoSelectOptions, {err: Option<BusinessException>, data: Option<PhotoSelectResult> =>
+        if (let Some(r) <- data) {
+            Hilog.info(0, "test", "select successfully, photoUris: ${r.photoUris.size}")
+        }
+        if (let Some(e) <- err) {
+            Hilog.error(0, "test", "select failed: ${e.code}, ${e.message}")
+        }
+    })
+}
+```
+
+### func select(AsyncCallback\<PhotoSelectResult>)
+
+```cangjie
+public func select(callback: AsyncCallback<PhotoSelectResult>): Unit
+```
+
+**功能：** 通过选择模式拉起photoPicker界面，用户可以选择一个或多个图片/视频。传入callback，异步返回PhotoSelectResult对象。
+
+> **说明：**
+>
+> 此接口返回的PhotoSelectResult对象中的photoUris具有永久授权，可通过调用接口[getAssets](#func-getassetsfetchoptions-1)去使用。具体操作请参考媒体文件URI的使用方式。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|说明|
+|:---|:---|:---|:---|
+|callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|是|callback返回photoPicker选择后的结果集。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 13900042 | Unknown error. |
+
+**示例：**
+
+<!-- compile -->
+
+```cangjie
+// index.cj
+
+import kit.MediaLibraryKit.*
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+func example() {
+    let photoPicker = PhotoViewPicker()
+    photoPicker.select({err: Option<BusinessException>, data: Option<PhotoSelectResult> =>
+        if (let Some(r) <- data) {
+            Hilog.info(0, "test", "select successfully, photoUris: ${r.photoUris.size}")
+        }
+        if (let Some(e) <- err) {
+            Hilog.error(0, "test", "select failed: ${e.code}, ${e.message}")
+        }
+    })
+}
+```
+
+## class RecommendationOptions
+
+```cangjie
+public class RecommendationOptions {
+    public init(recommendationType!: ?RecommendationType = None, textContextInfo!: ?TextContextInfo = None)
+}
+```
+
+**功能：** 定义图片推荐选项。推荐功能依赖设备侧的图片数据分析能力，不同设备存在差异。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop recommendationType
+
+```cangjie
+public mut prop recommendationType: ?RecommendationType
+```
+
+**功能：** 推荐图片的类型。
+
+**类型：** ?[RecommendationType](#enum-recommendationtype)
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop textContextInfo
+
+```cangjie
+public mut prop textContextInfo: ?TextContextInfo
+```
+
+**功能：** 推荐图片的文本上下文。recommendationType与textContextInfo同时设置时，textContextInfo优先于recommendationType。
+
+**类型：** ?[TextContextInfo](#class-textcontextinfo)
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### init(?RecommendationType, ?TextContextInfo)
+
+```cangjie
+public init(recommendationType!: ?RecommendationType = None, textContextInfo!: ?TextContextInfo = None)
+```
+
+**功能：** 构造RecommendationOptions对象。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|recommendationType|?[RecommendationType](#enum-recommendationtype)|否|None| **命名参数。** 推荐图片的类型。|
+|textContextInfo|?[TextContextInfo](#class-textcontextinfo)|否|None| **命名参数。** 推荐图片的文本上下文。|
+
 ## class RequestOptions
 
 ```cangjie
@@ -3427,6 +3909,54 @@ public var deliveryMode: DeliveryMode
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 **起始版本：** 22
+
+## class TextContextInfo
+
+```cangjie
+public class TextContextInfo {
+    public init(text!: ?String = None)
+}
+```
+
+**功能：** 定义推荐图片的文本上下文信息。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### prop text
+
+```cangjie
+public mut prop text: ?String
+```
+
+**功能：** 用于推荐图片的文本。文本长度不能超过250个字符，默认值为空字符串。
+
+**类型：** ?String
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+### init(?String)
+
+```cangjie
+public init(text!: ?String = None)
+```
+
+**功能：** 构造TextContextInfo对象。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|text|?String|否|None| **命名参数。** 用于推荐图片的文本，不能超过250个字符。|
 
 ## enum AlbumKeys
 
