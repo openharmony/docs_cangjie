@@ -1030,9 +1030,8 @@ public mut prop videoWidth: ?String
 public class AVMetadataExtractor {}
 ```
 
-**功能：** 元数据获取类，用于从媒体资源中获取元数据、缩略图。在调用AVMetadataExtractor的方法前，需要先通过media.createAVMetadataExtractor构建一个AVMetadataExtractor实例。
-- - - 元数据获取类，用于从媒体资源中获取元数据。在调用AVMetadataExtractor的方法前，需要先通过createAVMetadataExtractor()构建一个AVMetadataExtractor实例。
-获取音频或视频元数据、视频缩略图的demo可参考：使用AVMetadataExtractor提取音视频元数据信息(
+**功能：** 元数据获取类，用于从媒体资源中获取元数据、缩略图。在调用AVMetadataExtractor的方法前，需要先通过createAVMetadataExtractor()构建一个AVMetadataExtractor实例。
+获取音频或视频元数据、视频缩略图的demo可参考：[使用AVMetadataExtractor提取音视频元数据信息](../../media/media/cj-avmetadataextractor.md)。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVMetadataExtractor
 
@@ -1166,11 +1165,9 @@ public class AVPlayer {}
 ```
 
 **功能：** 播放管理接口，用于管理和播放媒体资源。支持音视频播放、播放控制（播放、暂停、停止、跳转、倍速等）、状态管理和事件监听。适用于本地音视频播放、网络流媒体播放、直播等多种场景。使用AVPlayer可以快速实现播放功能，简化开发流程，提升应用性能和用户体验。在调用AVPlayer的方法前，需要先通过createAVPlayer()构建一个AVPlayer实例。
-- 
-- 
 在使用AVPlayer实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。onStateChange(...)：监听播放状态机AVPlayerState切换。onError(...)：监听错误事件。
 应用需要控制AVPlayer实例数量，播放结束后应及时调用release()释放资源。建议同时持有的AVPlayer实例数量不超过合理范围，避免内存消耗过大触发系统保护机制终止应用。
-音视频播放开发指导请参考：使用AVPlayer播放音频(
+音视频播放开发指导请参考：[使用AVPlayer播放音频](../../media/media/cj-avplayer-playback.md)。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -1342,7 +1339,7 @@ public mut prop surfaceId: ?String
 public mut prop url: ?String
 ```
 
-**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码: 201 权限校验失败。 - - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
+**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码: 201 权限校验失败。 - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
 
 **类型：** ?String
 
@@ -3816,7 +3813,7 @@ public class AVRecorder {}
 ```
 
 **功能：** AVRecorder是音视频录制管理类，用于音视频录制的全流程管理，支持音频录制、视频录制及音视频混合录制，可灵活配置编码参数、添加水印、设置元数据、监听录制状态和错误事件等。适用于录制音视频并保存到文件的场景，包括需要在音频流打断期间保持录制连续性、实时监控音频振幅等场景。在调用AVRecorder的方法前，需要先调用createAVRecorder接口构建一个AVRecorder实例。典型录制流程：[createAVRecorder](#func-createavrecorderasynccallbackavrecorder) → prepare → getInputSurface（纯视频/音视频录制时） → start → pause/resume → stop → release。
-- - - 相机视频录制功能需配合相机模块使用，相机模块接口的使用详情请参考相机管理。
+- 相机视频录制功能需配合相机模块使用，相机模块接口的使用详情请参考相机管理。
 - 使用相机进行视频录制时，需要与相机模块配合，相机模块接口的使用详情见相机管理。
 音视频录制示例可参考：音频录制开发指导、视频录制开发指导。
 
@@ -5224,7 +5221,6 @@ public class AVTranscoder {}
 ```
 
 **功能：** 视频转码管理接口，用于视频转码。在调用AVTranscoder的方法前，需要先通过createAVTranscoder()构建一个AVTranscoder实例。
-- - 
 视频转码demo可参考：视频转码开发指导。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
@@ -6692,14 +6688,14 @@ public class SoundPool {}
 ```
 
 **功能：** 音频池提供了短音频的加载、播放、音量设置、循环设置、停止播放、资源卸载等功能。SoundPool适用于游戏音效、UI交互音效、通知音等需要快速响应和低延迟播放的场景。
-- - 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool（音频池）。
-- - 在使用SoundPool实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。
+- 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool（音频池）。
+- 在使用SoundPool实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。
 - on('loadComplete')：监听资源加载完成。建议开发者监听此回调以确保音频在加载完成后进行播放。
 - on('playFinishedWithStreamId')：监听播放完成，同时返回播放结束的音频的streamId。
 - on('playFinished')：监听播放完成。
 - on('error')：监听错误事件。
 - on('errorOccurred')：监听错误事件，同时返回errorInfo。
-- SoundPool目前不支持后台播放、设置音频打断等音频焦点策略和跳过音频头尾的静音帧。SoundPool低时延播放可参考使用SoundPool播放短音频(
+- SoundPool目前不支持后台播放、设置音频打断等音频焦点策略和跳过音频头尾的静音帧。SoundPool低时延播放可参考[使用SoundPool播放短音频](../../media/media/cj-soundpool.md)。
 SoundPool需要和本模块配合使用，需要先通过createSoundPool完成音频池实例的创建。
 
 **系统能力：** SystemCapability.Multimedia.Media.SoundPool
@@ -8632,7 +8628,7 @@ SeekClosest
 SeekContinuous
 ```
 
-**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekcontinuousUnsupported错误（参考AVErrorCode），同时画面更新的流畅性会降低。 该Seek模式不会触发on('seekDone')事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
+**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekContinuousUnsupported错误（参考AVErrorCode），同时画面更新的流畅性会降低。 该Seek模式不会触发on('seekDone')事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 
@@ -8718,7 +8714,7 @@ public enum SwitchMode {
 }
 ```
 
-**功能：** 可通过selectTrack方法作为参数传递下去，当前DASH/HLS协议视频轨均支持该扩展参数（
+**功能：** 可通过selectTrack方法作为参数传递下去，当前DASH/HLS协议视频轨均支持该扩展参数（参见[SwitchMode](#enum-switchmode)）。
 
 **扩展：**
 

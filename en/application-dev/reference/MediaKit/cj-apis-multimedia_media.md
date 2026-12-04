@@ -1172,7 +1172,7 @@ public class AVPlayer {}
 
 When using AVPlayer instance methods, developers are advised to register related callbacks to proactively obtain the current state changes. onStateChange(...): listens for the AVPlayerState state machine switching. onError(...): listens for error events.
 The application needs to control the number of AVPlayer instances and should call release() in a timely manner after playback ends to release resources. It is recommended that the number of simultaneously held AVPlayer instances be within a reasonable range, so as to avoid excessive memory consumption that triggers the system protection mechanism to terminate the application.
-For the audio/video playback development guide, see: Playing Audio Using AVPlayer.
+For the audio/video playback development guide, see: [Playing Audio Using AVPlayer](../../media/media/cj-avplayer-playback.md).
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -5226,7 +5226,6 @@ public class AVTranscoder {}
 ```
 
 **Function:** Video transcoding management API, used for video transcoding. Before calling methods of AVTranscoder, you need to create an AVTranscoder instance through createAVTranscoder().
-- -
 For video transcoding demo, see Video Transcoding Development Guide.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
@@ -6694,14 +6693,14 @@ public class SoundPool {}
 ```
 
 **Function:** The audio pool provides functions such as loading, playing, volume setting, loop setting, stop playing, and resource unloading of short audio. SoundPool is applicable to scenarios that require quick response and low-latency playback, such as game sound effects, UI interaction sound effects, and notification sounds.
-- - This page contains only the system APIs of this module. For other public APIs, see SoundPool (Audio Pool).
-- - When using methods of a SoundPool instance, developers are advised to register related callbacks and proactively obtain the current state changes.
+- This page contains only the system APIs of this module. For other public APIs, see SoundPool (Audio Pool).
+- When using methods of a SoundPool instance, developers are advised to register related callbacks and proactively obtain the current state changes.
 - on('loadComplete'): listens for resource loading completion. Developers are advised to listen for this callback to ensure that audio is played after loading is complete.
 - on('playFinishedWithStreamId'): listens for playback completion and returns the streamId of the audio that has finished playing.
 - on('playFinished'): listens for playback completion.
 - on('error'): listens for error events.
 - on('errorOccurred'): listens for error events and returns errorInfo.
-- SoundPool currently does not support background playback, audio interruption setting, or other audio focus policies, and cannot skip silent frames at the beginning or end of audio. For low-latency playback with SoundPool, see Playing Short Audio with SoundPool (
+- SoundPool currently does not support background playback, audio interruption setting, or other audio focus policies, and cannot skip silent frames at the beginning or end of audio. For low-latency playback with SoundPool, see [Playing Short Audio with SoundPool](../../media/media/cj-soundpool.md).
 SoundPool must be used together with this module. You need to create an audio pool instance through createSoundPool first.
 
 **System Capability:** SystemCapability.Multimedia.Media.SoundPool
@@ -8634,7 +8633,7 @@ SeekClosest
 SeekContinuous
 ```
 
-**Function:** This mode provides a seek experience with smooth and continuous picture changes. Applications can call the seek method continuously together with a progress bar control, and AVPlayer continuously updates the picture smoothly based on the seek calls. Applications can call the isSeekContinuousSupported method to learn from the return result whether the video source supports this seek mode. If this seek mode is used for a video source that does not support it, the AverrSeekcontinuousUnsupported error is reported (see AVErrorCode), and the smoothness of picture updates is reduced. This seek mode does not trigger the on('seekDone') event. When an application needs to exit the seek in this mode, it must call `seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)` to end the seek in this mode.
+**Function:** This mode provides a seek experience with smooth and continuous picture changes. Applications can call the seek method continuously together with a progress bar control, and AVPlayer continuously updates the picture smoothly based on the seek calls. Applications can call the isSeekContinuousSupported method to learn from the return result whether the video source supports this seek mode. If this seek mode is used for a video source that does not support it, the AverrSeekContinuousUnsupported error is reported (see AVErrorCode), and the smoothness of picture updates is reduced. This seek mode does not trigger the on('seekDone') event. When an application needs to exit the seek in this mode, it must call `seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)` to end the seek in this mode.
 
 **System Capability:** SystemCapability.Multimedia.Media.Core
 
@@ -8720,7 +8719,7 @@ public enum SwitchMode {
 }
 ```
 
-**Function:** It can be passed as a parameter to the selectTrack method. Currently, both DASH and HLS protocol video tracks support this extended parameter (
+**Function:** It can be passed as a parameter to the selectTrack method. Currently, both DASH and HLS protocol video tracks support this extended parameter (see [SwitchMode](#enum-switchmode)).
 
 **Parent Types:**
 
