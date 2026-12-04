@@ -4577,7 +4577,7 @@ StringValue(String)
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**Function:** The JavaScript script is passed as a byte array.
+**Function:** The JavaScript script is passed as a byte array of [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) type.
 
 **System Capability:** SystemCapability.Web.Webview.Core
 

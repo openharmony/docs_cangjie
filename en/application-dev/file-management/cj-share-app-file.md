@@ -10,7 +10,7 @@ File sharing between applications is the process of sharing files through URIs (
 
 ## Sharing Files by Launching File Handler Applications (startAbility)
 
-Based on the [File Picker (startAbility)](../application-models/cj-file-processing-apps-startup.md) sharing method, applications can share individual files. The receiving application can open the URI using [ohos.file_fs's open](../reference/CoreFileKit/cj-apis-file_fs.md#static-func-openstring-int64) and perform read/write operations.
+Based on the [File Picker (startAbility)](../application-models/cj-file-processing-apps-startup.md) sharing method, applications can share individual files. The receiving application can open the URI using [ohos.file.fs's open](../reference/CoreFileKit/cj-apis-file_fs.md#static-func-openstring-int64) and perform read/write operations.
 
 ## Shareable Directories for Applications
 

@@ -657,6 +657,7 @@
             <!--RP6--><!--RP6End-->
             - 受限开放能力
                 - [系统相册资源使用指导](media/medialibrary/cj-photoAccessHelper-systemAlbum-guidelines.md)
+                - [图片选择器使用指导](media/medialibrary/cj-photoViewPicker-guidelines.md)
     - 图形
         - ArkGraphics 2D（方舟2D图形服务）
             - [ArkGraphics 2D简介](graphics/cj-arkgraphics2D-introduction.md)

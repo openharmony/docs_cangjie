@@ -12,6 +12,7 @@ Navigation组件是路由导航的根视图容器，一般作为Page页面的根
 >
 > - Navigation嵌套使用Navigation时，内层Navigation的生命周期不和外层Navigation以及[全模态](./cj-universal-attribute-bindcontentcover.md)的生命周期进行联动。
 > - NavDestination未设置主副标题并且没有返回键时，不显示标题栏。
+> - 不建议在[aboutToAppear](./cj-custom-component-lifecycle.md#func-abouttoappear)中使用栈操作，此时的页面还未构建完成，可能导致白屏或跳转失败等问题。
 
 ## 导入模块
 
@@ -95,7 +96,7 @@ public func hideTitleBar(hide: ?Bool, animated!: ?Bool = None): This
 public func navDestination(builder: ?(String, Any) -> Unit): This
 ```
 
-**功能：** 创建NavDestination组件。使用builder函数，基于name构造NavDestination组件。builder下只能有一个根节点。
+**功能：** 创建NavDestination组件。使用builder函数，基于name构造NavDestination组件。builder下只能有一个根节点。builder中允许在NavDestination组件外包含一层自定义组件，但自定义组件不允许设置属性和事件，否则仅显示空白。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
