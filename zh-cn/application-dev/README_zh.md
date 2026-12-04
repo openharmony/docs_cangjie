@@ -30,6 +30,7 @@
             - [Test Kit（应用测试服务）](application-test/README_zh.md)（Beta特性）
             - [调试命令](tools/README_zh.md)（Beta特性）
     - 媒体
+        - [Audio Kit（音频服务）](media/audio/README_zh.md)（Beta特性）
         - [Camera Kit（相机服务）](media/camera/README_zh.md)（Beta特性）
         - [Image Kit（图片处理服务）](media/image/README_zh.md)（Beta特性）
         - [Media Kit（媒体服务）](media/media/README_zh.md)（Beta特性）

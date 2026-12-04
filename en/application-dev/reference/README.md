@@ -14,6 +14,7 @@
 - [ArkUI API Reference](arkui-cj/README.md)(Beta Feature)
 - [ArkWeb API Reference](ArkWeb/README.md)(Beta Feature)
 - [Basic Services Kit API Reference](BasicServicesKit/README.md)(Beta Feature)
+- [Audio Kit API Reference](AudioKit/README.md)(Beta Feature)
 - [Camera Kit API Reference](CameraKit/README.md)(Beta Feature)
 - [Connectivity Kit API Reference](ConnectivityKit/README.md)(Beta Feature)
 - [Core File Kit API Reference](CoreFileKit/README.md)(Beta Feature)
