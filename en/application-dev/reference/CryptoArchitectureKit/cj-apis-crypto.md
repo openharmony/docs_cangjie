@@ -395,7 +395,7 @@ Applies to symmetric encryption/decryption modes that require parameters such as
 mut var algName: String
 ```
 
-**Description:** Indicates the algorithm mode of symmetric encryption/decryption parameters. Optional values are as follows:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB mode.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode.
+**Description:** Indicates the algorithm mode of symmetric encryption/decryption parameters. Optional values are as follows:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB mode.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode.
 
 **Type:** String
 
@@ -574,7 +574,7 @@ try {
 }  
 ```  
 
-### func update(DataBlob)  
+### func update(DataBlob)
 
 ```cangjie  
 public func update(data: DataBlob): DataBlob  
@@ -645,7 +645,7 @@ try {
 }  
 ```  
 
-## class Mac  
+## class Mac
 
 ```cangjie  
 public class Mac {}  
@@ -657,7 +657,7 @@ public class Mac {}
 
 **Since Version:** 22  
 
-### prop algName  
+### prop algName
 
 ```cangjie  
 public prop algName: String  
@@ -673,7 +673,7 @@ public prop algName: String
 
 **Since Version:** 22  
 
-### func initialize(SymKey)  
+### func initialize(SymKey)
 
 ```cangjie  
 public func initialize(key: SymKey): Unit  
@@ -712,7 +712,7 @@ try {
 }  
 ```  
 
-### func doFinal()  
+### func doFinal()
 
 ```cangjie  
 public func doFinal(): DataBlob  
@@ -754,7 +754,7 @@ try {
 }  
 ```  
 
-### func getMacLength()  
+### func getMacLength()
 
 ```cangjie  
 public func getMacLength(): UInt32  
@@ -797,7 +797,7 @@ try {
 }  
 ```  
 
-### func update(DataBlob)  
+### func update(DataBlob)
 
 ```cangjie  
 public func update(input: DataBlob): Unit  
@@ -835,8 +835,10 @@ try {
     mac.update(blob)  
 } catch (e: BusinessException) {  
     Hilog.info(0, "test", "${e.message}")  
-}  
-```## class Md
+}
+```
+
+## class Md
 
 ```cangjie
 public class Md {}
@@ -1078,7 +1080,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 try {
     let rand = createRandom()
-    let promiseGenerateRand = rand.generateRandom(12)
+    let randomData = rand.generateRandom(12)
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -1199,7 +1201,6 @@ public func clearMem(): Unit
 // index.cj
 
 import kit.CryptoArchitectureKit.*
-import kit.PerformanceAnalysisKit.*
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -1252,7 +1253,6 @@ public func getEncoded(): DataBlob
 // index.cj
 
 import kit.CryptoArchitectureKit.*
-import kit.PerformanceAnalysisKit.*
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -1264,7 +1264,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## class SymKeyGenerator
+```
+
+## class SymKeyGenerator
 
 ```cangjie
 public class SymKeyGenerator {}
@@ -1493,7 +1495,7 @@ public init(algName: String, iv: DataBlob, aad: DataBlob, authTag: DataBlob)
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
 | iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv, with a length of 7 bytes. |
 | aad | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter aad, with a length of 8 bytes. |
 | authTag | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter authTag, with a length of 12 bytes. When encrypting in CCM mode, you need to obtain the DataBlob output by doFinal() or doFinalSync() and extract its last 12 bytes as the authTag in the CcmParamsSpec parameter for the init() or initSync() method during decryption. |
@@ -1510,7 +1512,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let ccm = GcmParamsSpec("CcmParamsSpec", DataBlob(Array<UInt8>(7, repeat: 1)), DataBlob(Array<UInt8>(8, repeat: 1)), DataBlob(Array<UInt8>(12, repeat: 1)))
+    let ccm = CcmParamsSpec("CcmParamsSpec", DataBlob(Array<UInt8>(7, repeat: 1)), DataBlob(Array<UInt8>(8, repeat: 1)), DataBlob(Array<UInt8>(12, repeat: 1)))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -1654,7 +1656,7 @@ public init(algName: String, iv: DataBlob, aad: DataBlob, authTag: DataBlob)
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/>- IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/>- IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
 | iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv, with a length of 12 bytes. |
 | aad | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter aad, with a length of 8 bytes. |
 | authTag | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter authTag, with a length of 16 bytes.<br/>When encrypting in GCM mode, you need to obtain the [DataBlob](#struct-datablob) output by [doFinal()](#func-dofinaldatablob) and extract its last 16 bytes as the authTag in the [GcmParamsSpec](#struct-gcmparamsspec) parameter for the [createCipher(String)](#func-createcipherstring) method during decryption. |
@@ -1675,7 +1677,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## struct IvParamsSpec
+```
+
+## struct IvParamsSpec
 
 ```cangjie
 public struct IvParamsSpec <: ParamsSpec {
@@ -1705,7 +1709,7 @@ Applicable to encryption/decryption modes that only use iv as a parameter, such 
 public mut prop iv: DataBlob
 ```
 
-**Function:** Specifies the encryption/decryption parameter iv. Common values are as follows:<br/>- For AES in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes<br/>- For 3DES in CBCMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 8 bytes<br/>- For SM4 in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes.
+**Function:** Specifies the encryption/decryption parameter iv. Common values are as follows:<br/>- For AES in CBC, CTR, OFB, CFB modes: iv length is 16 bytes<br/>- For 3DES in CBC, OFB, CFB modes: iv length is 8 bytes<br/>- For SM4 in CBC, CTR, OFB, CFB modes: iv length is 16 bytes.
 
 **Type:** [DataBlob](#struct-datablob)
 
@@ -1731,8 +1735,8 @@ public init(algName: String, iv: DataBlob)
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Possible values:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
-| iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv. Common values:<br/>- For AES in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes<br/>- For 3DES in CBCMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 8 bytes<br/>- For SM4 in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Possible values:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv. Common values:<br/>- For AES in CBC, CTR, OFB, CFB modes: iv length is 16 bytes<br/>- For 3DES in CBC, OFB, CFB modes: iv length is 8 bytes<br/>- For SM4 in CBC, CTR, OFB, CFB modes: iv length is 16 bytes. |
 
 **Example:**
 
@@ -2355,7 +2359,7 @@ try {
                 if (let Some(kp1) <- keyPair1) {
                     Hilog.info(0, "", "convertKey success, pubKey format: ${kp1.pubKey.format}")
                 }
-            }, pubKey!: Some(pubEncoded), priKey!: Some(priEncoded))
+            }, pubKey: Some(pubEncoded), priKey: Some(priEncoded))
         }
     })
 } catch (e: BusinessException) {
@@ -2414,7 +2418,7 @@ try {
         if (let Some(kp) <- keyPair) {
             Hilog.info(0, "", "convertPemKey success, priKey algName: ${kp.priKey.algName}")
         }
-    }, pubKey!: Some(pubKeyPem), priKey!: Some(priKeyPem))
+    }, pubKey: Some(pubKeyPem), priKey: Some(priKeyPem))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3136,7 +3140,7 @@ public func initialize(pubKey: PubKey, callback: AsyncCallback<Unit>): Unit
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3234,7 +3238,7 @@ try {
             })
         }
     })
-    Hilog.info(0, "test", "verify.update suucess")
+    Hilog.info(0, "test", "verify.update success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3306,7 +3310,7 @@ try {
             })
         }
     })
-    Hilog.info(0, "test", "verify.verify suucess")
+    Hilog.info(0, "test", "verify.verify success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3384,7 +3388,7 @@ try {
             })
         }
     })
-    Hilog.info(0, "test", "verify.verify suucess")
+    Hilog.info(0, "test", "verify.verify success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3447,14 +3451,14 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(data) <- rawData) {
-                        Hilog.info(0, "", "recover data size: %{public}d", Array<String>(["${data.data.size}"]))
+                    if (let Some(_) <- rawData) {
+                        Hilog.info(0, "", "recover success")
                     }
                 })
             })
         }
     })
-    Hilog.info(0, "test", "verify.recover suucess")
+    Hilog.info(0, "test", "verify.recover success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }

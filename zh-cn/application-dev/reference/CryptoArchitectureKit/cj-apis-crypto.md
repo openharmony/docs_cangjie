@@ -1738,7 +1738,7 @@ try {
                 if (let Some(kp1) <- keyPair1) {
                     Hilog.info(0, "", "convertKey success, pubKey format: ${kp1.pubKey.format}")
                 }
-            }, pubKey!: Some(pubEncoded), priKey!: Some(priEncoded))
+            }, pubKey: Some(pubEncoded), priKey: Some(priEncoded))
         }
     })
 } catch (e: BusinessException) {
@@ -1797,7 +1797,7 @@ try {
         if (let Some(kp) <- keyPair) {
             Hilog.info(0, "", "convertPemKey success, priKey algName: ${kp.priKey.algName}")
         }
-    }, pubKey!: Some(pubKeyPem), priKey!: Some(priKeyPem))
+    }, pubKey: Some(pubKeyPem), priKey: Some(priKeyPem))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -2760,7 +2760,7 @@ try {
                         if (let Some(r) <- res) {
                             Hilog.info(0, "", "verify result: ${r}")
                         }
-                    }, None)
+                    })
                 })
             })
         }
@@ -2827,8 +2827,8 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(data) <- rawData) {
-                        Hilog.info(0, "", "recover data size: %{public}d", Array<String>(["${data.data.size}"]))
+                    if (let Some(_) <- rawData) {
+                        Hilog.info(0, "", "recover success")
                     }
                 })
             })
