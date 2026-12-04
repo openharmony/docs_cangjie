@@ -1259,7 +1259,7 @@ public prop duration: Int32
 public mut prop fdSrc: ?AVFileDescriptor
 ```
 
-**功能：** 媒体文件描述，只允许在idle状态下设置。不设置时，播放器无播放源，无法播放。 使用场景：应用中的媒体资源被连续存储在同一个文件中。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设一个连续存储的媒体文件： 视频1（地址偏移：0，字节长度:100）； 视频2（地址偏移：101，字节长度：50）； 视频3（地址偏移：151，字节长度：150）； 1. 播放视频1：[AVFileDescriptor](#class-avfiledescriptor) { fd = 资源句柄; offset = 0; length = 100; }。 2. 播放视频2：AVFileDescriptor { fd = 资源句柄; offset = 101; length = 50; }。 3. 播放视频3：AVFileDescriptor { fd = 资源句柄; offset = 151; length = 150; }。 假设是一个独立的媒体文件: 请使用src=fd://xx。
+**功能：** 媒体文件描述，只允许在idle状态下设置。不设置时，播放器无播放源，无法播放。 使用场景：应用中的媒体资源被连续存储在同一个文件中。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设一个连续存储的媒体文件： 视频1（地址偏移：0，字节长度：100）； 视频2（地址偏移：101，字节长度：50）； 视频3（地址偏移：151，字节长度：150）； 1. 播放视频1：[AVFileDescriptor](#class-avfiledescriptor) { fd = 资源句柄; offset = 0; length = 100; }。 2. 播放视频2：AVFileDescriptor { fd = 资源句柄; offset = 101; length = 50; }。 3. 播放视频3：AVFileDescriptor { fd = 资源句柄; offset = 151; length = 150; }。 假设是一个独立的媒体文件：请使用src=fd://xx。
 
 **类型：** ?[AVFileDescriptor](#class-avfiledescriptor)
 
@@ -1339,7 +1339,7 @@ public mut prop surfaceId: ?String
 public mut prop url: ?String
 ```
 
-**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码: 201 权限校验失败。 - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
+**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码：201 权限校验失败。 - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
 
 **类型：** ?String
 
