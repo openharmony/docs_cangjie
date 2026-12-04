@@ -22,7 +22,7 @@ For detailed API documentation, refer to [AVTranscoder API Reference](../../refe
    - onError: Mandatory event. Listens for transcoding errors.
    - onProgressUpdate: Optional event. Listens for transcoding progress. The progress value is an integer from 0 to 100.
 
-3. Set the source asset and destination asset: fdSrc is used to specify the source media file descriptor, and fdDst is used to specify the destination media file descriptor. Use AVFileDescriptor when setting them, and ensure that offset and length are consistent with the source file.
+3. Set the source asset and destination asset: use AVFileDescriptor to specify the source media file descriptor in fdSrc, and ensure that offset and length are consistent with the source file. fdDst is the destination media file descriptor, whose type is Int32.
 
 4. Configure transcoding parameters: Create an AVTranscoderConfig object and set the container format of the output file. The video and audio encoding formats, bitrate, and output resolution are optional parameters. If not set, default values are used.
 

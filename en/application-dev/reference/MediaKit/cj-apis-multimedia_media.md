@@ -5308,7 +5308,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5479,7 +5479,7 @@ createAVTranscoder { _, instance =>
 public func onError(callback: Callback0Argument): Unit
 ```
 
-**Function:** Listens for AVPlayer error events. This event is only used for error notifications and does not require the user to stop playback control. If AVPlayerState also switches to the error state, the user needs to exit the playback operation through reset() or release(). If the playback state is still error after reset() is called, it is recommended to directly call release() to exit the playback operation.
+**Function:** Listens for AVTranscoder error events. This event is only used for error notifications.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5624,7 +5624,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5684,7 +5684,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5739,7 +5739,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5795,7 +5795,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5851,7 +5851,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -6629,12 +6629,13 @@ public init(
 ```cangjie
 // index.cj
 
+import kit.AudioKit.AudioRendererRate
 import kit.MediaKit.PlayParameters
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let obj = PlayParameters(loop: Some(0), rate: Some(0), leftVolume: Some(0.8), rightVolume: Some(0.8), priority: Some(0))
+    let obj = PlayParameters(loop: Some(0), rate: Some(AudioRendererRate.RenderRateNormal), leftVolume: Some(0.8), rightVolume: Some(0.8), priority: Some(0))
     Hilog.info(0, "MediaDemo", "created")
 } catch (e: BusinessException) {
     Hilog.error(0, "MediaDemo", e.message)
@@ -6925,7 +6926,7 @@ createSoundPool(3, AudioRendererInfo(StreamUsage.StreamUsageMusic, 0)) { _, inst
 public func onError(callback: Callback0Argument): Unit
 ```
 
-**Function:** Listens for AVPlayer error events. This event is only used for error notifications and does not require the user to stop playback control. If AVPlayerState also switches to the error state, the user needs to exit the playback operation through reset() or release(). If the playback state is still error after reset() is called, it is recommended to directly call release() to exit the playback operation.
+**Function:** Subscribes to SoundPool errors. This event is used only for error prompt.
 
 **System Capability:** SystemCapability.Multimedia.Media.SoundPool
 

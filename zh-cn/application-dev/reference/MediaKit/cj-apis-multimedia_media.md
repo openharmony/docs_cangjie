@@ -5303,7 +5303,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5474,7 +5474,7 @@ createAVTranscoder { _, instance =>
 public func onError(callback: Callback0Argument): Unit
 ```
 
-**功能：** 监听AVPlayer的错误事件，该事件仅用于错误提示，不需要用户停止播控动作。如果此时AVPlayerState也切至error状态，用户需要通过reset()或者release()退出播放操作。若调用reset()方法后，播放状态仍为error状态，建议直接调用release()方法，退出播放操作。
+**功能：** 监听AVTranscoder的错误事件，该事件仅用于错误提示。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5619,7 +5619,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5679,7 +5679,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5734,7 +5734,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5790,7 +5790,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -5846,7 +5846,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 createAVTranscoder { _, instance =>
     if (let Some(obj) <- instance) {
-        obj.fdSrc = AVFileDescriptor(fd: 0, offset: 0, length: -1)
+        obj.fdSrc = AVFileDescriptor(0, offset: 0, length: -1)
         obj.fdDst = 1
         let callback: AsyncCallback<Unit> = { err: Option<BusinessException>, data: Option<Unit> =>
             if (let Some(e) <- err) {
@@ -6624,12 +6624,13 @@ public init(
 ```cangjie
 // index.cj
 
+import kit.AudioKit.AudioRendererRate
 import kit.MediaKit.PlayParameters
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let obj = PlayParameters(loop: Some(0), rate: Some(0), leftVolume: Some(0.8), rightVolume: Some(0.8), priority: Some(0))
+    let obj = PlayParameters(loop: Some(0), rate: Some(AudioRendererRate.RenderRateNormal), leftVolume: Some(0.8), rightVolume: Some(0.8), priority: Some(0))
     Hilog.info(0, "MediaDemo", "created")
 } catch (e: BusinessException) {
     Hilog.error(0, "MediaDemo", e.message)
@@ -6920,7 +6921,7 @@ createSoundPool(3, AudioRendererInfo(StreamUsage.StreamUsageMusic, 0)) { _, inst
 public func onError(callback: Callback0Argument): Unit
 ```
 
-**功能：** 监听AVPlayer的错误事件，该事件仅用于错误提示，不需要用户停止播控动作。如果此时AVPlayerState也切至error状态，用户需要通过reset()或者release()退出播放操作。若调用reset()方法后，播放状态仍为error状态，建议直接调用release()方法，退出播放操作。
+**功能：** 监听SoundPool的错误事件，该事件仅用于错误提示。
 
 **系统能力：** SystemCapability.Multimedia.Media.SoundPool
 
