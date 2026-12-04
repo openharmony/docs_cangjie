@@ -286,7 +286,7 @@ public func createSoundPool(maxStreams: Int32, audioRenderInfo: AudioRendererInf
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |maxStreams|Int32|是|-|同时播放的最大流数量，取值范围为1~32。|
-|audioRenderInfo|[AudioRendererInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiorendererinfo)|是|-|音频渲染器信息。|
+|audioRenderInfo|AudioRendererInfo|是|-|音频渲染器信息。|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[SoundPool](#class-soundpool)>|是|-|用于返回结果的回调。成功时`err`为`None`；失败时`err`包含错误信息。|
 
 **异常：**
@@ -424,10 +424,67 @@ Hilog.info(0, "MediaDemo", "fileSize: ${obj.fileSize}")
 ## class AVFileDescriptor
 
 ```cangjie
-public class AVFileDescriptor
+public class AVFileDescriptor {
+    public var fd: Int32
+    public var offset: Int64
+    public var length: Int64
+    public init(
+        fd: Int32,
+        offset!: Int64 = 0,
+        length!: Int64 = -1
+    )
+}
 ```
 
 **功能：** 音视频文件资源描述，一种特殊资源的播放方式，使用场景：应用中的音频资源被连续存储在同一个文件中，需要根据偏移量和长度进行播放。
+
+**系统能力：** SystemCapability.Multimedia.Media.Core
+
+**起始版本：** 22
+
+### var fd
+
+```cangjie
+public var fd: Int32
+```
+
+**功能：** 资源句柄，通过[getRawFd](../LocalizationKit/cj-apis-resource_manager.md#func-getrawfdstring)获取，也可以通过[open](../CoreFileKit/cj-apis-file_fs.md#static-func-openstring-int64)获取。
+
+**类型：** Int32
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.Multimedia.Media.Core
+
+**起始版本：** 22
+
+### var length
+
+```cangjie
+public var length: Int64
+```
+
+**功能：** 资源长度，需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。
+
+**类型：** Int64
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.Multimedia.Media.Core
+
+**起始版本：** 22
+
+### var offset
+
+```cangjie
+public var offset: Int64
+```
+
+**功能：** 资源偏移量，需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。
+
+**类型：** Int64
+
+**读写能力：** 可读写
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 
@@ -565,16 +622,24 @@ public func fetchFrameByTime(timeUs: Int64, options: AVImageQueryOptions, param:
 ```cangjie
 // index.cj
 
-import kit.MediaKit.AVImageQueryOptions
-import kit.MediaKit.PixelMapParams
-import kit.MediaKit.createAVImageGenerator
+import kit.MediaKit.*
+import kit.LocalizationKit.AppResource
+import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
-let generator = createAVImageGenerator()
-let param = PixelMapParams(width: 300, height: 300)
-let pic = generator.fetchFrameByTime(0, AVImageQueryOptions.AvImageQueryNextSync, param)
-Hilog.info(0, "MediaDemo", "fetchFrameByTime succeeded")
-
+try {
+    let timeUs = 0
+    let queryOption = AVImageQueryOptions.AvImageQueryNextSync
+    let param = PixelMapParams(width: 300, height: 300)
+    let generator = createAVImageGenerator()
+    let abilityContext = Global.abilityContext // 此处需手动配置模板，获取Context上下文。上下文获取方式请参见使用说明。
+    let rawFd = abilityContext.resourceManager.getRawFd("trailer.mp4")    // 请替换您的资源路径，获取文件路径参考本文使用说明
+    generator.fdSrc = AVFileDescriptor(rawFd.fd, offset: rawFd.offset, length: rawFd.length)
+    let pic = generator.fetchFrameByTime(timeUs, queryOption, param)
+    generator.release()
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
 ```
 
 ### func release()
@@ -1103,7 +1168,7 @@ public class AVPlayer {}
 **功能：** 播放管理接口，用于管理和播放媒体资源。支持音视频播放、播放控制（播放、暂停、停止、跳转、倍速等）、状态管理和事件监听。适用于本地音视频播放、网络流媒体播放、直播等多种场景。使用AVPlayer可以快速实现播放功能，简化开发流程，提升应用性能和用户体验。在调用AVPlayer的方法前，需要先通过createAVPlayer()构建一个AVPlayer实例。
 - 
 - 
-在使用AVPlayer实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。on('stateChange')：监听播放状态机AVPlayerState切换。on('error')：监听错误事件。
+在使用AVPlayer实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。onStateChange(...)：监听播放状态机AVPlayerState切换。onError(...)：监听错误事件。
 应用需要控制AVPlayer实例数量，播放结束后应及时调用release()释放资源。建议同时持有的AVPlayer实例数量不超过合理范围，避免内存消耗过大触发系统保护机制终止应用。
 音视频播放开发指导请参考：使用AVPlayer播放音频(
 
@@ -1119,7 +1184,7 @@ public mut prop audioInterruptMode: ?InterruptMode
 
 **功能：** 音频焦点模型，默认ShareMode，动态属性。 只允许在prepared、playing、paused或completed状态下设置。 在第一次调用play()之前设置， 以便此后中断模式生效。 音频焦点事件：设置audioInterruptMode后，当多个音视频资源同时播放时，会根据音频焦点模型触发audioInterrupt事件。
 
-**类型：** ?[InterruptMode](../AudioKit/cj-apis-multimedia-audio.md#enum-interruptmode)
+**类型：** ?InterruptMode
 
 **读写能力：** 可读写
 
@@ -1135,7 +1200,7 @@ public mut prop audioRendererInfo: ?AudioRendererInfo
 
 **功能：** 设置音频渲染信息。若媒体源包含视频，则usage默认值为StreamUsageMovie，否则usage默认值为StreamUsageMusic。rendererFlags默认值为0。若默认usage不满足需求，则须主动配置audio.AudioRendererInfo。 只允许在initialized状态下设置。 在第一次调用prepare()之前设置，以便音频渲染器信息在之后生效。 制约关系：- audioRendererInfo的usage变动时，会导致audioEffectMode恢复为默认值。 - 调用setLoudnessGain前需要设置audioRendererInfo，且usage参数必须是StreamUsageMusic、StreamUsageMovie或StreamUsageAudiobook。
 
-**类型：** ?[AudioRendererInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiorendererinfo)
+**类型：** ?AudioRendererInfo
 
 **读写能力：** 可读写
 
@@ -1621,7 +1686,7 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](../AudioKit/cj-apis-multimedia-audio.md#class-interruptevent)>|否|None|**命名参数。** 音频焦点变化事件回调方法。如果填写该参数，仅取消注册此回调方法，否则取消注册audioInterrupt事件的所有回调方法。|
+|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<InterruptEvent>|否|None|**命名参数。** 音频焦点变化事件回调方法。如果填写该参数，仅取消注册此回调方法，否则取消注册audioInterrupt事件的所有回调方法。|
 
 **示例：**
 
@@ -1656,7 +1721,7 @@ public func offAudioOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<Aud
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiostreamdevicechangeinfo)>|否|None|**命名参数。** 回调函数，返回当前音频流的输出设备描述信息及变化原因。如果填写该参数，仅取消注册此回调方法，否则取消注册audioOutputDeviceChangeWithInfo事件的所有回调方法。|
+|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioStreamDeviceChangeInfo>|否|None|**命名参数。** 回调函数，返回当前音频流的输出设备描述信息及变化原因。如果填写该参数，仅取消注册此回调方法，否则取消注册audioOutputDeviceChangeWithInfo事件的所有回调方法。|
 
 **示例：**
 
@@ -2298,7 +2363,7 @@ public func onAudioInterrupt(callback: Callback1Argument<InterruptEvent>): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](../AudioKit/cj-apis-multimedia-audio.md#class-interruptevent)>|是|-|音频焦点变化事件回调方法。|
+|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<InterruptEvent>|是|-|音频焦点变化事件回调方法。|
 
 **示例：**
 
@@ -2346,7 +2411,7 @@ public func onAudioOutputDeviceChangeWithInfo(callback: Callback1Argument<AudioS
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiostreamdevicechangeinfo)>|是|-|回调函数，返回当前音频流的输出设备描述信息及变化原因。|
+|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioStreamDeviceChangeInfo>|是|-|回调函数，返回当前音频流的输出设备描述信息及变化原因。|
 
 **示例：**
 
@@ -3955,7 +4020,7 @@ public func getCurrentAudioCapturerInfo(callback: AsyncCallback<AudioCapturerCha
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)>|是|-|回调函数。当获取音频采集参数成功时，err为undefined，data为获取到的audio.AudioCapturerChangeInfo，否则为错误对象。|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<AudioCapturerChangeInfo>|是|-|回调函数。当获取音频采集参数成功时，err为undefined，data为获取到的audio.AudioCapturerChangeInfo，否则为错误对象。|
 
 **异常：**
 
@@ -4064,7 +4129,7 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)>|否|None|**命名参数。** 回调函数，用于接收变化后的录音配置全量信息。如果指定参数则取消对应callback（callback对象不能是匿名函数），否则取消所有callback。|
+|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo>|否|None|**命名参数。** 回调函数，用于接收变化后的录音配置全量信息。如果指定参数则取消对应callback（callback对象不能是匿名函数），否则取消所有callback。|
 
 **示例：**
 
@@ -4169,7 +4234,7 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)>|是|-|回调函数，用于接收变化后的录音配置全量信息。回调参数为audioCapturerChangeInfo（变化后的录音配置信息，类型为audio.AudioCapturerChangeInfo）。|
+|callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo>|是|-|回调函数，用于接收变化后的录音配置全量信息。回调参数为audioCapturerChangeInfo（变化后的录音配置信息，类型为audio.AudioCapturerChangeInfo）。|
 
 **示例：**
 
@@ -6173,10 +6238,46 @@ public mut prop longitude: Float64
 ## class PixelMapParams
 
 ```cangjie
-public class PixelMapParams
+public class PixelMapParams {
+    public var width: Int32
+    public var height: Int32
+    public init(width!: Int32 = -1, height!: Int32 = -1)
+}
 ```
 
 **功能：** 获取视频缩略图时，输出缩略图的格式参数。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVImageGenerator
+
+**起始版本：** 22
+
+### var height
+
+```cangjie
+public var height: Int32
+```
+
+**功能：** 输出的缩略图高度。应保证大于0且不大于原始视频高度。否则返回的缩略图不会进行缩放。
+
+**类型：** Int32
+
+**读写能力：** 可读写
+
+**系统能力：** SystemCapability.Multimedia.Media.AVImageGenerator
+
+**起始版本：** 22
+
+### var width
+
+```cangjie
+public var width: Int32
+```
+
+**功能：** 输出的缩略图宽度。应保证大于0且不大于原始视频宽度。否则返回的缩略图不会进行缩放。
+
+**类型：** Int32
+
+**读写能力：** 可读写
 
 **系统能力：** SystemCapability.Multimedia.Media.AVImageGenerator
 
@@ -6515,7 +6616,7 @@ public init(
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |loop|?Int32|否|None|**命名参数。** 设置循环次数。 当loop≥0时，实际播放次数为loop+1。 当loop＜0时，表示一直循环。 默认值：0，表示仅播放一次。 当loop为浮点数时只截取整数部分。|
-|rate|?[AudioRendererRate](../AudioKit/cj-apis-multimedia-audio.md#enum-audiorendererrate)|否|None|**命名参数。** 设置音频播放的倍速，具体倍速范围参照AudioRendererRate。默认值：RenderRateNormal，对应枚举值0。|
+|rate|?AudioRendererRate|否|None|**命名参数。** 设置音频播放的倍速，具体倍速范围参照AudioRendererRate。默认值：RenderRateNormal，对应枚举值0。|
 |leftVolume|?Float32|否|None|**命名参数。** 设置左声道音量。设置范围为[0.0, 1.0]，默认值为1.0。 当音量超过边界值时自动设置为边界值。|
 |rightVolume|?Float32|否|None|**命名参数。** 设置右声道音量（当前不支持左右分别设置，将以左声道音量为准）。设置范围为[0.0, 1.0]，默认值为1.0。 当音量超过边界值时自动设置为边界值。|
 |priority|?Int32|否|None|**命名参数。** 音频流播放的优先级。0为最低优先级，数值越大优先级越高。 通过相互比较数值大小确定播放优先级，设置范围为大于等于0的整数。默认值为0。 当优先级为负数时自动设置为0，为浮点数时只截取整数部分。|
@@ -6591,7 +6692,7 @@ public class SoundPool {}
 ```
 
 **功能：** 音频池提供了短音频的加载、播放、音量设置、循环设置、停止播放、资源卸载等功能。SoundPool适用于游戏音效、UI交互音效、通知音等需要快速响应和低延迟播放的场景。
-- - 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool (音频池)。
+- - 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool（音频池）。
 - - 在使用SoundPool实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。
 - on('loadComplete')：监听资源加载完成。建议开发者监听此回调以确保音频在加载完成后进行播放。
 - on('playFinishedWithStreamId')：监听播放完成，同时返回播放结束的音频的streamId。
@@ -8531,7 +8632,7 @@ SeekClosest
 SeekContinuous
 ```
 
-**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekcontinuousUnsupported错误(参考AVErrorCode)，同时画面更新的流畅性会降低。 该Seek模式不会触发on('seekDone')事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
+**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekcontinuousUnsupported错误（参考AVErrorCode），同时画面更新的流畅性会降低。 该Seek模式不会触发on('seekDone')事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 

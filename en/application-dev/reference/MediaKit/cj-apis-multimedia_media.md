@@ -290,7 +290,7 @@ public func createSoundPool(maxStreams: Int32, audioRenderInfo: AudioRendererInf
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | maxStreams | Int32 | Yes | - | Maximum number of streams that can be played at the same time. The value range is 1 to 32. |
-| audioRenderInfo | [AudioRendererInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiorendererinfo) | Yes | - | Audio renderer information. |
+| audioRenderInfo | AudioRendererInfo | Yes | - | Audio renderer information. |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[SoundPool](#class-soundpool)> | Yes | - | Callback used to return the result. On success, `err` is `None`; on failure, `err` contains the error information. |
 
 **Exceptions:**
@@ -428,10 +428,67 @@ Hilog.info(0, "MediaDemo", "fileSize: ${obj.fileSize}")
 ## class AVFileDescriptor
 
 ```cangjie
-public class AVFileDescriptor
+public class AVFileDescriptor {
+    public var fd: Int32
+    public var offset: Int64
+    public var length: Int64
+    public init(
+        fd: Int32,
+        offset!: Int64 = 0,
+        length!: Int64 = -1
+    )
+}
 ```
 
 **Function:** Describes an audio/video file resource, which is a special resource playback method. Usage scenario: audio resources in an application are stored contiguously in the same file and need to be played based on the offset and length.
+
+**System Capability:** SystemCapability.Multimedia.Media.Core
+
+**Since:** 22
+
+### var fd
+
+```cangjie
+public var fd: Int32
+```
+
+**Function:** Resource handle.
+
+**Type:** Int32
+
+**Read/Write Capability:** Readable and Writable
+
+**System Capability:** SystemCapability.Multimedia.Media.Core
+
+**Since:** 22
+
+### var length
+
+```cangjie
+public var length: Int64
+```
+
+**Function:** Resource length. Default value is the remaining bytes from the offset in the file. Must be input based on preset resource information. Invalid values will cause audio/video resource parsing errors.
+
+**Type:** Int64
+
+**Read/Write Capability:** Readable and Writable
+
+**System Capability:** SystemCapability.Multimedia.Media.Core
+
+**Since:** 22
+
+### var offset
+
+```cangjie
+public var offset: Int64
+```
+
+**Function:** Resource offset. Default value is 0. Must be input based on preset resource information. Invalid values will cause audio/video resource parsing errors.
+
+**Type:** Int64
+
+**Read/Write Capability:** Readable and Writable
 
 **System Capability:** SystemCapability.Multimedia.Media.Core
 
@@ -569,16 +626,24 @@ public func fetchFrameByTime(timeUs: Int64, options: AVImageQueryOptions, param:
 ```cangjie
 // index.cj
 
-import kit.MediaKit.AVImageQueryOptions
-import kit.MediaKit.PixelMapParams
-import kit.MediaKit.createAVImageGenerator
+import kit.MediaKit.*
+import kit.LocalizationKit.*
+import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
-let generator = createAVImageGenerator()
-let param = PixelMapParams(width: 300, height: 300)
-let pic = generator.fetchFrameByTime(0, AVImageQueryOptions.AvImageQueryNextSync, param)
-Hilog.info(0, "MediaDemo", "fetchFrameByTime succeeded")
-
+try {
+    let timeUs = 0
+    let queryOption = AVImageQueryOptions.AvImageQueryNextSync
+    let param = PixelMapParams(width: 300, height: 300)
+    let generator = createAVImageGenerator()
+    let abilityContext = Global.getAbilityContext() // Application context must be obtained. See usage instructions above.
+    let rawFd = Global.getResourceManager().getRawFd("trailer.mp4")    // Replace with your resource path. For file path acquisition, see usage instructions above.
+    generator.fdSrc = AVFileDescriptor(rawFd.fd, offset: rawFd.offset, length: rawFd.length)
+    let pic = generator.fetchFrameByTime(timeUs, queryOption, param)
+    generator.release()
+} catch (e: BusinessException) {
+    Hilog.info(0, "test", "${e.message}")
+}
 ```
 
 ### func release()
@@ -1105,7 +1170,7 @@ public class AVPlayer {}
 
 **Function:** Playback management API, used to manage and play media resources. It supports audio/video playback, playback control (play, pause, stop, seek, speed change, and so on), state management, and event listening, and is applicable to various scenarios such as local audio/video playback, network streaming playback, and live streaming. Using AVPlayer, playback capabilities can be implemented quickly, the development process is simplified, and application performance and user experience are improved. Before calling AVPlayer methods, an AVPlayer instance must first be created through createAVPlayer().
 
-When using AVPlayer instance methods, developers are advised to register related callbacks to proactively obtain the current state changes. on('stateChange'): listens for the AVPlayerState state machine switching. on('error'): listens for error events.
+When using AVPlayer instance methods, developers are advised to register related callbacks to proactively obtain the current state changes. onStateChange(...): listens for the AVPlayerState state machine switching. onError(...): listens for error events.
 The application needs to control the number of AVPlayer instances and should call release() in a timely manner after playback ends to release resources. It is recommended that the number of simultaneously held AVPlayer instances be within a reasonable range, so as to avoid excessive memory consumption that triggers the system protection mechanism to terminate the application.
 For the audio/video playback development guide, see: Playing Audio Using AVPlayer.
 
@@ -1121,7 +1186,7 @@ public mut prop audioInterruptMode: ?InterruptMode
 
 **Function:** Audio focus model. The default value is ShareMode. This is a dynamic property. It can be set only in the prepared, playing, paused, or completed state. Set it before calling play() for the first time so that the interrupt mode takes effect from then on. Audio focus event: after audioInterruptMode is set, when multiple audio/video resources are played at the same time, the audioInterrupt event is triggered based on the audio focus model.
 
-**Type:** ?[InterruptMode](../AudioKit/cj-apis-multimedia-audio.md#enum-interruptmode)
+**Type:** ?InterruptMode
 
 **Read/Write Capability:** Readable and Writable
 
@@ -1137,7 +1202,7 @@ public mut prop audioRendererInfo: ?AudioRendererInfo
 
 **Function:** Sets the audio renderer information. If the media source contains video, the default usage is StreamUsageMovie; otherwise, the default usage is StreamUsageMusic. The default value of rendererFlags is 0. If the default usage does not meet the requirements, audio.AudioRendererInfo must be configured proactively. It can be set only in the initialized state. Set it before calling prepare() for the first time so that the audio renderer information takes effect later. Constraints: - When the usage of audioRendererInfo changes, audioEffectMode is restored to the default value. - Before calling setLoudnessGain, audioRendererInfo must be set, and the usage parameter must be StreamUsageMusic, StreamUsageMovie, or StreamUsageAudiobook.
 
-**Type:** ?[AudioRendererInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiorendererinfo)
+**Type:** ?AudioRendererInfo
 
 **Read/Write Capability:** Readable and Writable
 
@@ -1623,7 +1688,7 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](../AudioKit/cj-apis-multimedia-audio.md#class-interruptevent)> | No | None | **Named parameter.** Callback method for the audio focus change event. If this parameter is specified, only this callback method is unregistered; otherwise, all callback methods of the audioInterrupt event are unregistered. |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<InterruptEvent> | No | None | **Named parameter.** Callback method for the audio focus change event. If this parameter is specified, only this callback method is unregistered; otherwise, all callback methods of the audioInterrupt event are unregistered. |
 
 **Example:**
 
@@ -1658,7 +1723,7 @@ public func offAudioOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<Aud
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiostreamdevicechangeinfo)> | No | None | **Named parameter.** Callback function that returns the output device description information and change reason of the current audio stream. If this parameter is specified, only this callback method is unregistered; otherwise, all callback methods of the audioOutputDeviceChangeWithInfo event are unregistered. |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioStreamDeviceChangeInfo> | No | None | **Named parameter.** Callback function that returns the output device description information and change reason of the current audio stream. If this parameter is specified, only this callback method is unregistered; otherwise, all callback methods of the audioOutputDeviceChangeWithInfo event are unregistered. |
 
 **Example:**
 
@@ -2300,7 +2365,7 @@ public func onAudioInterrupt(callback: Callback1Argument<InterruptEvent>): Unit
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](../AudioKit/cj-apis-multimedia-audio.md#class-interruptevent)> | Yes | - | Callback method for the audio focus change event. |
+| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<InterruptEvent> | Yes | - | Callback method for the audio focus change event. |
 
 **Example:**
 
@@ -2348,7 +2413,7 @@ public func onAudioOutputDeviceChangeWithInfo(callback: Callback1Argument<AudioS
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiostreamdevicechangeinfo)> | Yes | - | Callback function that returns the output device description information and change reason of the current audio stream. |
+| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioStreamDeviceChangeInfo> | Yes | - | Callback function that returns the output device description information and change reason of the current audio stream. |
 
 **Example:**
 
@@ -3957,7 +4022,7 @@ It must be called between prepare and stop.
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)> | Yes | - | Callback function. When audio capture parameters are obtained successfully, err is undefined and data is the obtained audio.AudioCapturerChangeInfo; otherwise, err is an error object. |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<AudioCapturerChangeInfo> | Yes | - | Callback function. When audio capture parameters are obtained successfully, err is undefined and data is the obtained audio.AudioCapturerChangeInfo; otherwise, err is an error object. |
 
 **Exceptions:**
 
@@ -4066,7 +4131,7 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)> | No | None | **Named parameter.** Callback function used to receive the complete information of the changed recording configuration. If a parameter is specified, the corresponding callback is removed (the callback object cannot be an anonymous function); otherwise, all callbacks are removed. |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo> | No | None | **Named parameter.** Callback function used to receive the complete information of the changed recording configuration. If a parameter is specified, the corresponding callback is removed (the callback object cannot be an anonymous function); otherwise, all callbacks are removed. |
 
 **Example:**
 
@@ -4171,7 +4236,7 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](../AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerchangeinfo)> | Yes | - | Callback function, used to receive the complete information of the changed recording configuration. The callback parameter is audioCapturerChangeInfo (the changed recording configuration information, of the type audio.AudioCapturerChangeInfo). |
+| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo> | Yes | - | Callback function, used to receive the complete information of the changed recording configuration. The callback parameter is audioCapturerChangeInfo (the changed recording configuration information, of the type audio.AudioCapturerChangeInfo). |
 
 **Example:**
 
@@ -6175,10 +6240,46 @@ public mut prop longitude: Float64
 ## class PixelMapParams
 
 ```cangjie
-public class PixelMapParams
+public class PixelMapParams {
+    public var width: Int32
+    public var height: Int32
+    public init(width!: Int32 = -1, height!: Int32 = -1)
+}
 ```
 
 **Function:** Format parameters of the output thumbnail when a video thumbnail is obtained.
+
+**System Capability:** SystemCapability.Multimedia.Media.AVImageGenerator
+
+**Since:** 22
+
+### var height
+
+```cangjie
+public var height: Int32
+```
+
+**Function:** Height of the output thumbnail.
+
+**Type:** Int32
+
+**Read/Write Capability:** Readable and Writable
+
+**System Capability:** SystemCapability.Multimedia.Media.AVImageGenerator
+
+**Since:** 22
+
+### var width
+
+```cangjie
+public var width: Int32
+```
+
+**Function:** Width of the output thumbnail.
+
+**Type:** Int32
+
+**Read/Write Capability:** Readable and Writable
 
 **System Capability:** SystemCapability.Multimedia.Media.AVImageGenerator
 
@@ -6517,7 +6618,7 @@ public init(
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | loop | ?Int32 | No | None | **Named parameter.** Sets the number of loops. When loop ≥ 0, the actual number of playback times is loop+1. When loop < 0, the audio is played in a loop. Default value: 0, which indicates that the audio is played only once. When loop is a floating-point number, only the integer part is used. |
-| rate | ?[AudioRendererRate](../AudioKit/cj-apis-multimedia-audio.md#enum-audiorendererrate) | No | None | **Named parameter.** Sets the audio playback rate. For the specific rate range, see AudioRendererRate. Default value: RenderRateNormal, corresponding to the enumerated value 0. |
+| rate | ?AudioRendererRate | No | None | **Named parameter.** Sets the audio playback rate. For the specific rate range, see AudioRendererRate. Default value: RenderRateNormal, corresponding to the enumerated value 0. |
 | leftVolume | ?Float32 | No | None | **Named parameter.** Sets the left channel volume. The value range is [0.0, 1.0], and the default value is 1.0. When the volume exceeds the boundary value, it is automatically set to the boundary value. |
 | rightVolume | ?Float32 | No | None | **Named parameter.** Sets the right channel volume (currently, the left and right channels cannot be set separately, and the left channel volume is used). The value range is [0.0, 1.0], and the default value is 1.0. When the volume exceeds the boundary value, it is automatically set to the boundary value. |
 | priority | ?Int32 | No | None | **Named parameter.** Priority of audio stream playback. 0 is the lowest priority, and a larger value indicates a higher priority. The playback priority is determined by comparing values. The value must be an integer greater than or equal to 0. The default value is 0. When the priority is a negative number, it is automatically set to 0. When it is a floating-point number, only the integer part is used. |
