@@ -1011,23 +1011,7 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 public class PasteDataRecord {}
 ```
 
-**Description:** Abstract definition of a content record in the pasteboard, called an entry. The pasteboard content consists of one or more entries, such as a text content, an HTML content, a URI, or a PixelMap. After a PasteDataRecord is created, the value of its default data type cannot be modified. Specify the correct default data type when creating the PasteDataRecord. Mutable properties can be written, but modifications do not take effect.
-
-**System Capability:** SystemCapability.MiscServices.Pasteboard
-
-**Initial Version:** 26.1.0
-
-### prop htmlText
-
-```cangjie
-public mut prop htmlText: String
-```
-
-**Description:** HTML content, which must comply with the standard HTML format. Modifications to this property do not take effect. The property can be written, but modifications do not take effect.
-
-**Type:** String
-
-**Read/Write Capability:** Read-write
+**Description:** Abstract definition of a content record in the pasteboard, called an entry. The pasteboard content consists of one or more entries, such as a text content, an HTML content, a URI, or a PixelMap. A PasteDataRecord can be obtained only through createRecord or PasteData.getRecord and cannot be constructed directly. The default data type is represented by mimeType. Other types are queried by getTypes and read by getData. You can use addEntry to add extra types to the record.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
@@ -1036,10 +1020,10 @@ public mut prop htmlText: String
 ### prop mimeType
 
 ```cangjie
-public mut prop mimeType: String
+public prop mimeType: String
 ```
 
-**Description:** Default data type. Modifications to this property do not take effect.
+**Description:** Default data type.
 
 **Type:** String
 
@@ -1049,53 +1033,102 @@ public mut prop mimeType: String
 
 **Initial Version:** 26.1.0
 
-### prop pixelMap
+### func addEntry(String, PasteDataValueType)
 
 ```cangjie
-public mut prop pixelMap: PixelMap
+public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 ```
 
-**Description:** PixelMap content. Modifications to this property do not take effect. The property can be written, but modifications do not take effect.
-
-**Type:** PixelMap
-
-**Read/Write Capability:** Read-only
+**Description:** Adds data of an extra type to the PasteDataRecord. The added type is not the default type of the record and can be read only through getData.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
 **Initial Version:** 26.1.0
 
-### prop plainText
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| mimeType | String | Yes | - | MIME type of the extra data. The length cannot exceed 1024 bytes. |
+| value | [PasteDataValueType](#enum-pastedatavaluetype) | Yes | - | Content of the extra data. |
+
+**Example:**
 
 ```cangjie
-public mut prop plainText: String
+// index.cj
+
+import kit.BasicServicesKit.*
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+record.addEntry(MIMETYPE_TEXT_HTML, StringValue("<p>html text</p>"))
 ```
 
-**Description:** Plain text content. Modifications to this property do not take effect. The property can be written, but modifications do not take effect.
+### func getTypes()
 
-**Type:** String
+```cangjie
+public func getTypes(): Array<String>
+```
 
-**Read/Write Capability:** Read-write
+**Description:** Obtains all data types in the PasteDataRecord.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
 **Initial Version:** 26.1.0
 
-### prop uri
+**Return Value:**
+
+| Type | Description |
+| :--- | :--- |
+| Array\<String> | All data types in the PasteDataRecord. |
+
+**Example:**
 
 ```cangjie
-public mut prop uri: String
+// index.cj
+
+import kit.BasicServicesKit.*
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let types = record.getTypes()
 ```
 
-**Description:** URI content, which must comply with the standard URI format. Modifications to this property do not take effect. The property can be written, but modifications do not take effect.
+### func getData(String, AsyncCallback\<PasteDataValueType>)
 
-**Type:** String
+```cangjie
+public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
+```
 
-**Read/Write Capability:** Read-write
+**Description:** Obtains data of the specified type from the PasteDataRecord. If the specified MIME type does not exist in the PasteDataRecord, both **err** and **data** are **None**.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
 **Initial Version:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| mimeType | String | Yes | - | Data type to read. The length cannot exceed 1024 bytes. |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[PasteDataValueType](#enum-pastedatavaluetype)> | Yes | - | Callback used to return the data. If the operation is successful, err is None and data is the data of the specified type; otherwise, err is an error object. |
+
+**Example:**
+
+```cangjie
+// index.cj
+
+import kit.BasicServicesKit.*
+import kit.CangjieKit.*
+import kit.PerformanceAnalysisKit.Hilog
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let callback: AsyncCallback<PasteDataValueType> = {
+    err: Option<BusinessException>, data: Option<PasteDataValueType> => match (err) {
+        case Some(e) => Hilog.error(0, "test", "getData failed. Code: ${e.code}")
+        case None => Hilog.info(0, "test", "getData success")
+    }
+}
+record.getData(record.mimeType, callback)
+```
 
 ## class SystemPasteboard
 
