@@ -1038,17 +1038,15 @@ public func off(eventType: WifiCallbackType, callback!: ?CallbackObject = None):
 
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.*
-import kit.CangjieKit.BusinessException
 import kit.CangjieKit.*
-import kit.PerformanceAnalysisKit.Hilog
+
+class WifiCallback <: Callback1Argument<Int32> {
+    public func invoke(err: ?BusinessException, arg: Int32) {
+        Hilog.info(0, "test", "invoke success", "")
+    }
+}
 
 try {
-    class WifiCallback <: Callback1Argument<Int32> {
-        public func invoke(err: ?BusinessException, arg: Int32) {
-            Hilog.info(0, "test", "invoke success", "")
-        }
-    }
-
     let callback = WifiCallback()
     // Register event
     on(WifiScanStateChange, callback)
@@ -1099,17 +1097,15 @@ public func on(eventType: WifiCallbackType, callback: Callback1Argument<Int32>):
 
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.*
-import kit.CangjieKit.BusinessException
 import kit.CangjieKit.*
-import kit.PerformanceAnalysisKit.Hilog
+
+class WifiCallback <: Callback1Argument<Int32> {
+    public func invoke(err: ?BusinessException, arg: Int32) {
+        Hilog.info(0, "test", "invoke success", "")
+    }
+}
 
 try {
-    class WifiCallback <: Callback1Argument<Int32> {
-        public func invoke(err: ?BusinessException, arg: Int32) {
-            Hilog.info(0, "test", "invoke success", "")
-        }
-    }
-
     let callback = WifiCallback()
     // Register event
     on(WifiScanStateChange, callback)
@@ -1163,10 +1159,10 @@ try {
 }
 ```
 
-## func p2pConnect(WifiP2PConfig)
+## func p2pConnect(WifiP2pConfig)
 
 ```cangjie
-public func p2pConnect(config: WifiP2PConfig): Unit
+public func p2pConnect(config: WifiP2pConfig): Unit
 ```
 
 **Description:** Initiates a P2P connection.
@@ -1181,7 +1177,7 @@ public func p2pConnect(config: WifiP2PConfig): Unit
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| config | [WifiP2PConfig](#class-wifip2pconfig) | Yes | - | Connection configuration information. If DeviceAddressType is not specified, it defaults to the randomized device address type. |
+| config | [WifiP2pConfig](#class-wifip2pconfig) | Yes | - | Connection configuration information. If DeviceAddressType is not specified, it defaults to the randomized device address type. |
 
 **Exceptions:**
 
@@ -1206,7 +1202,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let config = WifiP2PConfig("xx:xx:xx:xx", -2, "", "", GroupOwnerBand.GoBandAuto)
+    let config = WifiP2pConfig("xx:xx:xx:xx", -2, "", "", GroupOwnerBand.GoBandAuto)
     p2pConnect(config)
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
@@ -1303,7 +1299,7 @@ import kit.ConnectivityKit.*
 import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
-let networkId = 0 // Candidate network ID, which can be obtained from the callback of addCandidateConfig
+let networkId: Int32 = 0 // Candidate network ID, which can be obtained from the callback of addCandidateConfig
 let callback: AsyncCallback<Unit> = {
     err: Option<BusinessException>, _: Option<Unit> => match (err) {
         case Some(e) => Hilog.error(0, "test", "removeCandidateConfig failed, code: ${e.code}")
@@ -1448,7 +1444,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## class WifiInfoElem
+```
+
+## class WifiInfoElem
 
 ```cangjie
 public class WifiInfoElem {
@@ -1680,7 +1678,7 @@ public class WifiEapConfig {
     public mut prop caCertAlias: String
     public mut prop caPath: String
     public mut prop clientCertAlias: String
-    public mut prop certEntry: Array<UInt8>
+    public mut prop certEntry: UInt8Array
     public mut prop certPassword: String
     public mut prop altSubjectMatch: String
     public mut prop domainSuffixMatch: String
@@ -1696,7 +1694,7 @@ public class WifiEapConfig {
         caCertAlias: String,
         caPath: String,
         clientCertAlias: String,
-        certEntry: Array<UInt8>,
+        certEntry: UInt8Array,
         certPassword: String,
         altSubjectMatch: String,
         domainSuffixMatch: String,
@@ -1716,7 +1714,7 @@ public class WifiEapConfig {
 
 **Initial Version:** 26.1.0
 
-### init(EapMethod, Phase2Method, String, String, String, String, String, String, Array\<UInt8\>, String, String, String, String, String, Int32)
+### init(EapMethod, Phase2Method, String, String, String, String, String, String, UInt8Array, String, String, String, String, String, Int32)
 
 ```cangjie
 public init(
@@ -1728,7 +1726,7 @@ public init(
     caCertAlias: String,
     caPath: String,
     clientCertAlias: String,
-    certEntry: Array<UInt8>,
+    certEntry: UInt8Array,
     certPassword: String,
     altSubjectMatch: String,
     domainSuffixMatch: String,
@@ -1756,7 +1754,7 @@ public init(
 | caCertAlias | String | Yes | - | CA certificate alias. |
 | caPath | String | Yes | - | CA certificate path. |
 | clientCertAlias | String | Yes | - | Client certificate alias. |
-| certEntry | Array\<UInt8\> | Yes | - | CA certificate content. When eapMethod is EapTls, if this field is empty, clientCertAlias cannot be empty. |
+| certEntry | [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array) | Yes | - | CA certificate content. When eapMethod is EapTls, if this field is empty, clientCertAlias cannot be empty. |
 | certPassword | String | Yes | - | CA certificate password. The maximum length is 128 bytes. |
 | altSubjectMatch | String | Yes | - | Alternative subject match. |
 | domainSuffixMatch | String | Yes | - | Domain suffix match. |
@@ -1879,12 +1877,12 @@ public mut prop clientCertAlias: String
 ### prop certEntry
 
 ```cangjie
-public mut prop certEntry: Array<UInt8>
+public mut prop certEntry: UInt8Array
 ```
 
 **Functionality:** CA certificate content. When eapMethod is EapTls, if this field is empty, clientCertAlias cannot be empty.
 
-**Type:** Array\<UInt8\>
+**Type:** [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)
 
 **System Capability:** SystemCapability.Communication.WiFi.STA
 
@@ -2467,10 +2465,10 @@ public mut prop frequency: Int32
 
 **Initial Version:** 26.1.0
 
-## class WifiP2PConfig
+## class WifiP2pConfig
 
 ```cangjie
-public class WifiP2PConfig {
+public class WifiP2pConfig {
     public var deviceAddress: String
     public var netId: Int32
     public var passphrase: String
@@ -2591,7 +2589,7 @@ public init(
 )
 ```
 
-**Functionality:** Constructs a WifiP2PConfig instance.
+**Functionality:** Constructs a WifiP2pConfig instance.
 
 **System Capability:** SystemCapability.Communication.WiFi.P2P
 

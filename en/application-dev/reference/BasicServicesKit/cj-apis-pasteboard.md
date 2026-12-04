@@ -1481,7 +1481,7 @@ public enum PasteDataValueType {
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**Description:** Pasteboard data of the array buffer type.
+**Description:** Pasteboard data of the [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) type.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 

@@ -353,7 +353,7 @@ public func sppWrite(clientSocket: Int32, data: ArrayBuffer): Unit
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |clientSocket|Int32|是|-|客户端套接字 ID，由 `sppAccept` 或 `sppConnect` 返回。|
-|data|ArrayBuffer|是|-|待写入的数据。|
+|data|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|是|-|待写入的数据。|
 
 **异常：**
 
@@ -373,12 +373,16 @@ public func sppWrite(clientSocket: Int32, data: ArrayBuffer): Unit
 // index.cj
 
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
     let clientSocket: Int32 = 1  // 此处需替换为 sppAccept 或 sppConnect 回调中获取的客户端套接字 ID
-    let data: ArrayBuffer = [31, 32]
+    let data = ArrayBuffer(2)
+    let dataView = UInt8Array(data)
+    dataView[0] = 31
+    dataView[1] = 32
     sppWrite(clientSocket, data)
 } catch (e: BusinessException) {
     Hilog.info(0, "Bluetooth", "errCode: ${e.code}, errMessage: ${e.message}")
@@ -402,7 +406,7 @@ public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffe
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |clientSocket|Int32|是|-|客户端套接字 ID，由 `sppAccept` 或 `sppConnect` 返回。|
-| callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<ArrayBuffer>|是|-|回调函数。读取成功时返回本次读取到的数据。|
+| callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)>|是|-|回调函数。读取成功时返回本次读取到的数据。|
 
 **异常：**
 
@@ -422,6 +426,7 @@ public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffe
 // index.cj
 
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -432,7 +437,7 @@ try {
         if (let Some(e) <- error) {
             throw e
         }
-        Hilog.info(0, "Bluetooth", "read size: " + data.getOrThrow().size.toString())
+        Hilog.info(0, "Bluetooth", "read size: " + data.getOrThrow().byteLength.toString())
     }
 } catch (e: BusinessException) {
     Hilog.info(0, "Bluetooth", "errCode: ${e.code}, errMessage: ${e.message}")

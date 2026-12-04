@@ -39,7 +39,7 @@ For detailed API documentation, refer to [Pasteboard API Reference](../../refere
    | MIMETYPE_TEXT_URI | "text/uri" | PasteDataValueType.StringValue(String) |
    | MIMETYPE_TEXT_WANT | "text/want" | Want data cannot be constructed using PasteDataValueType in the current version. |
    | MIMETYPE_PIXELMAP | "pixelMap" | PasteDataValueType.PixelMapValue(PixelMap) |
-   | Custom MIME type | Custom string | PasteDataValueType.StringValue(String), PasteDataValueType.ArrayBufferValue(ArrayBuffer), or PasteDataValueType.PixelMapValue(PixelMap) |
+   | Custom MIME type | Custom string | PasteDataValueType.StringValue(String), PasteDataValueType.ArrayBufferValue([ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)), or PasteDataValueType.PixelMapValue(PixelMap) |
 
    > **Note:**
    >

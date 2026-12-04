@@ -1481,7 +1481,7 @@ public enum PasteDataValueType {
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**功能：** 数组缓冲区类型的剪贴板数据。
+**功能：** 数组缓冲区类型（[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)）的剪贴板数据。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 

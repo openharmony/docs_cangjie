@@ -469,7 +469,7 @@ public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | crc | UInt64 | 是 | CRC-32校验和的初始值。 |
-| buf | ArrayBuffer | 是 | 计算校验和数据缓冲区。 |
+| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 计算校验和数据缓冲区。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<UInt64> | 是 | 回调，返回更新后的CRC-32校验和。 |
 
 **示例：**
@@ -483,7 +483,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 // 填充待计算校验和的12字节数据
 let str = "hello world!"
-let arrayBufferIn = str.toArray()
+let arrayBufferIn = UInt8Array(str.toArray()).buffer
 let crcCallback: AsyncCallback<UInt64> = {
     err: Option<BusinessException>, data: Option<UInt64> => match (err) {
         case Some(e) => Hilog.error(0, "test", "crc32 error: errcode is ${e.code}")
@@ -738,11 +738,12 @@ func gzeofDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzeof/test.gz"
     // 填充16字节的待写入数据
-    let writeBufferWithData = ArrayBuffer(16, repeat: 0)
+    let writeBufferWithData = ArrayBuffer(16)
+    let writeViewWithData = UInt8Array(writeBufferWithData)
     for (i in 0..16) {
-        writeBufferWithData[i] = UInt8(i)
+        writeViewWithData[i] = UInt8(i)
     }
-    let readBufferWithData = ArrayBuffer(20, repeat: 0)
+    let readBufferWithData = ArrayBuffer(20)
     // 步骤8：读取结束后关闭文件，流程结束（实际开发中需在上一回调完成后发起下一步）
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -870,7 +871,7 @@ public func gzgets(buf: ArrayBuffer, callback: AsyncCallback<String>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | ArrayBuffer | 是 | 存储读取的行数据。 |
+| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 存储读取的行数据。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<String> | 是 | 回调，返回以null结尾的字符串。 |
 
 **异常：**
@@ -901,7 +902,7 @@ func gzgetsDemo(gzip: GZip): Unit {
         Hilog.info(0, "test", "directory may already exist")
     }
     let path = pathDir + "/gzgets/test.gz"
-    let bufferWithData = ArrayBuffer(16, repeat: 0)
+    let bufferWithData = ArrayBuffer(16)
     // 步骤6：读取结束后关闭文件，流程结束（实际开发中需在上一回调完成后发起下一步）
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -1207,7 +1208,7 @@ public func gzread(buf: ArrayBuffer, callback: AsyncCallback<Int64>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | ArrayBuffer | 是 | 用于存储读取结果的目标缓冲区。 |
+| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 用于存储读取结果的目标缓冲区。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回实际读取的未压缩字节数。 |
 
 **异常：**
@@ -1239,11 +1240,12 @@ func gzreadDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzread/test.gz"
     // 填充16字节的待写入数据
-    let writeBuffer = ArrayBuffer(16, repeat: 0)
+    let writeBuffer = ArrayBuffer(16)
+    let writeView = UInt8Array(writeBuffer)
     for (i in 0..16) {
-        writeBuffer[i] = UInt8(i)
+        writeView[i] = UInt8(i)
     }
-    let readBuffer = ArrayBuffer(16, repeat: 0)
+    let readBuffer = ArrayBuffer(16)
     // 步骤7：读取结束后关闭文件，流程结束（实际开发中需在上一回调完成后发起下一步）
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -1358,7 +1360,7 @@ public func gzwrite(buf: ArrayBuffer, len: Int64, callback: AsyncCallback<Int64>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | ArrayBuffer | 是 | 指向要写入数据的缓冲区。 |
+| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 指向要写入数据的缓冲区。 |
 | len | Int64 | 是 | 未压缩字节长度，单位：字节。取值范围：[0, min(buf.byteLength, 2147483647))。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回写入的未压缩字节数。 |
 
@@ -1391,9 +1393,10 @@ func gzwriteDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzwrite/test.gz"
     // 填充16字节的待写入数据
-    let bufferWithData = ArrayBuffer(16, repeat: 0)
+    let bufferWithData = ArrayBuffer(16)
+    let dataView = UInt8Array(bufferWithData)
     for (i in 0..16) {
-        bufferWithData[i] = UInt8(i)
+        dataView[i] = UInt8(i)
     }
     // 步骤3：写入完成后关闭文件，流程结束（实际开发中需在上一回调完成后发起下一步）
     let gzcloseCallback: AsyncCallback<ReturnStatus> = {
@@ -1563,8 +1566,8 @@ public func compress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCall
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | ArrayBuffer | 是 | - | 目标缓冲区。 |
-| source | ArrayBuffer | 是 | - | 源数据缓冲区。 |
+| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
 
@@ -1586,8 +1589,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // 填充待压缩的数据（UTF-8编码后为31字节）
-let arrayBufferIn = "hello world! 你好，世界！".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world! 你好，世界！".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let compressCallback: AsyncCallback<ZipOutputInfo> = {
     err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compress error: errcode is ${e.code}")
@@ -1628,8 +1631,8 @@ public func compress2(dest: ArrayBuffer, source: ArrayBuffer, level: CompressLev
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | ArrayBuffer | 是 | - | 目标缓冲区。 |
-| source | ArrayBuffer | 是 | - | 源数据缓冲区。 |
+| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
 | level | [CompressLevel](#enum-compresslevel) | 是 | - | 压缩等级，参考[CompressLevel枚举定义](#enum-compresslevel)。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
@@ -1653,8 +1656,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // 填充待压缩的数据（UTF-8编码后为31字节）
-let arrayBufferIn = "hello world! 你好，世界！".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world! 你好，世界！".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let compress2Callback: AsyncCallback<ZipOutputInfo> = {
     err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compress2 error: errcode is ${e.code}")
@@ -1710,7 +1713,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 // 填充12字节数据，源数据长度与数据保持关联
 let str = "hello world!"
-let arrayBufferIn = str.toArray()
+let arrayBufferIn = UInt8Array(str.toArray()).buffer
 let compressBoundCallback: AsyncCallback<Int32> = {
     err: Option<BusinessException>, data: Option<Int32> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compressBound error: errcode is ${e.code}")
@@ -1773,8 +1776,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func deflateDemo(zip: Zip): Unit {
     // 填充待压缩的12字节数据
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // 步骤3：释放压缩流的动态数据结构（实际开发中需在上一回调完成后发起下一步）
@@ -1869,8 +1872,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func deflateEndDemo(zip: Zip): Unit {
     // 填充待压缩的12字节数据
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // 步骤3：压缩完成后释放压缩流的所有动态分配的数据结构（实际开发中需在上一回调完成后发起下一步）
@@ -1884,28 +1887,26 @@ func deflateEndDemo(zip: Zip): Unit {
     let deflateCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "deflate error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "deflate success")
                 try {
                     zip.deflateEnd(strm, deflateEndCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "deflateEnd error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     // 步骤1：初始化压缩流并压缩数据，压缩完成后释放
     let deflateInit2Callback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "deflateInit2 error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "deflateInit2 success")
                 try {
                     zip.deflate(strm, CompressFlushMode.Finish, deflateCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "deflate error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     try {
@@ -1971,8 +1972,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // 填充待压缩的12字节数据
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let deflateInit2Callback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "deflateInit2 error: errcode is ${e.code}")
@@ -2030,8 +2031,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func getZStreamDemo(zip: Zip): Unit {
     // 填充12字节数据
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // 步骤2：获取流对象实例（实际开发中需在上一回调完成后发起下一步）
@@ -2109,8 +2110,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func inflateDemo(zip: Zip): Unit {
     // 填充待压缩的12字节数据
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let compressStrm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // 解压时输入为压缩后的数据，输出为原始数据
@@ -2243,10 +2244,10 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func inflateEndDemo(zip: Zip): Unit {
     // "hello world!"经deflate压缩后的数据（20字节）
-    let compressedData: ArrayBuffer = [0x78, 0x9C, 0xCB, 0x48, 0xCD, 0xC9, 0xC9, 0x57, 0x28, 0xCF,
-        0x2F, 0xCA, 0x49, 0x51, 0x04, 0x00, 0x1E, 0x89, 0x04, 0x7E]
+    let compressedData = UInt8Array([0x78, 0x9C, 0xCB, 0x48, 0xCD, 0xC9, 0xC9, 0x57, 0x28, 0xCF,
+        0x2F, 0xCA, 0x49, 0x51, 0x04, 0x00, 0x1E, 0x89, 0x04, 0x7E]).buffer
     // 解压后可还原出原始数据"hello world!"（12字节）
-    let decompressedBuffer = ArrayBuffer(12, repeat: 0)
+    let decompressedBuffer = ArrayBuffer(12)
     let strm = ZStream(nextIn: compressedData, availableIn: 20,
         nextOut: decompressedBuffer, availableOut: 12)
     // 步骤3：解压完成后释放解压流的所有动态分配的数据结构（实际开发中需在上一回调完成后发起下一步）
@@ -2260,28 +2261,26 @@ func inflateEndDemo(zip: Zip): Unit {
     let inflateCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "inflate error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "inflate success")
                 try {
                     zip.inflateEnd(strm, inflateEndCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "inflateEnd error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     // 步骤1：初始化解压流并解压数据，解压完成后释放
     let inflateInitCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "inflateInit error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "inflateInit success")
                 try {
                     zip.inflate(strm, CompressFlushMode.NoFlush, inflateCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "inflate error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     zip.inflateInit(strm, inflateInitCallback)
@@ -2329,8 +2328,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // 填充12字节数据
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let inflateInitCallback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "inflateInit error: errcode is ${e.code}")
@@ -2391,8 +2390,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // 填充12字节数据
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let inflateInit2Callback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "inflateInit2 error: errcode is ${e.code}")
@@ -2435,8 +2434,8 @@ public func uncompress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCa
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | ArrayBuffer | 是 | - | 目标缓冲区。 |
-| source | ArrayBuffer | 是 | - | 源数据缓冲区。 |
+| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
 | callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
 
@@ -2460,8 +2459,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func uncompressDemo(zip: Zip): Unit {
     // 填充待压缩的12字节数据
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     // 步骤2：对压缩后的数据解压（实际开发中需在上一回调完成后发起下一步）
     let uncompressCallback: AsyncCallback<ZipOutputInfo> = {
         err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {
@@ -2630,7 +2629,7 @@ public mut prop nextIn: ?ArrayBuffer
 
 **功能：** 需要压缩的输入字节。
 
-**类型：** ?ArrayBuffer
+**类型：** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **读写能力：** 可读可写
 
@@ -2646,7 +2645,7 @@ public mut prop nextOut: ?ArrayBuffer
 
 **功能：** 压缩后的输出字节。
 
-**类型：** ?ArrayBuffer
+**类型：** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **读写能力：** 可读可写
 
@@ -2711,10 +2710,10 @@ public init(
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| nextIn | ?ArrayBuffer | 否 | None | **命名参数。** 需要压缩的输入字节。 |
+| nextIn | ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 需要压缩的输入字节。 |
 | availableIn | ?UInt32 | 否 | None | **命名参数。** nextIn可用的字节数。 |
 | totalIn | ?UInt64 | 否 | None | **命名参数。** 到目前为止读取的输入字节总数。 |
-| nextOut | ?ArrayBuffer | 否 | None | **命名参数。** 压缩后的输出字节。 |
+| nextOut | ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 压缩后的输出字节。 |
 | availableOut | ?UInt32 | 否 | None | **命名参数。** nextOut的剩余可用字节数。 |
 | totalOut | ?UInt64 | 否 | None | **命名参数。** 到目前为止输出的字节总数。 |
 | dataType | ?Int32 | 否 | None | **命名参数。** 关于数据类型的最佳猜测：deflate的二进制或文本，或inflate的解码状态。 |

@@ -353,7 +353,7 @@ public func sppWrite(clientSocket: Int32, data: ArrayBuffer): Unit
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 |clientSocket|Int32|Yes|-|Client socket ID, which is returned by `sppAccept` or `sppConnect`.|
-|data|ArrayBuffer|Yes|-|Data to be written.|
+|data|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Data to be written.|
 
 **Exceptions:**
 
@@ -373,12 +373,16 @@ public func sppWrite(clientSocket: Int32, data: ArrayBuffer): Unit
 // index.cj
 
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
     let clientSocket: Int32 = 1  // Replace it with the client socket ID obtained from the sppAccept or sppConnect callback.
-    let data: ArrayBuffer = [31, 32]
+    let data = ArrayBuffer(2)
+    let dataView = UInt8Array(data)
+    dataView[0] = 31
+    dataView[1] = 32
     sppWrite(clientSocket, data)
 } catch (e: BusinessException) {
     Hilog.info(0, "Bluetooth", "errCode: ${e.code}, errMessage: ${e.message}")
@@ -402,7 +406,7 @@ public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffe
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 |clientSocket|Int32|Yes|-|Client socket ID, which is returned by `sppAccept` or `sppConnect`.|
-|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<ArrayBuffer>|Yes|-|Callback function. Returns the data read this time on success.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)>|Yes|-|Callback function. Returns the data read this time on success.|
 
 **Exceptions:**
 
@@ -422,6 +426,7 @@ public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffe
 // index.cj
 
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.ConnectivityKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -432,7 +437,7 @@ try {
         if (let Some(e) <- error) {
             throw e
         }
-        Hilog.info(0, "Bluetooth", "read size: " + data.getOrThrow().size.toString())
+        Hilog.info(0, "Bluetooth", "read size: " + data.getOrThrow().byteLength.toString())
     }
 } catch (e: BusinessException) {
     Hilog.info(0, "Bluetooth", "errCode: ${e.code}, errMessage: ${e.message}")
