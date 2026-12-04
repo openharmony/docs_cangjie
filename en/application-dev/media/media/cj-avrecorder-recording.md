@@ -189,7 +189,7 @@ func startAudioRecording(context: UIAbilityContext): Unit {
             profile.audioChannels = Some(2)
             profile.audioCodec = Some(CodecMimeType.AudioAac)
             profile.audioSampleRate = Some(48000)
-            profile.fileFormat = Some(ContainerFormatType.CftMpeg4a)
+            profile.fileFormat = ContainerFormatType.CftMpeg4a
             if (let Some(file) <- outputFile) {
                 let config = AVRecorderConfig(profile, 'fd://' + file.fd.toString(),
                     audioSourceType: Some(AudioSourceType.AudioSourceTypeMic))

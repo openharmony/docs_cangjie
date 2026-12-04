@@ -3232,7 +3232,7 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 ```
 
 **功能：** 暂停播放音视频资源，只能在playing状态调用。
-必须在start之后调用，调用成功后进入paused状态，之后可以通过调用resume接口来恢复录制。
+必须在play之后调用，调用成功后进入paused状态，之后可以通过调用play接口恢复播放。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3335,7 +3335,7 @@ public func prepare(callback: AsyncCallback<Unit>): Unit
 ```
 
 **功能：** 准备播放音频/视频。该方法会初始化解码器、解析媒体资源信息、准备音视频输出设备等，为播放做准备工作。需在stateChange事件成功触发至initialized状态后，才能调用。
-必须在start之前调用，调用成功后进入prepared状态，此时，纯音频录制可直接调用start接口开始录制；纯视频或音视频录制需先调用getInputSurface接口获取surface，再调用start接口开始录制。
+必须在play之前调用，调用成功后进入prepared状态，之后可调用play接口开始播放。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3440,7 +3440,6 @@ public func reset(callback: AsyncCallback<Unit>): Unit
 
 **功能：** 重置播放，将播放器恢复到idle状态并清除已设置的媒体资源，只能在initialized/prepared/playing/paused/completed/stopped/error状态调用。
 必须在非released状态下调用，调用成功后进入idle状态。
-纯音频录制时，需要重新调用prepare接口才能重新录制；纯视频录制、音视频录制时，需要重新调用prepare和getInputSurface接口才能重新录制。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 

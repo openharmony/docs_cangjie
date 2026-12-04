@@ -3237,7 +3237,7 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 ```
 
 **Function:** Pauses audio/video playback. It can be called only in the playing state.
-It must be called after start. After the call is successful, the player enters the paused state, and recording can be resumed by calling the resume API.
+It must be called after play. After the call is successful, the player enters the paused state, and playback can be resumed by calling the play API.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3340,7 +3340,7 @@ public func prepare(callback: AsyncCallback<Unit>): Unit
 ```
 
 **Function:** Prepares for audio/video playback. This method initializes the decoder, parses media resource information, and prepares audio/video output devices for playback. It can be called only after the stateChange event is successfully triggered to the initialized state.
-It must be called before start. After the call is successful, the player enters the prepared state. At this time, for pure audio recording, the start API can be called directly to start recording; for pure video or audio/video recording, the getInputSurface API must be called first to obtain the surface, and then the start API is called to start recording.
+It must be called before play. After the call is successful, the player enters the prepared state, and the play API can then be called to start playback.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3445,7 +3445,6 @@ public func reset(callback: AsyncCallback<Unit>): Unit
 
 **Function:** Resets playback, restores the player to the idle state, and clears the configured media resource. It can be called only in the initialized/prepared/playing/paused/completed/stopped/error state.
 It must be called in a state other than released. After the call is successful, the player enters the idle state.
-For pure audio recording, the prepare API must be called again before recording can be restarted; for pure video recording or audio/video recording, the prepare and getInputSurface APIs must be called again before recording can be restarted.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
