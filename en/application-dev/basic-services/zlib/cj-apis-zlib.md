@@ -469,7 +469,7 @@ public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |crc|UInt64|Yes|Initial value of the CRC-32 checksum.|
-|buf|ArrayBuffer|Yes|Data buffer for calculating the checksum.|
+|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer for calculating the checksum.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<UInt64>|Yes|Callback used to return the updated CRC-32 checksum.|
 
 **Example:**
@@ -483,7 +483,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the 12 bytes of data for calculating the checksum.
 let str = "hello world!"
-let arrayBufferIn = str.toArray()
+let arrayBufferIn = UInt8Array(str.toArray()).buffer
 let crcCallback: AsyncCallback<UInt64> = {
     err: Option<BusinessException>, data: Option<UInt64> => match (err) {
         case Some(e) => Hilog.error(0, "test", "crc32 error: errcode is ${e.code}")
@@ -738,11 +738,12 @@ func gzeofDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzeof/test.gz"
     // Fill in the 16 bytes of data to be written.
-    let writeBufferWithData = ArrayBuffer(16, repeat: 0)
+    let writeBufferWithData = ArrayBuffer(16)
+    let writeViewWithData = UInt8Array(writeBufferWithData)
     for (i in 0..16) {
-        writeBufferWithData[i] = UInt8(i)
+        writeViewWithData[i] = UInt8(i)
     }
-    let readBufferWithData = ArrayBuffer(20, repeat: 0)
+    let readBufferWithData = ArrayBuffer(20)
     // Step 8: Close the file after reading ends, and the process ends. (In actual development, initiate the next step after the previous callback is complete.)
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -870,7 +871,7 @@ public func gzgets(buf: ArrayBuffer, callback: AsyncCallback<String>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|ArrayBuffer|Yes|Stores the read row data.|
+|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Stores the read row data.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<String>|Yes|Callback used to return a null-terminated string.|
 
 **Error Codes:**
@@ -901,7 +902,7 @@ func gzgetsDemo(gzip: GZip): Unit {
         Hilog.info(0, "test", "directory may already exist")
     }
     let path = pathDir + "/gzgets/test.gz"
-    let bufferWithData = ArrayBuffer(16, repeat: 0)
+    let bufferWithData = ArrayBuffer(16)
     // Step 6: Close the file after reading ends, and the process ends. (In actual development, initiate the next step after the previous callback is complete.)
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -1207,7 +1208,7 @@ public func gzread(buf: ArrayBuffer, callback: AsyncCallback<Int64>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|ArrayBuffer|Yes|Target buffer for storing the read result.|
+|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Target buffer for storing the read result.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes actually read.|
 
 **Error Codes:**
@@ -1239,11 +1240,12 @@ func gzreadDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzread/test.gz"
     // Fill in the 16 bytes of data to be written.
-    let writeBuffer = ArrayBuffer(16, repeat: 0)
+    let writeBuffer = ArrayBuffer(16)
+    let writeView = UInt8Array(writeBuffer)
     for (i in 0..16) {
-        writeBuffer[i] = UInt8(i)
+        writeView[i] = UInt8(i)
     }
-    let readBuffer = ArrayBuffer(16, repeat: 0)
+    let readBuffer = ArrayBuffer(16)
     // Step 7: Close the file after reading ends, and the process ends. (In actual development, initiate the next step after the previous callback is complete.)
     let finalCloseCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
@@ -1358,7 +1360,7 @@ public func gzwrite(buf: ArrayBuffer, len: Int64, callback: AsyncCallback<Int64>
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|ArrayBuffer|Yes|Data buffer pointed by an object to be written.|
+|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer pointed by an object to be written.|
 |len|Int64|Yes|Length of uncompressed bytes, in bytes. Value range: [0, min(buf.byteLength, 2147483647)).|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes written.|
 
@@ -1391,9 +1393,10 @@ func gzwriteDemo(gzip: GZip): Unit {
     }
     let path = pathDir + "/gzwrite/test.gz"
     // Fill in the 16 bytes of data to be written.
-    let bufferWithData = ArrayBuffer(16, repeat: 0)
+    let bufferWithData = ArrayBuffer(16)
+    let dataView = UInt8Array(bufferWithData)
     for (i in 0..16) {
-        bufferWithData[i] = UInt8(i)
+        dataView[i] = UInt8(i)
     }
     // Step 3: Close the file after writing is complete, and the process ends. (In actual development, initiate the next step after the previous callback is complete.)
     let gzcloseCallback: AsyncCallback<ReturnStatus> = {
@@ -1619,7 +1622,7 @@ public mut prop nextIn: ?ArrayBuffer
 
 **Function:** Input bytes to be compressed.
 
-**Type:** ?ArrayBuffer
+**Type:** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **Read/Write Permission:** Readable and writable
 
@@ -1635,7 +1638,7 @@ public mut prop nextOut: ?ArrayBuffer
 
 **Function:** Output bytes after compression.
 
-**Type:** ?ArrayBuffer
+**Type:** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **Read/Write Permission:** Readable and writable
 
@@ -1700,10 +1703,10 @@ public init(
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|nextIn|?ArrayBuffer|No|None|**Named parameter.** Input bytes to be compressed.|
+|nextIn|?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Input bytes to be compressed.|
 |availableIn|?UInt32|No|None|**Named parameter.** Number of bytes available for **nextIn**.|
 |totalIn|?UInt64|No|None|**Named parameter.** Total number of input bytes read so far.|
-|nextOut|?ArrayBuffer|No|None|**Named parameter.** Output bytes after compression.|
+|nextOut|?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Output bytes after compression.|
 |availableOut|?UInt32|No|None|**Named parameter.** Number of remaining bytes available for **nextOut**.|
 |totalOut|?UInt64|No|None|**Named parameter.** Total number of output bytes.|
 |dataType|?Int32|No|None|**Named parameter.** Binary or text of **deflate**, or decoding state of **inflate**.|
@@ -1737,8 +1740,8 @@ public func compress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCall
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|ArrayBuffer|Yes|-|Destination buffer.|
-|source|ArrayBuffer|Yes|-|Source buffer.|
+|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
 
@@ -1760,8 +1763,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the data to be compressed (31 bytes after UTF-8 encoding).
-let arrayBufferIn = "hello world! 你好，世界！".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world! 你好，世界！".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let compressCallback: AsyncCallback<ZipOutputInfo> = {
     err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compress error: errcode is ${e.code}")
@@ -1802,8 +1805,8 @@ public func compress2(dest: ArrayBuffer, source: ArrayBuffer, level: CompressLev
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|ArrayBuffer|Yes|-|Destination buffer.|
-|source|ArrayBuffer|Yes|-|Source buffer.|
+|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
 |level|[CompressLevel](#enum-compresslevel)|Yes|-|Compression level. For details, see the [CompressLevel](#enum-compresslevel) enumeration definition.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
@@ -1827,8 +1830,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the data to be compressed (31 bytes after UTF-8 encoding).
-let arrayBufferIn = "hello world! 你好，世界！".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world! 你好，世界！".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let compress2Callback: AsyncCallback<ZipOutputInfo> = {
     err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compress2 error: errcode is ${e.code}")
@@ -1884,7 +1887,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the 12 bytes of data, and associate the source length with the data.
 let str = "hello world!"
-let arrayBufferIn = str.toArray()
+let arrayBufferIn = UInt8Array(str.toArray()).buffer
 let compressBoundCallback: AsyncCallback<Int32> = {
     err: Option<BusinessException>, data: Option<Int32> => match (err) {
         case Some(e) => Hilog.error(0, "test", "compressBound error: errcode is ${e.code}")
@@ -1947,8 +1950,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func deflateDemo(zip: Zip): Unit {
     // Fill in the 12 bytes of data to be compressed.
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // Step 3: Release the dynamically allocated data structures of the compression stream. (In actual development, initiate the next step after the previous callback is complete.)
@@ -2043,8 +2046,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func deflateEndDemo(zip: Zip): Unit {
     // Fill in the 12 bytes of data to be compressed.
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // Step 3: Release all dynamically allocated data structures of the compression stream after compression is complete. (In actual development, initiate the next step after the previous callback is complete.)
@@ -2058,28 +2061,26 @@ func deflateEndDemo(zip: Zip): Unit {
     let deflateCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "deflate error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "deflate success")
                 try {
                     zip.deflateEnd(strm, deflateEndCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "deflateEnd error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     // Step 1: Initialize the compression stream and compress the data, and release the compression stream after compression is complete.
     let deflateInit2Callback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "deflateInit2 error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "deflateInit2 success")
                 try {
                     zip.deflate(strm, CompressFlushMode.Finish, deflateCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "deflate error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     try {
@@ -2145,8 +2146,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the 12 bytes of data to be compressed.
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let deflateInit2Callback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "deflateInit2 error: errcode is ${e.code}")
@@ -2204,8 +2205,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func getZStreamDemo(zip: Zip): Unit {
     // Fill in the 12 bytes of data.
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let strm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // Step 2: Obtain the stream object instance. (In actual development, initiate the next step after the previous callback is complete.)
@@ -2283,8 +2284,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func inflateDemo(zip: Zip): Unit {
     // Fill in the 12 bytes of data to be compressed.
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     let compressStrm = ZStream(nextIn: arrayBufferIn, availableIn: 12,
         nextOut: arrayBufferOut, availableOut: 100)
     // For decompression, the input is the compressed data and the output is the original data.
@@ -2417,10 +2418,10 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func inflateEndDemo(zip: Zip): Unit {
     // Data compressed from "hello world!" using deflate (20 bytes).
-    let compressedData: ArrayBuffer = [0x78, 0x9C, 0xCB, 0x48, 0xCD, 0xC9, 0xC9, 0x57, 0x28, 0xCF,
-        0x2F, 0xCA, 0x49, 0x51, 0x04, 0x00, 0x1E, 0x89, 0x04, 0x7E]
+    let compressedData = UInt8Array([0x78, 0x9C, 0xCB, 0x48, 0xCD, 0xC9, 0xC9, 0x57, 0x28, 0xCF,
+        0x2F, 0xCA, 0x49, 0x51, 0x04, 0x00, 0x1E, 0x89, 0x04, 0x7E]).buffer
     // The original data "hello world!" can be restored after decompression (12 bytes).
-    let decompressedBuffer = ArrayBuffer(12, repeat: 0)
+    let decompressedBuffer = ArrayBuffer(12)
     let strm = ZStream(nextIn: compressedData, availableIn: 20,
         nextOut: decompressedBuffer, availableOut: 12)
     // Step 3: Release the dynamically allocated data structures of the decompression stream after decompression is complete. (In actual development, initiate the next step after the previous callback is complete.)
@@ -2434,28 +2435,26 @@ func inflateEndDemo(zip: Zip): Unit {
     let inflateCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "inflate error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "inflate success")
                 try {
                     zip.inflateEnd(strm, inflateEndCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "inflateEnd error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     // Step 1: Initialize the decompression stream and decompress the data, and release the decompression stream after decompression is complete.
     let inflateInitCallback: AsyncCallback<ReturnStatus> = {
         err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
             case Some(e) => Hilog.error(0, "test", "inflateInit error: errcode is ${e.code}")
-            case _ => {
+            case _ =>
                 Hilog.info(0, "test", "inflateInit success")
                 try {
                     zip.inflate(strm, CompressFlushMode.NoFlush, inflateCallback)
                 } catch (e: BusinessException) {
                     Hilog.error(0, "test", "inflate error: errcode is ${e.code}, message is ${e.message}")
                 }
-            }
         }
     }
     zip.inflateInit(strm, inflateInitCallback)
@@ -2503,8 +2502,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the 12 bytes of data.
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let inflateInitCallback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "inflateInit error: errcode is ${e.code}")
@@ -2565,8 +2564,8 @@ import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 // Fill in the 12 bytes of data.
-let arrayBufferIn = "hello world!".toArray()
-let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+let arrayBufferOut = ArrayBuffer(100)
 let inflateInit2Callback: AsyncCallback<ReturnStatus> = {
     err: Option<BusinessException>, data: Option<ReturnStatus> => match (err) {
         case Some(e) => Hilog.error(0, "test", "inflateInit2 error: errcode is ${e.code}")
@@ -2609,8 +2608,8 @@ public func uncompress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCa
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|ArrayBuffer|Yes|-|Destination buffer.|
-|source|ArrayBuffer|Yes|-|Source buffer.|
+|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
 |callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
 
@@ -2634,8 +2633,8 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func uncompressDemo(zip: Zip): Unit {
     // Fill in the 12 bytes of data to be compressed.
-    let arrayBufferIn = "hello world!".toArray()
-    let arrayBufferOut = ArrayBuffer(100, repeat: 0)
+    let arrayBufferIn = UInt8Array("hello world!".toArray()).buffer
+    let arrayBufferOut = ArrayBuffer(100)
     // Step 2: Decompress the compressed data. (In actual development, initiate the next step after the previous callback is complete.)
     let uncompressCallback: AsyncCallback<ZipOutputInfo> = {
         err: Option<BusinessException>, data: Option<ZipOutputInfo> => match (err) {

@@ -1011,23 +1011,7 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 public class PasteDataRecord {}
 ```
 
-**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个 PixelMap。不支持在创建PasteDataRecord之后，修改PasteDataRecord的默认数据类型的值，应在创建PasteDataRecord时指定正确的默认数据类型的值。可变属性可写，但修改不会生效。
-
-**系统能力：** SystemCapability.MiscServices.Pasteboard
-
-**起始版本：** 26.1.0
-
-### prop htmlText
-
-```cangjie
-public mut prop htmlText: String
-```
-
-**功能：** HTML内容，需符合标准HTML格式。对此属性的修改无效。该属性可写，但修改不会生效。
-
-**类型：** String
-
-**读写能力：** 可读写
+**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个PixelMap。PasteDataRecord 只能通过 createRecord 或 PasteData 的 getRecord 获取，不能直接构造。默认数据类型由 mimeType 表示，其它类型通过 getTypes 查询、getData 读取；可通过 addEntry 向记录中添加额外类型。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1036,10 +1020,10 @@ public mut prop htmlText: String
 ### prop mimeType
 
 ```cangjie
-public mut prop mimeType: String
+public prop mimeType: String
 ```
 
-**功能：** 默认数据类型。对此属性的修改无效。
+**功能：** 默认数据类型。
 
 **类型：** String
 
@@ -1049,53 +1033,102 @@ public mut prop mimeType: String
 
 **起始版本：** 26.1.0
 
-### prop pixelMap
+### func addEntry(String, PasteDataValueType)
 
 ```cangjie
-public mut prop pixelMap: PixelMap
+public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 ```
 
-**功能：** PixelMap内容。对此属性的修改无效。该属性可写，但修改不会生效。
-
-**类型：** PixelMap
-
-**读写能力：** 只读
+**功能：** 向 PasteDataRecord 添加一个额外类型的数据。添加的类型不是记录的默认类型，只能通过 getData 读取。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **起始版本：** 26.1.0
 
-### prop plainText
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| mimeType | String | 是 | 额外数据的MIME类型，长度不能超过1024字节。 |
+| value | [PasteDataValueType](#enum-pastedatavaluetype) | 是 | 额外数据内容。 |
+
+**示例：**
 
 ```cangjie
-public mut prop plainText: String
+// index.cj
+
+import kit.BasicServicesKit.*
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+record.addEntry(MIMETYPE_TEXT_HTML, StringValue("<p>html text</p>"))
 ```
 
-**功能：** 纯文本内容。对此属性的修改无效。该属性可写，但修改不会生效。
+### func getTypes()
 
-**类型：** String
+```cangjie
+public func getTypes(): Array<String>
+```
 
-**读写能力：** 可读写
+**功能：** 获取 PasteDataRecord 中所有数据的类型。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **起始版本：** 26.1.0
 
-### prop uri
+**返回值：**
+
+| 类型 | 说明 |
+| :--- | :--- |
+| Array\<String> | PasteDataRecord 中所有数据的类型。 |
+
+**示例：**
 
 ```cangjie
-public mut prop uri: String
+// index.cj
+
+import kit.BasicServicesKit.*
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let types = record.getTypes()
 ```
 
-**功能：** URI内容，需符合标准URI格式。对此属性的修改无效。该属性可写，但修改不会生效。
+### func getData(String, AsyncCallback\<PasteDataValueType>)
 
-**类型：** String
+```cangjie
+public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
+```
 
-**读写能力：** 可读写
+**功能：** 从 PasteDataRecord 中读取指定类型的数据。如果 PasteDataRecord 中不存在指定的 MIME 类型，回调的 err 和 data 均为 None。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| mimeType | String | 是 | 要读取的数据类型，长度不能超过1024字节。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[PasteDataValueType](#enum-pastedatavaluetype)> | 是 | 回调函数。读取成功时err为None，data为对应类型的数据；否则err为错误对象。 |
+
+**示例：**
+
+```cangjie
+// index.cj
+
+import kit.BasicServicesKit.*
+import kit.CangjieKit.*
+import kit.PerformanceAnalysisKit.Hilog
+
+let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let callback: AsyncCallback<PasteDataValueType> = {
+    err: Option<BusinessException>, data: Option<PasteDataValueType> => match (err) {
+        case Some(e) => Hilog.error(0, "test", "getData failed. Code: ${e.code}")
+        case None => Hilog.info(0, "test", "getData success")
+    }
+}
+record.getData(record.mimeType, callback)
+```
 
 ## class SystemPasteboard
 
@@ -1448,7 +1481,7 @@ public enum PasteDataValueType {
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**功能：** 数组缓冲区类型的剪贴板数据。
+**功能：** 数组缓冲区类型（[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)）的剪贴板数据。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 

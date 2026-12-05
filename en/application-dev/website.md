@@ -493,6 +493,7 @@
         - Media Library Kit (Media File Management Service)
             - Restricted Capabilities
                 - [System Album Resource Usage Guide](media/medialibrary/cj-photoAccessHelper-systemAlbum-guidelines.md)
+                - [PhotoViewPicker Usage Guide](media/medialibrary/cj-photoViewPicker-guidelines.md)
     - Graphics
         - ArkGraphics 2D (Ark 2D Graphics Service)
             - [ArkGraphics 2D Introduction](graphics/cj-arkgraphics2D-introduction.md)
@@ -749,7 +750,7 @@
         - Core File Kit (Basic File Services)
             - Cangjie APIs
                 - [ohos.file_fileuri (File URI)](reference/CoreFileKit/cj-apis-file_fileuri.md)
-                - [ohos.file_fs (File Management)](reference/CoreFileKit/cj-apis-file_fs.md)
+                - [ohos.file.fs (File Management)](reference/CoreFileKit/cj-apis-file_fs.md)
             - Error Codes
                 - [File Management Error Codes](reference/CoreFileKit/cj-errorcode-filemanagement.md)
         - IPC Kit (Inter-Process Communication Services)

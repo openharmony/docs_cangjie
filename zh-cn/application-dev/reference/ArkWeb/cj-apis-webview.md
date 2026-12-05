@@ -4967,7 +4967,7 @@ StringValue(String)
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**功能：** 以字节数组形式传入 JavaScript 脚本。
+**功能：** 以[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)字节数组形式传入 JavaScript 脚本。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

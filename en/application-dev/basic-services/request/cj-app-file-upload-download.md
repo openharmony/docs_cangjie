@@ -93,7 +93,7 @@ public class ProgressCallback <: Callback1Argument<RProgress> {
 
 ## Downloading Network Resource Files to Application Directory
 
-Developers can use the download interface of the Upload and Download module ([ohos.request](../../reference/BasicServicesKit/cj-apis-request-agent.md)) to download network resource files to the application directory. For downloaded files, developers can access them using basic file I/O interfaces ([ohos.file_fs](../../reference/CoreFileKit/cj-apis-file_fs.md)), with usage consistent with [Application File Access](../../file-management/cj-app-file-access.md). The download process is completed through system service proxy, supporting custom proxy address configuration.
+Developers can use the download interface of the Upload and Download module ([ohos.request](../../reference/BasicServicesKit/cj-apis-request-agent.md)) to download network resource files to the application directory. For downloaded files, developers can access them using basic file I/O interfaces ([ohos.file.fs](../../reference/CoreFileKit/cj-apis-file_fs.md)), with usage consistent with [Application File Access](../../file-management/cj-app-file-access.md). The download process is completed through system service proxy, supporting custom proxy address configuration.
 
 > **Note:**
 >

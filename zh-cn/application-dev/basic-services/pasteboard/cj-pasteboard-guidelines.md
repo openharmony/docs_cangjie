@@ -39,7 +39,7 @@
    | MIMETYPE_TEXT_URI | "text/uri" | PasteDataValueType.StringValue(String) |
    | MIMETYPE_TEXT_WANT | "text/want" | 当前版本不支持通过 PasteDataValueType 构造 Want 数据。 |
    | MIMETYPE_PIXELMAP | "pixelMap" | PasteDataValueType.PixelMapValue(PixelMap) |
-   | 自定义MIME类型 | 自定义字符串 | PasteDataValueType.StringValue(String)、PasteDataValueType.ArrayBufferValue(ArrayBuffer) 或 PasteDataValueType.PixelMapValue(PixelMap) |
+   | 自定义MIME类型 | 自定义字符串 | PasteDataValueType.StringValue(String)、PasteDataValueType.ArrayBufferValue([ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)) 或 PasteDataValueType.PixelMapValue(PixelMap) |
 
    > **说明：**
    >

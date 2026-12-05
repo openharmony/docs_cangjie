@@ -3512,10 +3512,10 @@ try {
 }
 ```
 
-### func setVerifySpec(SignSpecItem, Array\<UInt8>)
+### func setVerifySpec(SignSpecItem, UInt8Array)
 
 ```cangjie
-public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
+public func setVerifySpec(itemType: SignSpecItem, itemValue: UInt8Array): Unit
 ```
 
 **Function:** Sets the verification parameter, where the parameter value is of byte array type.
@@ -3529,7 +3529,7 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | itemType | [SignSpecItem](#enum-signspecitem) | Yes | - | Specifies the parameter item to set. |
-| itemValue | Array&lt;UInt8&gt; | Yes | - | Parameter value. |
+| itemValue | [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array) | Yes | - | Parameter value. |
 
 **Exceptions:**
 
@@ -3551,10 +3551,11 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
 ```cangjie
 import kit.CryptoArchitectureKit.*
 import kit.CangjieKit.BusinessException
+import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("SM2_256|SM3")
-let userId: Array<UInt8> = "testUserId".toArray()
+let userId = UInt8Array([0x74, 0x65, 0x73, 0x74, 0x55, 0x73, 0x65, 0x72, 0x49, 0x64]) // "testUserId"
 try {
     verify.setVerifySpec(SignSpecItem.Sm2UserIdUint8arr, userId)
     Hilog.info(0, "", "setVerifySpec Sm2UserId success.")
@@ -4097,7 +4098,7 @@ public enum ResultSpec {
     | BigintValue(BigInt)
     | Int32Value(Int32)
     | StringValue(String)
-    | Uint8ArrayValue(Array<UInt8>)
+    | Uint8ArrayValue(UInt8Array)
     | ...
 }
 ```
@@ -4144,13 +4145,13 @@ StringValue(String)
 
 **Since:** 26.1.0
 
-### Uint8ArrayValue(Array\<UInt8>)
+### Uint8ArrayValue(UInt8Array)
 
 ```cangjie
-Uint8ArrayValue(Array<UInt8>)
+Uint8ArrayValue(UInt8Array)
 ```
 
-**Function:** Indicates that the return value is a key parameter of Array<UInt8> type.
+**Function:** Indicates that the return value is a key parameter of [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array) type.
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 

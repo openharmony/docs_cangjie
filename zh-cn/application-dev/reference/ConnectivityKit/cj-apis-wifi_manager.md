@@ -1299,7 +1299,7 @@ import kit.ConnectivityKit.*
 import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
-let networkId = 0 // 候选网络 ID，可由 addCandidateConfig 的回调获取
+let networkId: Int32 = 0 // 候选网络 ID，可由 addCandidateConfig 的回调获取
 let callback: AsyncCallback<Unit> = {
     err: Option<BusinessException>, _: Option<Unit> => match (err) {
         case Some(e) => Hilog.error(0, "test", "removeCandidateConfig failed, code: ${e.code}")
@@ -1635,7 +1635,7 @@ public class WifiEapConfig {
     public mut prop caCertAlias: String
     public mut prop caPath: String
     public mut prop clientCertAlias: String
-    public mut prop certEntry: Array<UInt8>
+    public mut prop certEntry: UInt8Array
     public mut prop certPassword: String
     public mut prop altSubjectMatch: String
     public mut prop domainSuffixMatch: String
@@ -1651,7 +1651,7 @@ public class WifiEapConfig {
         caCertAlias: String,
         caPath: String,
         clientCertAlias: String,
-        certEntry: Array<UInt8>,
+        certEntry: UInt8Array,
         certPassword: String,
         altSubjectMatch: String,
         domainSuffixMatch: String,
@@ -1671,7 +1671,7 @@ public class WifiEapConfig {
 
 **起始版本：** 26.1.0
 
-### init(EapMethod, Phase2Method, String, String, String, String, String, String, Array\<UInt8\>, String, String, String, String, String, Int32)
+### init(EapMethod, Phase2Method, String, String, String, String, String, String, UInt8Array, String, String, String, String, String, Int32)
 
 ```cangjie
 public init(
@@ -1683,7 +1683,7 @@ public init(
     caCertAlias: String,
     caPath: String,
     clientCertAlias: String,
-    certEntry: Array<UInt8>,
+    certEntry: UInt8Array,
     certPassword: String,
     altSubjectMatch: String,
     domainSuffixMatch: String,
@@ -1711,7 +1711,7 @@ public init(
 |caCertAlias|String|是|-|CA证书别名。|
 |caPath|String|是|-|CA证书路径。|
 |clientCertAlias|String|是|-|客户端证书别名。|
-|certEntry|Array\<UInt8\>|是|-|CA证书内容。当eapMethod为EapTls时，如果该字段为空，则clientCertAlias不能为空。|
+|certEntry|[UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)|是|-|CA证书内容。当eapMethod为EapTls时，如果该字段为空，则clientCertAlias不能为空。|
 |certPassword|String|是|-|CA证书密码，最大长度为128字节。|
 |altSubjectMatch|String|是|-|替代主题匹配。|
 |domainSuffixMatch|String|是|-|域后缀匹配。|
@@ -1834,12 +1834,12 @@ public mut prop clientCertAlias: String
 ### prop certEntry
 
 ```cangjie
-public mut prop certEntry: Array<UInt8>
+public mut prop certEntry: UInt8Array
 ```
 
 **功能：** CA证书内容。当eapMethod为EapTls时，如果该字段为空，则clientCertAlias不能为空。
 
-**类型：** Array\<UInt8\>
+**类型：** [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)
 
 **系统能力：** SystemCapability.Communication.WiFi.STA
 
@@ -2546,7 +2546,7 @@ public init(
 )
 ```
 
-**功能：** 构造WifiP2PConfig实例。
+**功能：** 构造WifiP2pConfig实例。
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
