@@ -626,6 +626,10 @@
                     - [mediatool工具](tools/cj-mediatool.md)
                     - [devicedebug工具](tools/cj-devicedebug-tool.md)
     - 媒体
+        - Audio Kit（音频服务）
+            - [使用 AudioRenderer 播放音频](media/audio/cj-audio-playback.md)
+            - [使用 AudioCapturer 录制音频](media/audio/cj-audio-recording.md)
+            - [音频会话与设备管理](media/audio/cj-audio-session.md)
         - Camera Kit（相机服务）
             - [Camera Kit简介](media/camera/cj-camera-overview.md)
             - [开发准备](media/camera/cj-camera-preparation.md)
@@ -1044,6 +1048,11 @@
                 - 错误码
                     - [uitest错误码](reference/TestKit/cj-errorcode-uitest.md)
     - 媒体
+        - Audio Kit（音频服务）
+            - 仓颉API
+                - [ohos.multimedia.audio（音频）](reference/AudioKit/cj-apis-multimedia-audio.md)
+            - 错误码
+                - [Audio错误码](reference/AudioKit/cj-errorcode-multimedia-audio.md)
         - Camera Kit（相机服务）
             - 仓颉API
                 - [ohos.multimedia.camera（相机管理）](reference/CameraKit/cj-apis-multimedia-camera.md)

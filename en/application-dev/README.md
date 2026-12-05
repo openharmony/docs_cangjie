@@ -32,6 +32,7 @@
             - [Test Kit (Application Testing Service)](application-test/README.md)(Beta Feature)
             - [Debugging Commands](tools/README.md)(Beta Feature)
     - Media
+        - [Audio Kit (Audio Service)](media/audio/README.md)(Beta Feature)
         - [Camera Kit (Camera Service)](media/camera/README.md)(Beta Feature)
         - [Image Kit (Image Processing Service)](media/image/README.md)(Beta Feature)
         - [Media Kit (Media Service)](media/media/README.md)(Beta Feature)

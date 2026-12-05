@@ -467,6 +467,10 @@
                     - [mediatool Tool](tools/cj-mediatool.md)
                     - [devicedebug Tool](tools/cj-devicedebug-tool.md)
     - Media
+        - Audio Kit (Audio Service)
+            - [Using AudioRenderer for Playback](media/audio/cj-audio-playback.md)
+            - [Using AudioCapturer for Recording](media/audio/cj-audio-recording.md)
+            - [Audio Session and Device Management](media/audio/cj-audio-session.md)
         - Camera Kit (Camera Service)
             - [Camera Kit Overview](media/camera/cj-camera-overview.md)
             - [Development Preparation](media/camera/cj-camera-preparation.md)
@@ -868,6 +872,11 @@
                 - Error Codes
                     - [uitest Error Codes](reference/TestKit/cj-errorcode-uitest.md)
     - Media
+        - Audio Kit (Audio Service)
+            - Cangjie APIs
+                - [ohos.multimedia.audio (Audio)](reference/AudioKit/cj-apis-multimedia-audio.md)
+            - Error Codes
+                - [Audio Error Codes](reference/AudioKit/cj-errorcode-multimedia-audio.md)
         - Camera Kit (Camera Service)
             - Cangjie APIs
                 - [ohos.multimedia.camera (Camera Management)](reference/CameraKit/cj-apis-multimedia-camera.md)

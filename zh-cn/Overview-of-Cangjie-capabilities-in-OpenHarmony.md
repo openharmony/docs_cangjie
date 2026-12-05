@@ -73,6 +73,7 @@
     * Test Kit（应用测试服务）：提供应用运行所需的测试调测框架。
 * **媒体**
 
+    * [Audio Kit（音频服务）](application-dev/media/audio/README_zh.md)：提供 PCM 音频播放、录音、会话和设备管理能力。
     * Camera Kit（相机服务）：提供高性能的相机服务接口。
     * Image Kit（图片处理服务）：提供可并发的解码、编码、编辑、元数据处理和图片接收等能力。
     * Media Kit（媒体服务）：提供可并发的音视频相关媒体业务访问能力。

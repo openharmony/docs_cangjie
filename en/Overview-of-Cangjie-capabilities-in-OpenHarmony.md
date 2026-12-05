@@ -74,6 +74,7 @@ Cangjie APIs were first released with OpenHarmony 6.x and will continue to expan
   * Test Kit (application testing services): Offers testing and debugging frameworks for application runtime.
 * **Media**
   
+  * [Audio Kit (audio services)](application-dev/media/audio/README.md): Supports PCM playback, recording, session management, and device management.
   * Camera Kit (camera services): Provides high-performance camera interfaces.
   * Image Kit (image processing services): Supports concurrent decoding, encoding, editing, metadata processing, and image reception.
   * Media Kit (media services): Offers concurrent access to audio/video media services.

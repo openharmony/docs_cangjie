@@ -34,6 +34,7 @@
         - [Performance Analysis Kit（性能分析服务）](PerformanceAnalysisKit/README_zh.md)（Beta特性）
         - [Test Kit（应用测试服务）](TestKit/README_zh.md)（Beta特性）
 - 媒体
+    - [Audio Kit（音频服务）](AudioKit/README_zh.md)（Beta特性）
     - [Camera Kit（相机服务）](CameraKit/README_zh.md)（Beta特性）
     - [Image Kit（图片处理服务）](ImageKit/README_zh.md)（Beta特性）
     - [Media Kit（媒体服务）](MediaKit/README_zh.md)（Beta特性）

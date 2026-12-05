@@ -1,5 +1,6 @@
 # 媒体（Beta特性）
 
+- [Audio Kit（音频服务）](audio/README_zh.md)（Beta特性）
 - [Camera Kit（相机服务）](camera/README_zh.md)（Beta特性）
 - [Image Kit（图片处理服务）](image/README_zh.md)（Beta特性）
 - [Media Kit（媒体服务）](media/README_zh.md)（Beta特性）
