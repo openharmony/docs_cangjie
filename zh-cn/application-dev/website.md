@@ -656,6 +656,15 @@
             - 媒体开发指导
                 - 媒体信息查询
                     - [使用AVImageGenerator提取视频指定时间图像](media/media/cj-avimagegenerator.md)
+                - 音视频播放
+                    - [使用AVPlayer播放音视频](media/media/cj-avplayer-playback.md)
+                    - [使用SoundPool播放短音频](media/media/cj-soundpool.md)
+                - 音视频录制
+                    - [使用AVRecorder录制音视频](media/media/cj-avrecorder-recording.md)
+                - 音视频转码
+                    - [使用AVTranscoder转码音视频](media/media/cj-avtranscoder.md)
+                - 媒体元数据
+                    - [使用AVMetadataExtractor获取媒体元数据](media/media/cj-avmetadataextractor.md)
                 - [AVCodec支持的格式](media/media/cj-avcodec-support-formats.md)
         - Media Library Kit（媒体文件管理服务）
             <!--RP6--><!--RP6End-->

@@ -493,6 +493,15 @@
             - Media Development Guide
                 - Media Information Query
                     - [Using AVImageGenerator to Extract Video Frames at Specified Times (Cangjie)](media/media/cj-avimagegenerator.md)
+                - Audio and Video Playback
+                    - [Playing Audio and Video with AVPlayer (Cangjie)](media/media/cj-avplayer-playback.md)
+                    - [Playing Short Audio with SoundPool (Cangjie)](media/media/cj-soundpool.md)
+                - Audio and Video Recording
+                    - [Recording Audio and Video with AVRecorder (Cangjie)](media/media/cj-avrecorder-recording.md)
+                - Audio and Video Transcoding
+                    - [Transcoding Audio and Video with AVTranscoder (Cangjie)](media/media/cj-avtranscoder.md)
+                - Media Metadata
+                    - [Obtaining Media Metadata with AVMetadataExtractor (Cangjie)](media/media/cj-avmetadataextractor.md)
                 - [AVCodec Supported Formats](media/media/cj-avcodec-support-formats.md)
         - Media Library Kit (Media File Management Service)
             - Restricted Capabilities
