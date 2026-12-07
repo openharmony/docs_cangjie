@@ -53,11 +53,11 @@ func testRsaVerify() {
             if (let Some(kp) <- keyPair) {
                 let verifyAlg = "RSA1024|PKCS1|SHA256"
                 let verifier = createVerify(verifyAlg)
-                verifier.initialize(kp.pubKey, { err1 =>
+                verifier.initialize(kp.pubKey, { err1, _ =>
                     if (let Some(e1) <- err1) {
                         throw e1
                     }
-                    verifier.update(DataBlob(input1), { err2 =>
+                    verifier.update(DataBlob(input1), { err2, _ =>
                         if (let Some(e2) <- err2) {
                             throw e2
                         }
@@ -120,7 +120,7 @@ func testRsaOnlyVerify() {
             }
             if (let Some(kp) <- keyPair) {
                 let verifier = createVerify("RSA1024|PKCS1|SHA256|OnlyVerify")
-                verifier.initialize(kp.pubKey, { err1 =>
+                verifier.initialize(kp.pubKey, { err1, _ =>
                     if (let Some(e1) <- err1) {
                         throw e1
                     }
@@ -180,7 +180,7 @@ func testRsaRecover() {
             }
             if (let Some(kp) <- keyPair) {
                 let verifier = createVerify("RSA1024|PKCS1|NoHash|Recover")
-                verifier.initialize(kp.pubKey, { err1 =>
+                verifier.initialize(kp.pubKey, { err1, _ =>
                     if (let Some(e1) <- err1) {
                         throw e1
                     }
@@ -243,7 +243,7 @@ func testRsaVerifyBySegment() {
             }
             if (let Some(kp) <- keyPair) {
                 let verifier = createVerify("RSA1024|PKCS1|SHA256")
-                verifier.initialize(kp.pubKey, { err1 =>
+                verifier.initialize(kp.pubKey, { err1, _ =>
                     if (let Some(e1) <- err1) {
                         throw e1
                     }
@@ -252,7 +252,7 @@ func testRsaVerifyBySegment() {
                         if (index < Int64(plainText.size)) {
                             let end = min(index + Int64(textSplitLen), Int64(plainText.size))
                             let segment = plainText[index..end]
-                            verifier.update(DataBlob(segment), { err2 =>
+                            verifier.update(DataBlob(segment), { err2, _ =>
                                 if (let Some(e2) <- err2) {
                                     throw e2
                                 }
@@ -332,11 +332,11 @@ func testRsaPssVerify() {
                     case ResultSpec.Int32Value(v) => Hilog.info(0, "", "saltLen: ${v}")
                     case _ => ()
                 }
-                verifier.initialize(kp.pubKey, { err1 =>
+                verifier.initialize(kp.pubKey, { err1, _ =>
                     if (let Some(e1) <- err1) {
                         throw e1
                     }
-                    verifier.update(DataBlob(input1), { err2 =>
+                    verifier.update(DataBlob(input1), { err2, _ =>
                         if (let Some(e2) <- err2) {
                             throw e2
                         }

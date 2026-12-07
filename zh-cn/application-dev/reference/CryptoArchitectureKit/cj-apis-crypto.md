@@ -1620,6 +1620,10 @@ public prop algName: String
 
 **功能：** 获取非对称密钥生成器的算法名。
 
+**类型：** String
+
+**读写能力：** 只读
+
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **起始版本：** 26.1.0
@@ -1734,7 +1738,7 @@ try {
                 if (let Some(kp1) <- keyPair1) {
                     Hilog.info(0, "", "convertKey success, pubKey format: ${kp1.pubKey.format}")
                 }
-            }, pubKey!: Some(pubEncoded), priKey!: Some(priEncoded))
+            }, pubKey: Some(pubEncoded), priKey: Some(priEncoded))
         }
     })
 } catch (e: BusinessException) {
@@ -1782,9 +1786,27 @@ import kit.CangjieKit.BusinessException
 import kit.CangjieKit.AsyncCallback
 import kit.PerformanceAnalysisKit.Hilog
 
-let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let pubKeyPem = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXN...\n-----END PUBLIC KEY-----"
-let priKeyPem = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0w...\n-----END PRIVATE KEY-----"
+let asyKeyGenerator = createAsyKeyGenerator("RSA1024")
+let pubKeyPem = "-----BEGIN RSA PUBLIC KEY-----\n" +
+    "MIGJAoGBALAg3eavbX433pOjGdWdpL7HIr1w1EAeIcaCtuMfDpECPdX6X5ZjrwiE\n" +
+    "h7cO51WXMT2gyN45DCQySr/8cLE2UiUVHo7qlrSatdLA9ETtgob3sJ4qTaBg5Lxg\n" +
+    "SHy2gC+bvEpuIuRe64yXGuM/aP+ZvmIj9QBIVI9mJD8jLEOvQBBpAgMBAAE=\n" +
+    "-----END RSA PUBLIC KEY-----"
+let priKeyPem = "-----BEGIN RSA PRIVATE KEY-----\n" +
+    "MIICXQIBAAKBgQCwIN3mr21+N96ToxnVnaS+xyK9cNRAHiHGgrbjHw6RAj3V+l+W\n" +
+    "Y68IhIe3DudVlzE9oMjeOQwkMkq//HCxNlIlFR6O6pa0mrXSwPRE7YKG97CeKk2g\n" +
+    "YOS8YEh8toAvm7xKbiLkXuuMlxrjP2j/mb5iI/UASFSPZiQ/IyxDr0AQaQIDAQAB\n" +
+    "AoGAEvBFzBNa+7J4PXnRQlYEK/tvsd0bBZX33ceacMubHl6WVZbphltLq+fMTBPP\n" +
+    "LjXmtpC+aJ7Lvmyl+wTi/TsxE9vxW5JnbuRT48rnZ/Xwq0eozDeEeIBRrpsr7Rvr\n" +
+    "7ctrgzr4m4yMHq9aDgpxj8IR7oHkfwnmWr0wM3FuiVlj650CQQDineeNZ1hUTkj4\n" +
+    "D3O+iCi3mxEVEeJrpqrmSFolRMb+iozrIRKuJlgcOs+Gqi2fHfOTTL7LkpYe8SVg\n" +
+    "e3JxUdVLAkEAxvcZXk+byMFoetrnlcMR13VHUpoVeoV9qkv6CAWLlbMdgf7uKmgp\n" +
+    "a1Yp3QPDNQQqkPvrqtfR19JWZ4uy1qREmwJALTU3BjyBoH/liqb6fh4HkWk75Som\n" +
+    "MzeSjFIOubSYxhq5tgZpBZjcpvUMhV7Zrw54kwASZ+YcUJvmyvKViAm9NQJBAKF7\n" +
+    "DyXSKrem8Ws0m1ybM7HQx5As6l3EVhePDmDQT1eyRbKp+xaD74nkJpnwYdB3jyyY\n" +
+    "qc7A1tj5J5NmeEFolR0CQQCn76Xp8HCjGgLHw9vg7YyIL28y/XyfFyaZAzzK+Yia\n" +
+    "akNwQ6NeGtXSsuGCcyyfpacHp9xy8qXQNKSkw03/5vDO\n" +
+    "-----END RSA PRIVATE KEY-----"
 try {
     asyKeyGenerator.convertPemKey({ err, keyPair =>
         if (let Some(e) <- err) {
@@ -1793,7 +1815,7 @@ try {
         if (let Some(kp) <- keyPair) {
             Hilog.info(0, "", "convertPemKey success, priKey algName: ${kp.priKey.algName}")
         }
-    }, pubKey!: Some(pubKeyPem), priKey!: Some(priKeyPem))
+    }, pubKey: Some(pubKeyPem), priKey: Some(priKeyPem))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -1823,6 +1845,10 @@ public prop format: String
 
 **功能：** 获取私钥的格式。
 
+**类型：** String
+
+**读写能力：** 只读
+
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **起始版本：** 26.1.0
@@ -1834,6 +1860,10 @@ public prop algName: String
 ```
 
 **功能：** 获取私钥的算法名。
+
+**类型：** String
+
+**读写能力：** 只读
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2143,6 +2173,10 @@ public prop format: String
 
 **功能：** 获取公钥的格式。
 
+**类型：** String
+
+**读写能力：** 只读
+
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **起始版本：** 26.1.0
@@ -2154,6 +2188,10 @@ public prop algName: String
 ```
 
 **功能：** 获取公钥的算法名。
+
+**类型：** String
+
+**读写能力：** 只读
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2421,6 +2459,10 @@ public prop pubKey: PubKey
 
 **功能：** 获取密钥对中的公钥。
 
+**类型：** [PubKey](#class-pubkey)
+
+**读写能力：** 只读
+
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **起始版本：** 26.1.0
@@ -2432,6 +2474,10 @@ public prop priKey: PriKey
 ```
 
 **功能：** 获取密钥对中的私钥。
+
+**类型：** [PriKey](#class-prikey)
+
+**读写能力：** 只读
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2456,6 +2502,10 @@ public prop algName: String
 ```
 
 **功能：** 获取验签器的算法名。
+
+**类型：** String
+
+**读写能力：** 只读
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Signature
 
@@ -2487,7 +2537,7 @@ public func initialize(pubKey: PubKey, callback: AsyncCallback<Unit>): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -2510,7 +2560,7 @@ try {
         }
         if (let Some(kp) <- keyPair) {
             let pubKey = kp.pubKey
-            verify.initialize(pubKey, { err1 =>
+            verify.initialize(pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -2549,7 +2599,7 @@ public func update(data: DataBlob, callback: AsyncCallback<Unit>): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -2565,18 +2615,18 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
+let input: Array<UInt8> = "This is test data".toArray()
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -2617,7 +2667,7 @@ public func verify(data: DataBlob, signatureData: DataBlob, callback: AsyncCallb
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -2633,15 +2683,15 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let input: Array<UInt8> = "This is test data".toArray()
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -2688,7 +2738,7 @@ public func verify(signatureData: DataBlob, callback: AsyncCallback<Bool>, data!
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -2704,19 +2754,19 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let input: Array<UInt8> = "This is test data".toArray()
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -2728,7 +2778,7 @@ try {
                         if (let Some(r) <- res) {
                             Hilog.info(0, "", "verify result: ${r}")
                         }
-                    }, None)
+                    })
                 })
             })
         }
@@ -2764,7 +2814,7 @@ public func recover(signatureData: DataBlob, callback: AsyncCallback<?DataBlob>)
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -2780,14 +2830,14 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|NoHash|Recover")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -2795,8 +2845,8 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(data) <- rawData) {
-                        Hilog.info(0, "", "recover data size: ${data.data.size}")
+                    if (let Some(_) <- rawData) {
+                        Hilog.info(0, "", "recover success")
                     }
                 })
             })
@@ -2882,7 +2932,7 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: UInt8Array): Unit
   | :---- | :--- |
   | 801 | this operation is not supported. |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17620003 | Parameter check failed. |
   | 17620004 | Invalid function call. |
   | 17630001 | Crypto operation error. |

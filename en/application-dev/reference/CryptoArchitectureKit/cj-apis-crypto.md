@@ -395,7 +395,7 @@ Applies to symmetric encryption/decryption modes that require parameters such as
 mut var algName: String
 ```
 
-**Description:** Indicates the algorithm mode of symmetric encryption/decryption parameters. Optional values are as follows:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB mode.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode.
+**Description:** Indicates the algorithm mode of symmetric encryption/decryption parameters. Optional values are as follows:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB mode.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode.
 
 **Type:** String
 
@@ -574,7 +574,7 @@ try {
 }  
 ```  
 
-### func update(DataBlob)  
+### func update(DataBlob)
 
 ```cangjie  
 public func update(data: DataBlob): DataBlob  
@@ -645,7 +645,7 @@ try {
 }  
 ```  
 
-## class Mac  
+## class Mac
 
 ```cangjie  
 public class Mac {}  
@@ -657,7 +657,7 @@ public class Mac {}
 
 **Since Version:** 22  
 
-### prop algName  
+### prop algName
 
 ```cangjie  
 public prop algName: String  
@@ -673,7 +673,7 @@ public prop algName: String
 
 **Since Version:** 22  
 
-### func initialize(SymKey)  
+### func initialize(SymKey)
 
 ```cangjie  
 public func initialize(key: SymKey): Unit  
@@ -712,7 +712,7 @@ try {
 }  
 ```  
 
-### func doFinal()  
+### func doFinal()
 
 ```cangjie  
 public func doFinal(): DataBlob  
@@ -754,7 +754,7 @@ try {
 }  
 ```  
 
-### func getMacLength()  
+### func getMacLength()
 
 ```cangjie  
 public func getMacLength(): UInt32  
@@ -797,7 +797,7 @@ try {
 }  
 ```  
 
-### func update(DataBlob)  
+### func update(DataBlob)
 
 ```cangjie  
 public func update(input: DataBlob): Unit  
@@ -835,8 +835,10 @@ try {
     mac.update(blob)  
 } catch (e: BusinessException) {  
     Hilog.info(0, "test", "${e.message}")  
-}  
-```## class Md
+}
+```
+
+## class Md
 
 ```cangjie
 public class Md {}
@@ -1078,7 +1080,7 @@ import kit.PerformanceAnalysisKit.Hilog
 
 try {
     let rand = createRandom()
-    let promiseGenerateRand = rand.generateRandom(12)
+    let randomData = rand.generateRandom(12)
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -1199,7 +1201,6 @@ public func clearMem(): Unit
 // index.cj
 
 import kit.CryptoArchitectureKit.*
-import kit.PerformanceAnalysisKit.*
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -1252,7 +1253,6 @@ public func getEncoded(): DataBlob
 // index.cj
 
 import kit.CryptoArchitectureKit.*
-import kit.PerformanceAnalysisKit.*
 import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
@@ -1264,7 +1264,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## class SymKeyGenerator
+```
+
+## class SymKeyGenerator
 
 ```cangjie
 public class SymKeyGenerator {}
@@ -1493,7 +1495,7 @@ public init(algName: String, iv: DataBlob, aad: DataBlob, authTag: DataBlob)
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
 | iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv, with a length of 7 bytes. |
 | aad | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter aad, with a length of 8 bytes. |
 | authTag | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter authTag, with a length of 12 bytes. When encrypting in CCM mode, you need to obtain the DataBlob output by doFinal() or doFinalSync() and extract its last 12 bytes as the authTag in the CcmParamsSpec parameter for the init() or initSync() method during decryption. |
@@ -1510,7 +1512,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let ccm = GcmParamsSpec("CcmParamsSpec", DataBlob(Array<UInt8>(7, repeat: 1)), DataBlob(Array<UInt8>(8, repeat: 1)), DataBlob(Array<UInt8>(12, repeat: 1)))
+    let ccm = CcmParamsSpec("CcmParamsSpec", DataBlob(Array<UInt8>(7, repeat: 1)), DataBlob(Array<UInt8>(8, repeat: 1)), DataBlob(Array<UInt8>(12, repeat: 1)))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -1654,7 +1656,7 @@ public init(algName: String, iv: DataBlob, aad: DataBlob, authTag: DataBlob)
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/>- IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Options are:<br/>- IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
 | iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv, with a length of 12 bytes. |
 | aad | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter aad, with a length of 8 bytes. |
 | authTag | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter authTag, with a length of 16 bytes.<br/>When encrypting in GCM mode, you need to obtain the [DataBlob](#struct-datablob) output by [doFinal()](#func-dofinaldatablob) and extract its last 16 bytes as the authTag in the [GcmParamsSpec](#struct-gcmparamsspec) parameter for the [createCipher(String)](#func-createcipherstring) method during decryption. |
@@ -1675,7 +1677,9 @@ try {
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
-```## struct IvParamsSpec
+```
+
+## struct IvParamsSpec
 
 ```cangjie
 public struct IvParamsSpec <: ParamsSpec {
@@ -1705,7 +1709,7 @@ Applicable to encryption/decryption modes that only use iv as a parameter, such 
 public mut prop iv: DataBlob
 ```
 
-**Function:** Specifies the encryption/decryption parameter iv. Common values are as follows:<br/>- For AES in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes<br/>- For 3DES in CBCMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 8 bytes<br/>- For SM4 in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes.
+**Function:** Specifies the encryption/decryption parameter iv. Common values are as follows:<br/>- For AES in CBC, CTR, OFB, CFB modes: iv length is 16 bytes<br/>- For 3DES in CBC, OFB, CFB modes: iv length is 8 bytes<br/>- For SM4 in CBC, CTR, OFB, CFB modes: iv length is 16 bytes.
 
 **Type:** [DataBlob](#struct-datablob)
 
@@ -1731,8 +1735,8 @@ public init(algName: String, iv: DataBlob)
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Possible values:<br/> - IvParamsSpec: Applicable to CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
-| iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv. Common values:<br/>- For AES in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes<br/>- For 3DES in CBCMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 8 bytes<br/>- For SM4 in CBCMagIc_StrINgCTRMagIc_StrINgOFBMagIc_StrINgCFB modes: iv length is 16 bytes. |
+| algName | String | Yes | - | Specifies the algorithm mode for symmetric encryption/decryption parameters. Possible values:<br/> - IvParamsSpec: Applicable to CBC, CTR, OFB, CFB modes.<br/> - GcmParamsSpec: Applicable to GCM mode.<br/> - CcmParamsSpec: Applicable to CCM mode. |
+| iv | [DataBlob](#struct-datablob) | Yes | - | Specifies the encryption/decryption parameter iv. Common values:<br/>- For AES in CBC, CTR, OFB, CFB modes: iv length is 16 bytes<br/>- For 3DES in CBC, OFB, CFB modes: iv length is 8 bytes<br/>- For SM4 in CBC, CTR, OFB, CFB modes: iv length is 16 bytes. |
 
 **Example:**
 
@@ -2237,6 +2241,10 @@ public prop algName: String
 
 **Function:** Gets the algorithm name of the asymmetric key generator.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2351,7 +2359,7 @@ try {
                 if (let Some(kp1) <- keyPair1) {
                     Hilog.info(0, "", "convertKey success, pubKey format: ${kp1.pubKey.format}")
                 }
-            }, pubKey!: Some(pubEncoded), priKey!: Some(priEncoded))
+            }, pubKey: Some(pubEncoded), priKey: Some(priEncoded))
         }
     })
 } catch (e: BusinessException) {
@@ -2399,9 +2407,27 @@ import kit.CangjieKit.BusinessException
 import kit.CangjieKit.AsyncCallback
 import kit.PerformanceAnalysisKit.Hilog
 
-let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let pubKeyPem = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXN...\n-----END PUBLIC KEY-----"
-let priKeyPem = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0w...\n-----END PRIVATE KEY-----"
+let asyKeyGenerator = createAsyKeyGenerator("RSA1024")
+let pubKeyPem = "-----BEGIN RSA PUBLIC KEY-----\n" +
+    "MIGJAoGBALAg3eavbX433pOjGdWdpL7HIr1w1EAeIcaCtuMfDpECPdX6X5ZjrwiE\n" +
+    "h7cO51WXMT2gyN45DCQySr/8cLE2UiUVHo7qlrSatdLA9ETtgob3sJ4qTaBg5Lxg\n" +
+    "SHy2gC+bvEpuIuRe64yXGuM/aP+ZvmIj9QBIVI9mJD8jLEOvQBBpAgMBAAE=\n" +
+    "-----END RSA PUBLIC KEY-----"
+let priKeyPem = "-----BEGIN RSA PRIVATE KEY-----\n" +
+    "MIICXQIBAAKBgQCwIN3mr21+N96ToxnVnaS+xyK9cNRAHiHGgrbjHw6RAj3V+l+W\n" +
+    "Y68IhIe3DudVlzE9oMjeOQwkMkq//HCxNlIlFR6O6pa0mrXSwPRE7YKG97CeKk2g\n" +
+    "YOS8YEh8toAvm7xKbiLkXuuMlxrjP2j/mb5iI/UASFSPZiQ/IyxDr0AQaQIDAQAB\n" +
+    "AoGAEvBFzBNa+7J4PXnRQlYEK/tvsd0bBZX33ceacMubHl6WVZbphltLq+fMTBPP\n" +
+    "LjXmtpC+aJ7Lvmyl+wTi/TsxE9vxW5JnbuRT48rnZ/Xwq0eozDeEeIBRrpsr7Rvr\n" +
+    "7ctrgzr4m4yMHq9aDgpxj8IR7oHkfwnmWr0wM3FuiVlj650CQQDineeNZ1hUTkj4\n" +
+    "D3O+iCi3mxEVEeJrpqrmSFolRMb+iozrIRKuJlgcOs+Gqi2fHfOTTL7LkpYe8SVg\n" +
+    "e3JxUdVLAkEAxvcZXk+byMFoetrnlcMR13VHUpoVeoV9qkv6CAWLlbMdgf7uKmgp\n" +
+    "a1Yp3QPDNQQqkPvrqtfR19JWZ4uy1qREmwJALTU3BjyBoH/liqb6fh4HkWk75Som\n" +
+    "MzeSjFIOubSYxhq5tgZpBZjcpvUMhV7Zrw54kwASZ+YcUJvmyvKViAm9NQJBAKF7\n" +
+    "DyXSKrem8Ws0m1ybM7HQx5As6l3EVhePDmDQT1eyRbKp+xaD74nkJpnwYdB3jyyY\n" +
+    "qc7A1tj5J5NmeEFolR0CQQCn76Xp8HCjGgLHw9vg7YyIL28y/XyfFyaZAzzK+Yia\n" +
+    "akNwQ6NeGtXSsuGCcyyfpacHp9xy8qXQNKSkw03/5vDO\n" +
+    "-----END RSA PRIVATE KEY-----"
 try {
     asyKeyGenerator.convertPemKey({ err, keyPair =>
         if (let Some(e) <- err) {
@@ -2410,7 +2436,7 @@ try {
         if (let Some(kp) <- keyPair) {
             Hilog.info(0, "", "convertPemKey success, priKey algName: ${kp.priKey.algName}")
         }
-    }, pubKey!: Some(pubKeyPem), priKey!: Some(priKeyPem))
+    }, pubKey: Some(pubKeyPem), priKey: Some(priKeyPem))
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -2440,6 +2466,10 @@ public prop format: String
 
 **Function:** Gets the format of the private key.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2451,6 +2481,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the private key.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2760,6 +2794,10 @@ public prop format: String
 
 **Function:** Gets the format of the public key.
 
+**Type:** String
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -2771,6 +2809,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the public key.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -3038,6 +3080,10 @@ public prop pubKey: PubKey
 
 **Function:** Gets the public key in the key pair.
 
+**Type:** [PubKey](#class-pubkey)
+
+**Read-Write Capability:** Read-only
+
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
 **Since:** 26.1.0
@@ -3049,6 +3095,10 @@ public prop priKey: PriKey
 ```
 
 **Function:** Gets the private key in the key pair.
+
+**Type:** [PriKey](#class-prikey)
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -3073,6 +3123,10 @@ public prop algName: String
 ```
 
 **Function:** Gets the algorithm name of the verifier.
+
+**Type:** String
+
+**Read-Write Capability:** Read-only
 
 **System Capability:** SystemCapability.Security.CryptoFramework.Signature
 
@@ -3104,7 +3158,7 @@ public func initialize(pubKey: PubKey, callback: AsyncCallback<Unit>): Unit
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3127,7 +3181,7 @@ try {
         }
         if (let Some(kp) <- keyPair) {
             let pubKey = kp.pubKey
-            verify.initialize(pubKey, { err1 =>
+            verify.initialize(pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3166,7 +3220,7 @@ public func update(data: DataBlob, callback: AsyncCallback<Unit>): Unit
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -3182,18 +3236,18 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
+let input: Array<UInt8> = "This is test data".toArray()
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -3202,6 +3256,7 @@ try {
             })
         }
     })
+    Hilog.info(0, "test", "verify.update success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3234,7 +3289,7 @@ public func verify(data: DataBlob, signatureData: DataBlob, callback: AsyncCallb
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3250,15 +3305,15 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let input: Array<UInt8> = "This is test data".toArray()
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3273,6 +3328,7 @@ try {
             })
         }
     })
+    Hilog.info(0, "test", "verify.verify success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3305,7 +3361,7 @@ public func verify(signatureData: DataBlob, callback: AsyncCallback<Bool>, data!
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620003 | Parameter check failed. |
 
@@ -3321,19 +3377,19 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|SHA256")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let input: Array<UInt8> = "This is test data".toUtf8Array()
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let input: Array<UInt8> = "This is test data".toArray()
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
-                verify.update(DataBlob(input), { err2 =>
+                verify.update(DataBlob(input), { err2, _ =>
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
@@ -3345,11 +3401,12 @@ try {
                         if (let Some(r) <- res) {
                             Hilog.info(0, "", "verify result: ${r}")
                         }
-                    }, None)
+                    })
                 })
             })
         }
     })
+    Hilog.info(0, "test", "verify.verify success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3381,7 +3438,7 @@ public func recover(signatureData: DataBlob, callback: AsyncCallback<?DataBlob>)
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17630001 | Crypto operation error. |
   | 17620004 | Invalid function call. |
 
@@ -3397,14 +3454,14 @@ import kit.PerformanceAnalysisKit.Hilog
 
 let verify = createVerify("RSA2048|PKCS1|NoHash|Recover")
 let asyKeyGenerator = createAsyKeyGenerator("RSA2048")
-let signDataArr: Array<UInt8> = Array<UInt8>(256, item: 0)
+let signDataArr: Array<UInt8> = Array<UInt8>(256, repeat: 0)
 try {
     asyKeyGenerator.generateKeyPair({ err, keyPair =>
         if (let Some(e) <- err) {
             throw e
         }
         if (let Some(kp) <- keyPair) {
-            verify.initialize(kp.pubKey, { err1 =>
+            verify.initialize(kp.pubKey, { err1, _ =>
                 if (let Some(e1) <- err1) {
                     throw e1
                 }
@@ -3412,13 +3469,14 @@ try {
                     if (let Some(e2) <- err2) {
                         throw e2
                     }
-                    if (let Some(data) <- rawData) {
-                        Hilog.info(0, "", "recover data size: ${data.data.size}")
+                    if (let Some(_) <- rawData) {
+                        Hilog.info(0, "", "recover success")
                     }
                 })
             })
         }
     })
+    Hilog.info(0, "test", "verify.recover success")
 } catch (e: BusinessException) {
     Hilog.info(0, "test", "${e.message}")
 }
@@ -3499,7 +3557,7 @@ public func setVerifySpec(itemType: SignSpecItem, itemValue: UInt8Array): Unit
   | :---- | :--- |
   | 801 | this operation is not supported. |
   | 17620001 | Memory operation failed. |
-  | 17620002 | Failed to obtain the native object or convert parameters. |
+  | 17620002 | Failed to convert parameters between cj and c. |
   | 17620003 | Parameter check failed. |
   | 17620004 | Invalid function call. |
   | 17630001 | Crypto operation error. |
