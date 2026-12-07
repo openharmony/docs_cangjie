@@ -3437,7 +3437,6 @@ public func offSatelliteStatusChange(callback!: ?Callback1Argument<SatelliteStat
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
   | 801 | Capability not supported. Failed to call offSatelliteStatusChange due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
-  | 3301100 | The location switch is off. |
 
 **示例：**
 
@@ -3537,7 +3536,6 @@ public func offNmeaMessage(callback!: ?Callback1Argument<String> = None): Unit
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
   | 801 | Capability not supported. Failed to call offNmeaMessage due to limited device capabilities. |
   | 3301000 | The location service is unavailable. |
-  | 3301100 | The location switch is off. |
 
 **示例：**
 
