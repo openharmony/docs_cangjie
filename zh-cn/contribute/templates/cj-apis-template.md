@@ -72,6 +72,79 @@ try {
 }
 ```
 
+## 其他说明
+
+### 父类型
+
+若API声明（扩展除外）中存在 `<:` ，则其后面的类型为父类型。
+
+注意一种特殊情况：若类型A声明中的父类型B对外不可见，则寻找整条继承链上与A最近的公开父类型，体现在文档（声明、父类型字段）中。如果没有公开父类型，则文档中不体现。
+
+**示例1（单个父类型）：**
+
+```cangjie
+public class A <: B
+```
+
+**功能：** xxx
+
+**父类型：**
+
+- [B](link)
+
+> 如果父类型未公开，不体现
+
+**示例2（多个父类型）：**
+
+```cangjie
+abstract sealed class A <: B & C
+```
+
+**功能：** xxx
+
+**父类型：**
+
+- [B]()
+- [C]()
+
+### 默认值未公开
+
+- 代码里**函数参数/变量的默认值是非公开常量**（基础数值类型）：文档用数值字面量作为初始值。
+
+  代码：
+
+  ```cangjie
+  const NUMBER_ONE: Int64 = 1
+  public var number: Int64 = NUMBER_ONE
+  ```
+
+  文档：
+
+  ```cangjie
+  public var number: Int64 = 1
+  ```
+
+- 代码里**公开变量的初始值是公开类型的非公开构造方式**：文档不写初始值，只写类型，文字说明其初始值含义。
+
+  代码：
+
+  ```cangjie
+  public static let compact: WriteConfig = WriteConfig(_newline: "", _indent: "", ...)
+  ```
+
+  文档：
+
+  ```cangjie
+  public static let compact: WriteConfig
+  （在功能里说明）初始值是一个 newline 为 "xx"、indent 为 "xx"...的 WriteConfig 对象。
+  ```
+
+- 代码里**函数参数默认值是非公开构造方式**：代码加一个公开常量。
+
+- 代码里**函数返回值非公开**：代码规范层面分析。
+
+***
+
 # 文档标题
 
 > *写作说明*
@@ -219,7 +292,7 @@ public let XXX: Type
 >
 > 5. **表格内换行**：在表格中，换行采用特殊标记\<br>；在普通正文中描述中，增加空行即代表换行。
 >
-> 6. **参数表格**：参数顺序、参数名、参数类型应严格与签名中保持一致；根据签名中参数是否有形如`= DEFAULT`的默认值来判断是否必填（无=为必填，默认值列填`-`；反之非必填，默认值列填=后的默认值）；根据签名中参数名后是否有`!`来判断是否为命名参数，有则在“说明”列开头加上**命名参数。**
+> 6. **参数表格**：参数顺序、参数名、参数类型应严格与签名中保持一致；根据签名中**参数是否有形如`= DEFAULT`的默认值**（无=为必填，默认值列填`-`；反之非必填，默认值列填=后的默认值）和**形参最后一个非命名参数是否是Array**（若满足，则为变长参数，为可选参数；反之为必填参数）来判断是否必填；根据签名中参数名后是否有`!`来判断是否为命名参数，有则在“说明”列开头加上**命名参数。**
 >
 > 7. 示例为必选项，需严格遵守[示例规范](#示例规范)。
 
@@ -275,19 +348,14 @@ try {
 >
 > 1. 可选，如果没有可删除。如果有多个interface，请分多个二级标题内容描述，并按字母序展示。
 >
-> 2. 此二级标题需给出的内容为：签名、功能、需要权限（可选）、系统能力、起始版本、父类型（若涉及）、示例。
+> 2. 此二级标题需给出的内容为：签名、功能、需要权限（若涉及）、系统能力、起始版本、父类型（若涉及）、扩展（若涉及）、示例。
 >
-> 3. **签名**：interface的签名需给出所有`prop`和成员`func`（interface特殊性：代码中interface的成员默认都是public，所以就算子成员源码中没有public关键字，也是默认对外的，需要提供文档）。
+> 3. interface中的每个prop、function单独新建三级标题，顺序为prop、func，同类型内部按字母序展示。
 >
-> 4. interface中的每个prop、function单独新建三级标题，顺序为prop、func，同类型内部按字母序展示。
->
-> 5. **注意可见性**：若该interface继承的包可见性为非public，则该interface不应当体现在文档中。
+> 4. **注意可见性**：若该interface继承的包可见性为非public，则该interface不应当体现在文档中。
 
 ```cangjie
-public interface XXX {
-    prop property1: Type
-    func xx(param: Type1): Type2
-}
+public interface XXX
 ```
 
 **功能：** interface描述。如果有使用限制，需要在此说明。例如，是否有前提条件，是否需要通过什么方法先构造一个实例等。
@@ -297,6 +365,10 @@ public interface XXX {
 **系统能力：** SystemCapability.xxx.xxx
 
 **起始版本：** xx
+
+**扩展：**
+
+- [extend XXX <: Interface1 & Interface2](#extend-xxx--interface1--interface2)
 
 ### prop property1
 
@@ -334,20 +406,14 @@ public mut prop xxx: Type
 >
 > 1. 可选，如果没有可删除。如果有多个class，请分多个二级标题内容描述，并按字母序展示。
 >
-> 2. 此二级标题需给出的内容为：签名、功能、需要权限（可选）、系统能力、起始版本、父类型（若涉及）、示例。
+> 2. 此二级标题需给出的内容为：签名、功能、需要权限（可选）、系统能力、起始版本、父类型（若涉及）、扩展（若涉及）、示例。
 >
-> 3. **签名**：class的签名需给出所有公开常量`const`、变量`let/var`和构造函数`init`。
+> 3. class中的每个const、let/var、function单独新建三级标题，顺序为const、let、var、init、func等，同类型按字母序排序展示。
 >
-> 4. class中的每个const、let/var、function单独新建三级标题，顺序为const、let、var、init、func等，同类型按字母序排序展示。
->
-> 5. **注意可见性**：若该class继承的包可见性为非public，则该class不在文档中体现。
+> 4. **注意可见性**：若该class继承的包可见性为非public，则该class不在文档中体现。
 
 ```cangjie
-public class XXX <: ParentClass {
-    public const CONST_XXX = 1
-    public let/var variable: Type
-    public init(params: Types)
-}
+public class XXX <: ParentClass
 ```
 
 **功能：** ……。
@@ -361,6 +427,11 @@ public class XXX <: ParentClass {
 **父类型：**
 
 - [ParentClass]()
+
+**扩展：**
+
+- [extend XXX](#extend-xxx)
+- [extend XXX <: Interface1 & Interface2](#extend-xxx--interface1--interface2)
 
 **示例：**
 
@@ -394,15 +465,10 @@ public class XXX <: ParentClass {
 >
 > 2. 此二级标题需给出的内容为：签名、功能、需要权限（可选）、系统能力、起始版本、父类型（若涉及）、示例。
 >
-> 3. **签名**：enum的签名需给出所有`公开构造器`。
->
-> 4. enum中的每个公开构造器、function单独新建三级标题，顺序为构造器、成员函数，同类型按字母序排序展示。
+> 3. enum中的每个公开构造器、function单独新建三级标题，顺序为构造器、成员函数，同类型按字母序排序展示。
 
 ```cangjie
-public enum XXX <: Equatable & ToString {
-    | NAME1
-    | NAME2(Int)
-}
+public enum XXX
 ```
 
 **功能：** 在此处给出该枚举类型的简要描述。如：表示连接的充电器类型的枚举。
@@ -412,11 +478,6 @@ public enum XXX <: Equatable & ToString {
 **系统能力：** SystemCapability.xxx.xxx
 
 **起始版本：** xx
-
-**父类型：**
-
-- [Equatable]()
-- [ToString]()
 
 ### NAME1
 
@@ -441,18 +502,6 @@ NAME2(...)
 **系统能力：** SystemCapability.xxx.xxx
 
 **起始版本：** xx
-
-### func !=(XXX)
-
-参考[func](#func-xxxtype1-type2-)
-
-### func ==(XXX)
-
-参考[func](#func-xxxtype1-type2-)
-
-### func toString()
-
-参考[func](#func-xxxtype1-type2-)
 
 ## type XXX
 
@@ -483,13 +532,92 @@ public type XXX = xx
 | --- | --- |
 |[ReturnType]()|（类型返回值具体含义）|
 
-## extend写法说明
+## `@XX1` 宏
 
-```text
-## A（基础类型）
-...
-### extend A <: B
-...
-#### func xxx(...)
-...
+> *写作说明*
+>
+> 1. 可选，如果没有可删除此二级标题，对应cj.d中的macro定义。
+> 2. 宏(macro)按 **普通宏（单参数）、属性宏（双参数）顺序** 展示。普通宏、属性宏分别按 **字母顺序** 排列。
+
+**功能：** (*一句话概述宏功能*)
+
+(*功能描述，详细介绍宏功能及使用注意事项*)
+
+**宏参数：** xxx
+
+**示例：**
+
+xxx
+
+## `@XX2` 属性宏
+
+**功能：** (*一句话概述宏功能*)
+
+(*功能描述，详细介绍宏功能及使用注意事项*)
+
+**宏属性：** xxx
+
+**宏参数：** xxx
+
+**示例：**
+
+xxx
+
+## extend XXX
+
+> *写作说明*
+>
+> 1. 可选，如果没有可删除此二级标题，对应cj.d中的type定义。
+> 2. 扩展(extend)按 [直接扩展](#extend-xxx)、[接口扩展](#extend-xxx--interface1--interface2)的顺序展示。直接扩展、接口扩展分别按 **字母顺序** 排列。扩展下的子API顺序参考[class](#class-xxx)子API顺序。
+> 3. extend文档写在其代码定义的package中。
+> 4. extend文档中需要体现的成员与其.cj.d中的实现保持一致。
+> 5. extend文档需要通过 `扩展`、`被扩展类型`、`扩展接口`这些字段来体现其关联关系。
+>
+>    - `扩展`字段：写在被扩展类型的文档中，参考[class](#class-xxx)、[interface](#interface-xxx)。
+>    - `被扩展类型`字段：写在扩展定义文档中，包括直接扩展和接口扩展文档，参考[extend](#extend-xxx)。
+>    - `扩展接口`字段：写在扩展定义文档中，仅在接口扩展文档中涉及，参考[extend](#extend-xxx)。
+>
+> 6. 扩展与被扩展API需要提供互相链接，来体现扩展关系（如果是标准库的类型，则提供标准库开源仓中对应的网页链接）。详见示例。
+
+```cangjie
+extend XXX
 ```
+
+**功能：** ……。
+
+**被扩展类型：**
+
+- [XXX](#class-xxx)
+
+### func a()
+
+参考[func xxx](#func-xxxtype1-type2-)。
+
+### func b()
+
+参考[func xxx](#func-xxxtype1-type2-)。
+
+## extend XXX <: Interface1 & Interface2
+
+```cangjie
+extend XXX <: Interface1 & Interface2（接口扩展）
+```
+
+**功能：** ……。
+
+**被扩展类型：**
+
+- [XXX](#class-xxx)
+
+**扩展接口：**
+
+- [Interface1](#interface-xxx)
+- [Interface2](#interface-xxx)
+
+### func a()
+
+参考[func xxx](#func-xxxtype1-type2-)。
+
+### func b()
+
+参考[func xxx](#func-xxxtype1-type2-)。

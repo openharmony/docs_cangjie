@@ -163,6 +163,14 @@ public init(param1: Type1, param2: Type2)
 
 参考[type](./cj-apis-template.md#type-xxx)。
 
+### `@XXX` 宏
+
+参考[macro](./cj-apis-template.md#xx1-宏)
+
+### extend XXX
+
+参考[extend](./cj-apis-template.md#extend-xxx)。
+
 ## 示例代码
 
 此处说明该示例的应用效果。

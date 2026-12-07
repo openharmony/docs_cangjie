@@ -183,7 +183,7 @@ public func showActionMenu(option: ActionMenuConfig, callback!: ShowActionMenuCa
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |option|[ActionMenuConfig](#class-actionmenuconfig)|是|-|操作菜单选项。|
-|callback|[ShowActionMenuCallBack](#type-showactionmenucallback)|否|defaultCallback|**命名参数。** 用于返回菜单的响应结果。defaultCallback表示{_: Option<BusinessException>, _: Option<Int32> =>}|
+|callback|[ShowActionMenuCallBack](#type-showactionmenucallback)|否|defaultCallback|**命名参数。** 用于返回菜单的响应结果。defaultCallback表示`{_: Option<BusinessException>, _: Option<Int32> =>}`|
 
 ### func showDialog(ShowDialogConfig, ShowDialogCallBack)
 
@@ -202,7 +202,7 @@ public func showDialog(option: ShowDialogConfig, callback!: ShowDialogCallBack =
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |option|[ShowDialogConfig](#class-showdialogconfig)|是|-|对话框选项。|
-|callback|[ShowDialogCallBack](#type-showdialogcallback)|否|defaultCallback|**命名参数。** 用于返回菜单的响应结果。defaultCallback表示{_: Option<BusinessException>, _: Option<Int32> =>}|
+|callback|[ShowDialogCallBack](#type-showdialogcallback)|否|defaultCallback|**命名参数。** 用于返回菜单的响应结果。defaultCallback表示`{_: Option<BusinessException>, _: Option<Int32> =>}`|
 
 ## class ActionMenuOptions
 
@@ -2659,6 +2659,7 @@ public var levelMode: ?LevelMode
 **功能：** 设置对话框显示层级。
 
 > **说明：**
+>
 > - 初始值：LevelMode.Overlay。
 > - 当且仅当showInSubWindow属性设置为false时生效。
 
@@ -3179,7 +3180,7 @@ Embedded
 >
 > - 目前只支持挂载在Page或者NavDestination节点上，优先挂载在Page节点下，只支持在这两种页面内顶层显示。
 > - 该模式下新起的页面可以覆盖在弹窗上，页面返回后该弹窗依旧存在，弹窗内容不会丢失。
->  -该模式下需确保目标页面节点如Page节点已挂载上树，再拉起弹窗，否则弹窗将无法挂载到对应的页面节点内。
+> -该模式下需确保目标页面节点如Page节点已挂载上树，再拉起弹窗，否则弹窗将无法挂载到对应的页面节点内。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
