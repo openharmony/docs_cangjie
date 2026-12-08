@@ -3685,7 +3685,6 @@ public class GeomagneticResponse {
     public mut prop deflectionAngle: Float32
     public mut prop levelIntensity: Float32
     public mut prop totalIntensity: Float32
-    public init(x: Float32, y: Float32, z: Float32, geomagneticDip: Float32, deflectionAngle: Float32, levelIntensity: Float32, totalIntensity: Float32)
 }
 ```
 
@@ -3806,30 +3805,6 @@ public mut prop totalIntensity: Float32
 **System Capability:** SystemCapability.Sensors.Sensor
 
 **Since:** 26.1.0
-
-### init(Float32, Float32, Float32, Float32, Float32, Float32, Float32)
-
-```cangjie
-public init(x: Float32, y: Float32, z: Float32, geomagneticDip: Float32, deflectionAngle: Float32, levelIntensity: Float32, totalIntensity: Float32)
-```
-
-**Function:** A constructor used to create a GeomagneticResponse.
-
-**System Capability:** SystemCapability.Sensors.Sensor
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter Name   | Type   | Required | Default | Description                                                                                                                     |
-|:---------------- |:------ |:-------- |:------- |:------------------------------------------------------------------------------------------------------------------------------ |
-| x                | Float32 | Yes      | -       | North component of the geomagnetic field, in nT.                                                                                |
-| y                | Float32 | Yes      | -       | East component of the geomagnetic field, in nT.                                                                                 |
-| z                | Float32 | Yes      | -       | Vertical component of the geomagnetic field, in nT.                                                                             |
-| geomagneticDip   | Float32 | Yes      | -       | Magnetic dip, also called magnetic inclination, which is the angle measured from the horizontal plane to the magnetic field vector, in degrees. |
-| deflectionAngle  | Float32 | Yes      | -       | Magnetic declination, which is the angle between true north (geographic north) and the magnetic north (the horizontal component of the field), in degrees. |
-| levelIntensity   | Float32 | Yes      | -       | Horizontal intensity of the magnetic field vector, in nT.                                                                |
-| totalIntensity   | Float32 | Yes      | -       | Total intensity of the magnetic field vector, in nT.                                                                            |
 
 ## class LocationOptions
 
@@ -3989,7 +3964,6 @@ public init(x: Int32, y: Int32)
 public class RotationMatrixResponse {
     public mut prop rotation: Array<Float32>
     public mut prop inclination: Array<Float32>
-    public init(rotation: Array<Float32>, inclination: Array<Float32>)
 }
 ```
 
@@ -4030,22 +4004,3 @@ public mut prop inclination: Array<Float32>
 **System Capability:** SystemCapability.Sensors.Sensor
 
 **Since:** 26.1.0
-
-### init(Array\<Float32\>, Array\<Float32\>)
-
-```cangjie
-public init(rotation: Array<Float32>, inclination: Array<Float32>)
-```
-
-**Function:** A constructor used to create a RotationMatrixResponse.
-
-**System Capability:** SystemCapability.Sensors.Sensor
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter Name | Type            | Required | Default | Description        |
-|:-------------- |:--------------- |:-------- |:------- |:----------------- |
-| rotation       | Array\<Float32\> | Yes      | -       | Rotation matrix.   |
-| inclination    | Array\<Float32\> | Yes      | -       | Inclination matrix. |
