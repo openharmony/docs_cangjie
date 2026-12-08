@@ -3735,7 +3735,6 @@ public class GeomagneticResponse {
     public mut prop deflectionAngle: Float32
     public mut prop levelIntensity: Float32
     public mut prop totalIntensity: Float32
-    public init(x: Float32, y: Float32, z: Float32, geomagneticDip: Float32, deflectionAngle: Float32, levelIntensity: Float32, totalIntensity: Float32)
 }
 ```
 
@@ -3842,30 +3841,6 @@ public mut prop totalIntensity: Float32
 **读写能力：** 可读写
 
 **起始版本：** 26.1.0
-
-### init(Float32, Float32, Float32, Float32, Float32, Float32, Float32)
-
-```cangjie
-public init(x: Float32, y: Float32, z: Float32, geomagneticDip: Float32, deflectionAngle: Float32, levelIntensity: Float32, totalIntensity: Float32)
-```
-
-**功能：** 构造一个地磁场响应对象。
-
-**系统能力：** SystemCapability.Sensors.Sensor
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-|:--- |:--- |:--- |:--- |:--- |
-| x | Float32 | 是 | - | 地磁场的北向分量，单位为nT。 |
-| y | Float32 | 是 | - | 地磁场的东向分量，单位为nT。 |
-| z | Float32 | 是 | - | 地磁场的垂直分量，单位为nT。 |
-| geomagneticDip | Float32 | 是 | - | 磁倾角，即从水平面到磁场矢量的夹角，单位为度。 |
-| deflectionAngle | Float32 | 是 | - | 磁偏角，即真北（地理北）与磁北之间的夹角，单位为度。 |
-| levelIntensity | Float32 | 是 | - | 磁场矢量的水平强度，单位为nT。 |
-| totalIntensity | Float32 | 是 | - | 磁场矢量的总强度，单位为nT。 |
 
 ## class LocationOptions
 
@@ -4015,7 +3990,6 @@ public init(x: Int32, y: Int32)
 public class RotationMatrixResponse {
     public mut prop rotation: Array<Float32>
     public mut prop inclination: Array<Float32>
-    public init(rotation: Array<Float32>, inclination: Array<Float32>)
 }
 ```
 
@@ -4052,22 +4026,3 @@ public mut prop inclination: Array<Float32>
 **读写能力：** 可读写
 
 **起始版本：** 26.1.0
-
-### init(Array\<Float32>, Array\<Float32>)
-
-```cangjie
-public init(rotation: Array<Float32>, inclination: Array<Float32>)
-```
-
-**功能：** 构造一个旋转矩阵响应对象。
-
-**系统能力：** SystemCapability.Sensors.Sensor
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-|:--- |:--- |:--- |:--- |:--- |
-| rotation | Array\<Float32> | 是 | - | 旋转矩阵。 |
-| inclination | Array\<Float32> | 是 | - | 倾斜矩阵。 |
