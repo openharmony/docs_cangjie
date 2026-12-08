@@ -328,7 +328,7 @@ createSoundPool(3, rendererInfo, callback)
 public class AVDataSrcDescriptor {
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 }
 ```
@@ -342,12 +342,12 @@ public class AVDataSrcDescriptor {
 ### prop callback
 
 ```cangjie
-public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
 ```
 
 **功能：** 用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。
 
-**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>
+**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>
 
 **读写能力：** 可读写
 
@@ -371,12 +371,12 @@ public mut prop fileSize: Int64
 
 **起始版本：** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<Array\<UInt8>, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<ArrayBuffer, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 ```
 
@@ -391,7 +391,7 @@ public init(
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |fileSize|Int64|是|-|待播放文件大小（字节），-1代表大小未知。如果fileSize设置为-1，播放模式类似于直播，不能进行seek及setSpeed操作，不能设置loop属性，因此不能重新播放。|
-|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
+|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
 
 **示例：**
 
@@ -405,9 +405,9 @@ import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
 
-class DataSourceCallback <: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> {
+class DataSourceCallback <: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> {
     public init() {}
-    public open func invoke(err: ?BusinessException, buffer: Array<UInt8>, length: UInt32, pos: Int64): Int32 {
+    public open func invoke(err: ?BusinessException, buffer: ArrayBuffer, length: UInt32, pos: Int64): Int32 {
         if (let Some(e) <- err) {
             Hilog.error(0, "MediaDemo", e.message)
             return -2
@@ -11139,8 +11139,8 @@ public operator func !=(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a != b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11180,8 +11180,8 @@ public operator func ==(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a == b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11231,7 +11231,7 @@ public func toString(): String
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let value = ValueType.INT
+let value = ValueType.INT(12)
 Hilog.info(0, "MediaDemo", value.toString())
 
 ```

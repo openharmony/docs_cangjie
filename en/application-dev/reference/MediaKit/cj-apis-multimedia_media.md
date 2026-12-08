@@ -332,7 +332,7 @@ createSoundPool(3, rendererInfo, callback)
 public class AVDataSrcDescriptor {
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 }
 ```
@@ -346,12 +346,12 @@ public class AVDataSrcDescriptor {
 ### prop callback
 
 ```cangjie
-public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
 ```
 
 **Function:** User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error.
 
-**Type:** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>
+**Type:** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>
 
 **Read/Write Capability:** Readable and Writable
 
@@ -375,12 +375,12 @@ public mut prop fileSize: Int64
 
 **Since:** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<Array\<UInt8>, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<ArrayBuffer, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 ```
 
@@ -395,7 +395,7 @@ public init(
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | fileSize | Int64 | Yes | - | Size of the file to be played, in bytes. -1 indicates that the size is unknown. If fileSize is set to -1, the playback mode is similar to live streaming, seek and setSpeed operations cannot be performed, and the loop attribute cannot be set, so playback cannot be restarted. |
-| callback | [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32> | Yes | - | User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error. |
+| callback | [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32> | Yes | - | User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error. |
 
 **Example:**
 
@@ -409,9 +409,9 @@ import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
 
-class DataSourceCallback <: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> {
+class DataSourceCallback <: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> {
     public init() {}
-    public open func invoke(err: ?BusinessException, buffer: Array<UInt8>, length: UInt32, pos: Int64): Int32 {
+    public open func invoke(err: ?BusinessException, buffer: ArrayBuffer, length: UInt32, pos: Int64): Int32 {
         if (let Some(e) <- err) {
             Hilog.error(0, "MediaDemo", e.message)
             return -2
@@ -11144,8 +11144,8 @@ public operator func !=(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a != b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11185,8 +11185,8 @@ public operator func ==(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a == b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11236,7 +11236,7 @@ public func toString(): String
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let value = ValueType.INT
+let value = ValueType.INT(12)
 Hilog.info(0, "MediaDemo", value.toString())
 
 ```
