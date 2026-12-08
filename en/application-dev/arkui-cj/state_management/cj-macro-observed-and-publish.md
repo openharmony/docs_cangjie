@@ -68,10 +68,10 @@ In the above example, Parent is decorated with \@Observed, and changes in the as
 For child, since its type Child is not decorated with \@Observed and its properties are not decorated with the \@Publish attribute, changes in its properties cannot be observed. For the array arr, as a complex type, it is recommended to use the ObservedArrayList type instead.
 
 ```cangjie
-var parent: Parent = (child: Child(1), count: 1);
+var parent: Parent = Parent(child: Child(1), count: 1);
 
 // Assignment changes can be observed
-this.parent.child = new Child(5);
+this.parent.child = Child(5);
 this.parent.count = 5;
 
 // Child is not decorated with @Observed, so changes in its properties cannot be observed
@@ -322,7 +322,7 @@ class EntryView{
 
 For Text("parentId: ${parent1.parentId}") and the corresponding Button's onClick event, executing parent1.parentId += 1 increases the value of parentId, causing the UI to refresh and observe changes in member variables.
 
-In Text("parentId: ${parent1.parentId}") and the corresponding Button's onClick, calling parent1.child.childId += 1 increases the value of parentId.child.childId, but since the custom type Child is not decorated with \@Observed, changes in member variables cannot be observed, and the UI will not refresh.
+In Text("parentId: ${parent1.parentId}") and the corresponding Button's onClick, calling parent1.child.childId += 1 increases the value of parent1.child.childId, but since the custom type Child is not decorated with \@Observed, changes in member variables cannot be observed, and the UI will not refresh.
 
 【Correct Pattern】
 
