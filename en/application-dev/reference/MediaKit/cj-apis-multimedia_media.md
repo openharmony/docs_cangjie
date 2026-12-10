@@ -405,6 +405,7 @@ public init(
 // index.cj
 
 import kit.MediaKit.AVDataSrcDescriptor
+import kit.CangjieKit.ArrayBuffer
 import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
@@ -1034,8 +1035,8 @@ public mut prop videoWidth: ?String
 public class AVMetadataExtractor {}
 ```
 
-**Function:** Metadata extraction class, used to obtain metadata and thumbnails from media resources. Before calling AVMetadataExtractor methods, an AVMetadataExtractor instance must first be created through createAVMetadataExtractor().
-For a demo of obtaining audio or video metadata and video thumbnails, see: Extracting Audio/Video Metadata Using AVMetadataExtractor.
+**Function:** Metadata extraction class, used to obtain metadata from media resources. Before calling AVMetadataExtractor methods, an AVMetadataExtractor instance must first be created through createAVMetadataExtractor().
+For a demo of obtaining audio or video metadata, see: [Obtaining Media Metadata with AVMetadataExtractor (Cangjie)](../../media/media/cj-avmetadataextractor.md).
 
 **System Capability:** SystemCapability.Multimedia.Media.AVMetadataExtractor
 
@@ -1047,7 +1048,7 @@ For a demo of obtaining audio or video metadata and video thumbnails, see: Extra
 public mut prop fdSrc: ?AVFileDescriptor
 ```
 
-**Function:** Media file descriptor. The data source is set through this property. Before obtaining metadata, the data source property must be set, and only one of fdSrc and dataSrc can be set. Usage example: Assume a contiguously stored media file with an address offset of 0 and a byte length of 100. Its file descriptor is AVFileDescriptor { fd = resource handle; offset = 0; length = 100; }. After the resource handle (fd) is passed to an AVMetadataExtractor instance, other read/write operations are not allowed through this handle, including but not limited to passing the same resource handle to multiple AVPlayer/[AVMetadataExtractor](#class-avmetadataextractor)/[AVImageGenerator](#class-avimagegenerator)/[AVTranscoder](#class-avtranscoder) instances. Concurrent read/write of a file through the same resource handle causes contention, which will lead to audio/video metadata extraction errors.
+**Function:** Media file descriptor. The data source is set through this property. Before obtaining metadata, the data source property must be set. Usage example: Assume a contiguously stored media file with an address offset of 0 and a byte length of 100. Its file descriptor is AVFileDescriptor { fd = resource handle; offset = 0; length = 100; }. After the resource handle (fd) is passed to an AVMetadataExtractor instance, other read/write operations are not allowed through this handle, including but not limited to passing the same resource handle to multiple AVPlayer/[AVMetadataExtractor](#class-avmetadataextractor)/[AVImageGenerator](#class-avimagegenerator)/[AVTranscoder](#class-avtranscoder) instances. Concurrent read/write of a file through the same resource handle causes contention, which will lead to audio/video metadata extraction errors.
 
 **Type:** ?[AVFileDescriptor](#class-avfiledescriptor)
 
@@ -5225,7 +5226,7 @@ public class AVTranscoder {}
 ```
 
 **Function:** Video transcoding management API, used for video transcoding. Before calling methods of AVTranscoder, you need to create an AVTranscoder instance through createAVTranscoder().
-For video transcoding demo, see Video Transcoding Development Guide.
+For the video transcoding development guide, see [Transcoding Audio and Video with AVTranscoder (Cangjie)](../../media/media/cj-avtranscoder.md).
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5247,6 +5248,14 @@ public mut prop fdDst: Int32
 
 **Since:** 26.1.0
 
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details, see [Media Error Codes](./cj-errorcode-multimedia-media.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :---- |
+  | 5400102 | Operation not allowed. |
+
 ### prop fdSrc
 
 ```cangjie
@@ -5262,6 +5271,14 @@ public mut prop fdSrc: AVFileDescriptor
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
 **Since:** 26.1.0
+
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details, see [Media Error Codes](./cj-errorcode-multimedia-media.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :---- |
+  | 5400102 | Operation not allowed. |
 
 ### func cancel(AsyncCallback\<Unit>)
 
@@ -5361,7 +5378,7 @@ createAVTranscoder { _, instance =>
 public func offError(callback!: ?Callback0Argument = None): Unit
 ```
 
-**Function:** Unregisters the listener for playback error events.
+**Function:** Unregisters the listener for transcoding error events.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5371,7 +5388,7 @@ public func offError(callback!: ?Callback0Argument = None): Unit
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument) | No | None | **Named parameter.** Callback method of the error event. When an error occurs during use of the player, the error code ID and error information are provided. If this parameter is specified, only this callback method is unregistered. Otherwise, all callback methods of the error event are unregistered. |
+| callback | ?[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument) | No | None | **Named parameter.** Callback method of the error event. When an error occurs during transcoding, the error code ID and error information are provided. If this parameter is specified, only this callback method is unregistered. Otherwise, all callback methods of the error event are unregistered. |
 
 **Example:**
 
@@ -5431,7 +5448,7 @@ createAVTranscoder { _, instance =>
 public func onComplete(callback: Callback0Argument): Unit
 ```
 
-**Function:** Registers the transcoding complete event and notifies the developer through the registered callback method. A developer can register only one callback method for the complete event. If the developer registers repeatedly, the last registered callback is used.
+**Function:** Registers the transcoding complete event and notifies the developer through the registered callback method. A developer can register only one callback method for the complete event. When the same callback is registered repeatedly, the repeated registration is ignored; when different callbacks are registered, the last registered callback is used.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5488,7 +5505,7 @@ public func onError(callback: Callback0Argument): Unit
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | [Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument) | Yes | - | Callback method of the error event. When an error occurs during use of the player, the error code ID and error information are provided. |
+| callback | [Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument) | Yes | - | Callback method of the error event. When an error occurs during transcoding, the error code ID and error information are provided. |
 
 **Exceptions:**
 
@@ -5539,7 +5556,7 @@ createAVTranscoder { _, instance =>
 public func onProgressUpdate(callback: Callback1Argument<Int32>): Unit
 ```
 
-**Function:** Registers the transcoding progress update event and notifies the developer through the registered callback method. A developer can register only one callback method for the progress update event. If the developer registers repeatedly, the last registered callback is used.
+**Function:** Registers the transcoding progress update event and notifies the developer through the registered callback method. A developer can register only one callback method for the progress update event. When the same callback is registered repeatedly, the repeated registration is ignored; when different callbacks are registered, the last registered callback is used.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5923,7 +5940,7 @@ public mut prop audioCodec: ?CodecMimeType
 public mut prop fileFormat: ContainerFormatType
 ```
 
-**Function:** Container format of the output video file. Currently, only MP4 is supported.
+**Function:** Container format of the output video file. Currently, MP4 (video transcoding) and M4A (audio-only transcoding) are supported.
 
 **Type:** [ContainerFormatType](#enum-containerformattype)
 
@@ -5971,7 +5988,7 @@ public mut prop videoCodec: ?CodecMimeType
 public mut prop videoFrameHeight: ?Int32
 ```
 
-**Function:** Height of the output video frame, in pixels (px). The lower limit is 240P, and the upper limit is subject to the encoder capability of the device. The default value is the height of the source video frame.
+**Function:** Height of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame.
 
 **Type:** ?Int32
 
@@ -5987,7 +6004,7 @@ public mut prop videoFrameHeight: ?Int32
 public mut prop videoFrameWidth: ?Int32
 ```
 
-**Function:** Width of the output video frame, in pixels (px). The lower limit is 240P, and the upper limit is subject to the encoder capability of the device. The default value is the width of the source video frame.
+**Function:** Width of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame.
 
 **Type:** ?Int32
 
@@ -6023,11 +6040,11 @@ public init(
 |:---|:---|:---|:---|:---|
 | audioBitrate | ?Int32 | No | None | **Named parameter.** Bit rate of the output audio, in bit rate (bps). The supported range is [1, 500000]. The default value is 48 Kbps. |
 | audioCodec | ?[CodecMimeType](#enum-codecmimetype) | No | None | **Named parameter.** Encoding format of the output audio. Currently, only AAC is supported. The default value is AAC. |
-| fileFormat | ?[ContainerFormatType](#enum-containerformattype) | Yes | - | **Named parameter.** Container format of the output video file. Currently, only MP4 is supported. |
+| fileFormat | ?[ContainerFormatType](#enum-containerformattype) | Yes | - | **Named parameter.** Container format of the output video file. Currently, MP4 (video transcoding) and M4A (audio-only transcoding) are supported. |
 | videoBitrate | ?Int32 | No | None | **Named parameter.** Bit rate of the output video, in bit rate (bps). The default bit rate is set based on the resolution of the output video. The default bit rate is 1 Mbps for [240p, 480P], 2 Mbps for (480P, 720P], 4 Mbps for (720P, 1080P], and 8 Mbps for 1080P and above. |
 | videoCodec | ?[CodecMimeType](#enum-codecmimetype) | No | None | **Named parameter.** Encoding format of the output video. Currently, only AVC and HEVC are supported. If the source video encoding format is HEVC, the default value is HEVC; otherwise, the default value is AVC. |
-| videoFrameWidth | ?Int32 | No | None | **Named parameter.** Width of the output video frame, in pixels (px). The lower limit is 240P, and the upper limit is subject to the encoder capability of the device. The default value is the width of the source video frame. |
-| videoFrameHeight | ?Int32 | No | None | **Named parameter.** Height of the output video frame, in pixels (px). The lower limit is 240P, and the upper limit is subject to the encoder capability of the device. The default value is the height of the source video frame. |
+| videoFrameWidth | ?Int32 | No | None | **Named parameter.** Width of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame. |
+| videoFrameHeight | ?Int32 | No | None | **Named parameter.** Height of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame. |
 
 **Example:**
 
@@ -6043,7 +6060,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let obj = AVTranscoderConfig(audioBitrate: Some(0), audioCodec: Some(CodecMimeType.VideoH263), fileFormat: Some(ContainerFormatType.CftMpeg4), videoBitrate: Some(0), videoCodec: Some(CodecMimeType.VideoH263), videoFrameWidth: Some(0), videoFrameHeight: Some(0))
+    let obj = AVTranscoderConfig(audioBitrate: Some(48000), audioCodec: Some(CodecMimeType.AudioAac), fileFormat: Some(ContainerFormatType.CftMpeg4), videoBitrate: Some(1000000), videoCodec: Some(CodecMimeType.VideoAvc), videoFrameWidth: Some(320), videoFrameHeight: Some(240))
     Hilog.info(0, "MediaDemo", "created")
 } catch (e: BusinessException) {
     Hilog.error(0, "MediaDemo", e.message)
