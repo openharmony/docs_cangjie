@@ -2,7 +2,7 @@
 
 > **Note:**
 >
-> This topic describes only module-specific error codes. For details about universal error codes, see the [Universal Error Code Documentation](../../reference/cj-errorcode-universal.md).
+> This topic describes only module-specific error codes. For details about universal error codes, see the [Universal Error Code Documentation](../cj-errorcode-universal.md).
 
 ## 17800002 Incorrect File or Access Mode
 
