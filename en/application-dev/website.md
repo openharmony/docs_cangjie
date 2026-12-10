@@ -824,7 +824,7 @@
                         - [ohos.device_info (Device Information)](reference/BasicServicesKit/cj-apis-device_info.md)
                     - Data File Processing
                         - [kit.BasicServicesKit.agent (Upload/Download)](reference/BasicServicesKit/cj-apis-request-agent.md)
-                        - [ohos.zlib (Zip)](basic-services/zlib/cj-apis-zlib.md)
+                        - [ohos.zlib (Zip)](reference/BasicServicesKit/cj-apis-zlib.md)
                     - Process/Thread Communication
                         - [ohos.common_event_manager (Common Event Module)](reference/BasicServicesKit/cj-apis-common_event_manager.md)
                     - Others
@@ -842,7 +842,7 @@
                     - [Event Error Codes](reference/BasicServicesKit/cj-errorcode-common_event_service.md)
                     - [System Power Management Error Codes](reference/BasicServicesKit/cj-errorcode-power.md)
                     - [Account Management Error Codes](reference/BasicServicesKit/cj-errorcode-basic-account.md)
-                    - [zlib Error Codes](basic-services/zlib/cj-errorcode-zlib.md)
+                    - [zlib Error Codes](reference/BasicServicesKit/cj-errorcode-zlib.md)
                     - [Pasteboard Error Codes](reference/BasicServicesKit/cj-errorcode-pasteboard.md)
             - Notification Kit (User Notification Service)
                 - Cangjie API

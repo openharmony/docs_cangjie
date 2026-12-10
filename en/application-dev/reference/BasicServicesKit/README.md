@@ -6,6 +6,7 @@
         - [ohos.device_info (Device Information)](cj-apis-device_info.md)(Beta Feature)
     - Data File Processing
         - [kit.BasicServicesKit.agent (Upload/Download)](cj-apis-request-agent.md)(Beta Feature)
+        - [ohos.zlib (Zip Compression)](cj-apis-zlib.md)(Beta Feature)
     - Process/Thread Communication
         - [ohos.common_event_manager (Common Event Module)](cj-apis-common_event_manager.md)(Beta Feature)
     - Others
@@ -24,3 +25,4 @@
     - [System Power Management Error Codes](cj-errorcode-power.md)(Beta Feature)
     - [Account Management Error Codes](cj-errorcode-basic-account.md)(Beta Feature)
     - [Pasteboard Error Codes](cj-errorcode-pasteboard.md)(Beta Feature)
+    - [zlib Error Codes](cj-errorcode-zlib.md)(Beta Feature)

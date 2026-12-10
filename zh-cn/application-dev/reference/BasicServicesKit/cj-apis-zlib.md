@@ -19,9 +19,9 @@ import kit.BasicServicesKit.*
 API示例代码使用说明：
 
 - 若示例代码首行有“// index.cj”注释，表示该示例可在仓颉模板工程的“index.cj”文件中编译运行。
-- 若示例需获取[Context](../../reference/AbilityKit/cj-apis-app-ability-ui_ability.md#class-context)应用上下文，需在仓颉模板工程中的“main_ability.cj”文件中进行配置。
+- 若示例需获取[Context](../AbilityKit/cj-apis-app-ability-ui_ability.md#class-context)应用上下文，需在仓颉模板工程中的“main_ability.cj”文件中进行配置。
 
-上述示例工程及配置模板详见[仓颉示例代码说明](../../reference/cj-development-intro.md#仓颉示例代码说明)。
+上述示例工程及配置模板详见[仓颉示例代码说明](../cj-development-intro.md#仓颉示例代码说明)。
 
 ## func compressFile(String, String, Options, AsyncCallback\<Unit>)
 
@@ -46,11 +46,11 @@ public func compressFile(inFile: String, outFile: String, options: Options, call
 | inFile | String | 是 | - | 指定压缩的文件夹路径或者文件路径，路径必须为沙箱路径，沙箱路径可以通过context获取。待压缩的文件夹不可为空，否则使用decompressFile对压缩后的文件解压时会报错。 |
 | outFile | String | 是 | - | 指定的压缩结果的文件路径。路径必须为沙箱路径，沙箱路径可以通过context获取。并发执行多个压缩任务时，各任务的outFile不能相同，否则可能导致压缩失败或输出文件损坏。 |
 | options | [Options](#class-options) | 是 | - | 压缩的配置参数。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取压缩结果之后的回调。成功时返回None，失败时返回具体错误码。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取压缩结果之后的回调。成功时返回None，失败时返回具体错误码。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -107,11 +107,11 @@ public func compressFiles(inFiles: Array<String>, outFile: String, options: Opti
 | inFiles | Array\<String> | 是 | - | 指定压缩的文件夹路径或者文件路径，路径必须为沙箱路径，沙箱路径可以通过context获取。待压缩的文件夹不可为空，否则使用decompressFile对压缩后的文件解压时会报错。 |
 | outFile | String | 是 | - | 指定的压缩结果的文件路径。路径必须为沙箱路径，沙箱路径可以通过context获取。多线程并发执行多个压缩任务时，各任务的outFile不能相同，否则可能导致压缩失败或输出文件损坏。 |
 | options | [Options](#class-options) | 是 | - | 压缩的配置参数。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取压缩结果之后的回调。成功时返回None，失败时返回具体错误码。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取压缩结果之后的回调。成功时返回None，失败时返回具体错误码。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -165,7 +165,7 @@ public func createChecksum(callback: AsyncCallback<Checksum>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[Checksum](#class-checksum)> | 是 | 回调，返回创建的校验对象。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[Checksum](#class-checksum)> | 是 | 回调，返回创建的校验对象。 |
 
 **示例：**
 
@@ -202,7 +202,7 @@ public func createGZip(callback: AsyncCallback<GZip>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[GZip](#class-gzip)> | 是 | 回调，返回创建的GZip对象。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[GZip](#class-gzip)> | 是 | 回调，返回创建的GZip对象。 |
 
 **示例：**
 
@@ -239,7 +239,7 @@ public func createZip(callback: AsyncCallback<Zip>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[Zip](#class-zip)> | 是 | 回调，返回创建的Zip对象实例。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[Zip](#class-zip)> | 是 | 回调，返回创建的Zip对象实例。 |
 
 **示例：**
 
@@ -284,11 +284,11 @@ public func decompressFile(inFile: String, outFile: String, options: Options, ca
 | inFile | String | 是 | - | 指定的待解压缩文件的文件路径，文件后缀需要以.zip结尾。路径必须为沙箱路径，沙箱路径可以通过context获取。如果待解压的.zip文件中包含中文的文件名或目录名，需使用UTF-8进行编码，避免解压时文件名或目录名出现中文乱码。 |
 | outFile | String | 是 | - | 指定的解压后的文件夹路径，文件夹目录路径需要在系统中存在，不存在则会解压失败。路径必须为沙箱路径，沙箱路径可以通过context获取。如果待解压的文件或文件夹在解压后的路径下已经存在，则会直接覆盖同名文件或同名文件夹中的同名文件。多线程同时解压文件时，outFile不能相同，否则会导致解压数据相互覆盖或文件损坏。 |
 | options | [Options](#class-options) | 是 | - | 解压的配置参数。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取解压结果之后的回调。成功时返回None，失败时返回具体错误码。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 异步获取解压结果之后的回调。成功时返回None，失败时返回具体错误码。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -346,11 +346,11 @@ public func decompressFile(inFile: String, outFile: String, callback: AsyncCallb
 | :--- | :--- | :--- | :--- |
 | inFile | String | 是 | 指定的待解压缩文件的文件路径，文件后缀需要以.zip结尾。路径必须为沙箱路径，沙箱路径可以通过context获取。如果待解压的.zip文件中包含中文的文件名或目录名，需使用UTF-8进行编码，避免解压时文件名或目录名出现中文乱码。 |
 | outFile | String | 是 | 指定的解压后的文件夹路径，文件夹目录路径需要在系统中存在，不存在则会解压失败。路径必须为沙箱路径，沙箱路径可以通过context获取。如果待解压的文件或文件夹在解压后的路径下已经存在，则会直接覆盖同名文件或同名文件夹中的同名文件。多线程同时解压文件时，outFile不能相同，否则会导致解压数据相互覆盖或文件损坏。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 异步获取解压结果之后的回调。成功时返回None，失败时返回具体错误码。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 异步获取解压结果之后的回调。成功时返回None，失败时返回具体错误码。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -401,11 +401,11 @@ public func getOriginalSize(compressedFile: String, callback: AsyncCallback<Int6
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | compressedFile | String | 是 | 指定的压缩文件的文件路径，只支持zip格式压缩文件。路径必须为沙箱路径，沙箱路径可以通过context获取。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回压缩文件的原始大小，单位：字节。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回压缩文件的原始大小，单位：字节。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -469,8 +469,8 @@ public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | crc | UInt64 | 是 | CRC-32校验和的初始值。 |
-| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 计算校验和数据缓冲区。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<UInt64> | 是 | 回调，返回更新后的CRC-32校验和。 |
+| buf | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 计算校验和数据缓冲区。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<UInt64> | 是 | 回调，返回更新后的CRC-32校验和。 |
 
 **示例：**
 
@@ -534,11 +534,11 @@ public func gzclose(callback: AsyncCallback<ReturnStatus>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -624,11 +624,11 @@ public func gzdopen(fd: Int32, mode: String, callback: AsyncCallback<Unit>): Uni
 | :--- | :--- | :--- | :--- |
 | fd | Int32 | 是 | 文件描述符。通常情况下，通过系统调用open或其他方法获得。 |
 | mode | String | 是 | 用于指定访问模式。详情与[gzopen](#func-gzopenstring-string-asynccallbackunit)一致。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 回调，无返回结果。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 回调，无返回结果。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -715,7 +715,7 @@ public func gzeof(callback: AsyncCallback<Int32>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，如果在读取时设置了文件的文件结束指示符，则返回1。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，如果在读取时设置了文件的文件结束指示符，则返回1。 |
 
 **示例：**
 
@@ -871,12 +871,12 @@ public func gzgets(buf: ArrayBuffer, callback: AsyncCallback<String>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 存储读取的行数据。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<String> | 是 | 回调，返回以null结尾的字符串。 |
+| buf | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 存储读取的行数据。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<String> | 是 | 回调，返回以null结尾的字符串。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1019,11 +1019,11 @@ public func gzopen(path: String, mode: String, callback: AsyncCallback<Unit>): U
 | :--- | :--- | :--- | :--- |
 | path | String | 是 | 需要打开的文件路径。路径必须为沙箱路径，沙箱路径可以通过context获取。 |
 | mode | String | 是 | 指定文件打开方法。<br>基础模式（必须三选一）：<br>- “r”或“rb”：读取模式，自动检测并解压gzip文件（若非gzip格式则直接读取原始数据）。<br>- “w”或“wb”：写入模式，创建新文件并压缩数据。<br>- “a”或“ab”：追加模式，在现有文件末尾追加新的gzip流（不校验原文件格式）。<br>可选功能参数（可组合使用）：<br>- 压缩级别：0（不压缩）至9（最佳压缩），默认压缩级别为6，需要配合写入模式或者追加模式使用。<br>- 压缩策略：“f”（过滤策略）、“h”（霍夫曼策略）、“R”（游标编码策略）、“F”（固定编码策略），只能选取一种压缩策略。<br>- 透明模式：“T”，写入时不压缩且不生成gzip头（生成普通文件），与压缩策略互斥。<br>- 独占创建：“x”，如果文件存在则打开失败，需要配合写入模式或者追加模式使用。<br>- close-on-exec标志：“e”，设置文件描述符的FD_CLOEXEC属性（依赖系统支持）。<br>模式字符串示例：<br>- “r”：读取模式，读取时以二进制形式读取。<br>- “rb”：读取模式，读取时以二进制形式读取。<br>- “wb6”：写入模式，压缩时以二进制形式写入，压缩级别为6。<br>- “wb9f”：写入模式，压缩时以二进制形式写入，压缩级别为最佳压缩，压缩策略采用过滤策略。<br>- “wbT”：写入模式，不压缩，生成普通文件。<br>- “wbx”：写入模式，压缩时以二进制形式写入，采用独占创建的方式写入文件。<br>- “abx”：追加模式，压缩时以二进制形式追加并写入，采用独占创建的方式写入文件。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 回调，无返回结果。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | 回调，无返回结果。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1106,11 +1106,11 @@ public func gzputs(str: String, callback: AsyncCallback<Int32>): Unit
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | str | String | 是 | 要写入的字符串。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，返回写入的字符数。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，返回写入的字符数。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1208,12 +1208,12 @@ public func gzread(buf: ArrayBuffer, callback: AsyncCallback<Int64>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 用于存储读取结果的目标缓冲区。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回实际读取的未压缩字节数。 |
+| buf | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 用于存储读取结果的目标缓冲区。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回实际读取的未压缩字节数。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1360,13 +1360,13 @@ public func gzwrite(buf: ArrayBuffer, len: Int64, callback: AsyncCallback<Int64>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| buf | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 指向要写入数据的缓冲区。 |
+| buf | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | 指向要写入数据的缓冲区。 |
 | len | Int64 | 是 | 未压缩字节长度，单位：字节。取值范围：[0, min(buf.byteLength, 2147483647))。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回写入的未压缩字节数。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int64> | 是 | 回调，返回写入的未压缩字节数。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1566,14 +1566,14 @@ public func compress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCall
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
-| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
+| dest | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1631,15 +1631,15 @@ public func compress2(dest: ArrayBuffer, source: ArrayBuffer, level: CompressLev
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
-| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
+| dest | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
 | level | [CompressLevel](#enum-compresslevel) | 是 | - | 压缩等级，参考[CompressLevel枚举定义](#enum-compresslevel)。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1700,7 +1700,7 @@ public func compressBound(sourceLen: Int32, callback: AsyncCallback<Int32>): Uni
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | sourceLen | Int32 | 是 | 源数据长度。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，返回压缩大小的上限。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32> | 是 | 回调，返回压缩大小的上限。 |
 
 **示例：**
 
@@ -1754,11 +1754,11 @@ public func deflate(strm: ZStream, flush: CompressFlushMode, callback: AsyncCall
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
 | flush | [CompressFlushMode](#enum-compressflushmode) | 是 | 压缩或解压过程中的数据刷新策略。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1851,11 +1851,11 @@ public func deflateEnd(strm: ZStream, callback: AsyncCallback<ReturnStatus>): Un
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1952,11 +1952,11 @@ public func deflateInit2(strm: ZStream, level: CompressLevel, method: CompressMe
 | windowBits | Int32 | 是 | 内存窗口大小，根据数据格式限制取值范围。取值如下：zlib格式：[1, 15]；gzip格式：(15, +∞)；raw deflate格式：[-15, -1]。 |
 | memLevel | [MemLevel](#enum-memlevel) | 是 | 内存等级，参考[MemLevel枚举定义](#enum-memlevel)。 |
 | strategy | [CompressStrategy](#enum-compressstrategy) | 是 | 压缩策略，参考[CompressStrategy枚举定义](#enum-compressstrategy)。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2018,7 +2018,7 @@ public func getZStream(callback: AsyncCallback<ZStream>): Unit
 
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZStream](#class-zstream)> | 是 | 回调，返回压缩和解压缩数据流管理对象，用于管理压缩和解压缩过程中的数据流。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZStream](#class-zstream)> | 是 | 回调，返回压缩和解压缩数据流管理对象，用于管理压缩和解压缩过程中的数据流。 |
 
 **示例：**
 
@@ -2088,11 +2088,11 @@ public func inflate(strm: ZStream, flush: CompressFlushMode, callback: AsyncCall
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
 | flush | [CompressFlushMode](#enum-compressflushmode) | 是 | 压缩或解压过程中的数据刷新策略。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2223,11 +2223,11 @@ public func inflateEnd(strm: ZStream, callback: AsyncCallback<ReturnStatus>): Un
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2316,7 +2316,7 @@ public func inflateInit(strm: ZStream, callback: AsyncCallback<ReturnStatus>): U
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **示例：**
 
@@ -2370,11 +2370,11 @@ public func inflateInit2(strm: ZStream, windowBits: Int32, callback: AsyncCallba
 | :--- | :--- | :--- | :--- |
 | strm | [ZStream](#class-zstream) | 是 | zlib压缩解压的数据流管理对象。 |
 | windowBits | Int32 | 是 | 内存窗口大小，根据数据格式限制取值范围。取值如下：zlib格式：[1, 15]；gzip格式：(15, +∞)；raw deflate格式：[-15, -1]。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ReturnStatus](#enum-returnstatus)> | 是 | 回调，返回结果状态。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2434,14 +2434,14 @@ public func uncompress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCa
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| dest | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
-| source | [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
-| callback | [AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
+| dest | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 目标缓冲区。 |
+| source | [ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 是 | - | 源数据缓冲区。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[ZipOutputInfo](#class-zipoutputinfo)> | 是 | - | 回调，返回结果状态和目标缓冲区的总大小。 |
 | sourceLen | ?Int64 | 否 | None | **命名参数。** 源数据长度，单位：字节。取值范围：[0, source.byteLength]。未传入时，默认使用source.byteLength。 |
 
 **异常：**
 
-- [BusinessException](../../reference/arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../../reference/cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[zlib子系统错误码](./cj-errorcode-zlib.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2629,7 +2629,7 @@ public mut prop nextIn: ?ArrayBuffer
 
 **功能：** 需要压缩的输入字节。
 
-**类型：** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
+**类型：** ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **读写能力：** 可读可写
 
@@ -2645,7 +2645,7 @@ public mut prop nextOut: ?ArrayBuffer
 
 **功能：** 压缩后的输出字节。
 
-**类型：** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
+**类型：** ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **读写能力：** 可读可写
 
@@ -2710,10 +2710,10 @@ public init(
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| nextIn | ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 需要压缩的输入字节。 |
+| nextIn | ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 需要压缩的输入字节。 |
 | availableIn | ?UInt32 | 否 | None | **命名参数。** nextIn可用的字节数。 |
 | totalIn | ?UInt64 | 否 | None | **命名参数。** 到目前为止读取的输入字节总数。 |
-| nextOut | ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 压缩后的输出字节。 |
+| nextOut | ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer) | 否 | None | **命名参数。** 压缩后的输出字节。 |
 | availableOut | ?UInt32 | 否 | None | **命名参数。** nextOut的剩余可用字节数。 |
 | totalOut | ?UInt64 | 否 | None | **命名参数。** 到目前为止输出的字节总数。 |
 | dataType | ?Int32 | 否 | None | **命名参数。** 关于数据类型的最佳猜测：deflate的二进制或文本，或inflate的解码状态。 |

@@ -4,4 +4,3 @@
 - [进程线程通信](common-event/README_zh.md)（Beta特性）
 - [剪贴板](pasteboard/README_zh.md)（Beta特性）
 - [上传下载](request/README_zh.md)（Beta特性）
-- [Zip压缩](zlib/README_zh.md)（Beta特性）

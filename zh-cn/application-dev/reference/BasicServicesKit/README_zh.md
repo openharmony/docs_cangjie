@@ -6,6 +6,7 @@
         - [ohos.device_info（设备信息）](cj-apis-device_info.md)（Beta特性）
     - 数据文件处理
         - [ohos.request（上传下载）](cj-apis-request-agent.md)（Beta特性）
+        - [ohos.zlib（Zip压缩）](cj-apis-zlib.md)（Beta特性）
     - 进程线程通信
         - [ohos.common_event_manager（公共事件模块）](cj-apis-common_event_manager.md)（Beta特性）
     - 其他
@@ -24,4 +25,5 @@
     - [系统电源管理错误码](cj-errorcode-power.md)（Beta特性）
     - [账号管理错误码](cj-errorcode-basic-account.md)（Beta特性）
     - [设置数据项错误码](cj-errorcode-settings.md)（Beta特性）
+    - [zlib错误码](cj-errorcode-zlib.md)（Beta特性）
     - [剪贴板错误码](cj-errorcode-pasteboard.md)（Beta特性）

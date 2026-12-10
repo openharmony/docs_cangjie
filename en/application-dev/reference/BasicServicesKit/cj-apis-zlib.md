@@ -19,9 +19,9 @@ import kit.BasicServicesKit.*
 API sample code usage instructions:
 
 - If the sample code's first line contains a "// index.cj" comment, it indicates the sample can be compiled and run in the "index.cj" file of the Cangjie template project.
-- If the sample requires obtaining the [Context](../../reference/AbilityKit/cj-apis-app-ability-ui_ability.md#class-context) application context, it needs to be configured in the "main_ability.cj" file of the Cangjie template project.
+- If the sample requires obtaining the [Context](../AbilityKit/cj-apis-app-ability-ui_ability.md#class-context) application context, it needs to be configured in the "main_ability.cj" file of the Cangjie template project.
 
-For details about the sample project and configuration template mentioned above, refer to [Cangjie Sample Code Notes](../../reference/cj-development-intro.md#cangjie-sample-code-notes).
+For details about the sample project and configuration template mentioned above, refer to [Cangjie Sample Code Notes](../cj-development-intro.md#cangjie-sample-code-notes).
 
 ## func compressFile(String, String, Options, AsyncCallback\<Unit>)
 
@@ -46,11 +46,11 @@ public func compressFile(inFile: String, outFile: String, options: Options, call
 |inFile|String|Yes|-|Path of the folder or file to compress. The path must be an application sandbox path, which can be obtained from the context. The folder to compress cannot be empty. Otherwise, an error will be reported when decompressFile is used to decompress the folder.|
 |outFile|String|Yes|-|Path of the compressed file. The path must be an application sandbox path, which can be obtained from the context. When multiple tasks compress files at the same time, the values of **outFile** must be different. Otherwise, the compression may fail or the output file may be damaged.|
 |options|[Options](#class-options)|Yes|-|Compression parameters.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the compression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the compression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -107,11 +107,11 @@ public func compressFiles(inFiles: Array<String>, outFile: String, options: Opti
 |inFiles|Array\<String>|Yes|-|Paths of the folders or files to compress. The paths must be application sandbox paths, which can be obtained from the context. The folder to compress cannot be empty. Otherwise, an error will be reported when decompressFile is used to decompress the folder.|
 |outFile|String|Yes|-|Path of the compressed file. The path must be an application sandbox path, which can be obtained from the context. When multiple threads compress files at the same time, the values of **outFile** must be different. Otherwise, the compression may fail or the output file may be damaged.|
 |options|[Options](#class-options)|Yes|-|Compression parameters.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the compression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the compression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -165,7 +165,7 @@ public func createChecksum(callback: AsyncCallback<Checksum>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[Checksum](#class-checksum)>|Yes|Callback used to return the created checksum object.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[Checksum](#class-checksum)>|Yes|Callback used to return the created checksum object.|
 
 **Example:**
 
@@ -202,7 +202,7 @@ public func createGZip(callback: AsyncCallback<GZip>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[GZip](#class-gzip)>|Yes|Callback used to return the created **GZip** object.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[GZip](#class-gzip)>|Yes|Callback used to return the created **GZip** object.|
 
 **Example:**
 
@@ -239,7 +239,7 @@ public func createZip(callback: AsyncCallback<Zip>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[Zip](#class-zip)>|Yes|Callback used to return the created **Zip** instance.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[Zip](#class-zip)>|Yes|Callback used to return the created **Zip** instance.|
 
 **Example:**
 
@@ -284,11 +284,11 @@ public func decompressFile(inFile: String, outFile: String, options: Options, ca
 |inFile|String|Yes|-|Path of the file to decompress. The file name extension must be .zip. The path must be an application sandbox path, which can be obtained from the context. If the .zip file to be decompressed contains Chinese file names or folder names, use UTF-8 to encode them. Otherwise, garbled characters may be displayed after decompression.|
 |outFile|String|Yes|-|Path of the decompressed folder. The path must exist in the system. Otherwise, the decompression fails. The path must be an application sandbox path, which can be obtained from the context. If a file or folder with the same name already exists in the path, they will be overwritten. When multiple threads decompress files at the same time, the values of **outFile** must be different. Otherwise, the decompressed data may overwrite each other or the file may be damaged.|
 |options|[Options](#class-options)|Yes|-|Decompression parameters.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the decompression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the decompression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -346,11 +346,11 @@ public func decompressFile(inFile: String, outFile: String, callback: AsyncCallb
 |:---|:---|:---|:---|
 |inFile|String|Yes|-|Path of the file to decompress. The file name extension must be .zip. The path must be an application sandbox path, which can be obtained from the context. If the .zip file to be decompressed contains Chinese file names or folder names, use UTF-8 to encode them. Otherwise, garbled characters may be displayed after decompression.|
 |outFile|String|Yes|-|Path of the decompressed folder. The path must exist in the system. Otherwise, the decompression fails. The path must be an application sandbox path, which can be obtained from the context. If a file or folder with the same name already exists in the path, they will be overwritten. When multiple threads decompress files at the same time, the values of **outFile** must be different. Otherwise, the decompressed data may overwrite each other or the file may be damaged.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the decompression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|-|Callback used to return the decompression result. If the operation is successful, **None** is returned; otherwise, a specific error code is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -401,11 +401,11 @@ public func getOriginalSize(compressedFile: String, callback: AsyncCallback<Int6
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |compressedFile|String|Yes|Specifies the path of the compressed file. Only .zip files are supported. The path must be an application sandbox path, which can be obtained from the context.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the original size of the compressed file, in bytes.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the original size of the compressed file, in bytes.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -469,8 +469,8 @@ public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |crc|UInt64|Yes|Initial value of the CRC-32 checksum.|
-|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer for calculating the checksum.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<UInt64>|Yes|Callback used to return the updated CRC-32 checksum.|
+|buf|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer for calculating the checksum.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<UInt64>|Yes|Callback used to return the updated CRC-32 checksum.|
 
 **Example:**
 
@@ -534,11 +534,11 @@ public func gzclose(callback: AsyncCallback<ReturnStatus>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -624,11 +624,11 @@ public func gzdopen(fd: Int32, mode: String, callback: AsyncCallback<Unit>): Uni
 |:---|:---|:---|:---|
 |fd|Int32|Yes|File descriptor. Generally, the value is obtained by calling the **open** method or other methods.|
 |mode|String|Yes|Specifies the access mode. For details, see the description of [gzopen](#func-gzopenstring-string-asynccallbackunit).|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|Callback used to return the result. No value is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|Callback used to return the result. No value is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -715,7 +715,7 @@ public func gzeof(callback: AsyncCallback<Int32>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the result. If the end-of-file indicator is set while reading, **1** is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the result. If the end-of-file indicator is set while reading, **1** is returned.|
 
 **Example:**
 
@@ -871,12 +871,12 @@ public func gzgets(buf: ArrayBuffer, callback: AsyncCallback<String>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Stores the read row data.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<String>|Yes|Callback used to return a null-terminated string.|
+|buf|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Stores the read row data.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<String>|Yes|Callback used to return a null-terminated string.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1019,11 +1019,11 @@ public func gzopen(path: String, mode: String, callback: AsyncCallback<Unit>): U
 |:---|:---|:---|:---|
 |path|String|Yes|Path of the file to open. The path must be an application sandbox path, which can be obtained from the context.|
 |mode|String|Yes|Specifies a mode for opening a file.<br>Basic modes (one of the following must be selected):<br>- **"r"** or **"rb"**: read mode. The system automatically detects and decompresses the gzip file. If the file is not in gzip format, the original data is directly read.<br>- **"w"** or **"wb"**: write mode. The system creates a new file and compresses data.<br>- **"a"** or **"ab"**: append mode. The system appends a new gzip stream to the end of the existing file without verifying the format of the original file.<br>Optional function parameters (can be used together):<br>- Compression level: **0** (no compression) to **9** (maximum compression). The default compression level is **6**. This parameter must be used together with the write or append mode.<br>- Compression strategy: **"f"** (filtering strategy), **"h"** (Huffman coding strategy), **"R"** (RLE compression strategy), or **"F"** (fixed encoding strategy). You can only select one of the strategies.<br>- Transparent mode: **"T"**. In this mode, data is not compressed and no gzip header is generated during writing (a common file is generated). This parameter is mutually exclusive with the compression strategy parameter.<br>- Exclusive creation: **"x"**. The file fails to be opened if it already exists. This parameter must be used together with the write or append mode.<br>- Close-on-exec flag: **"e"**. This parameter is used to set the **FD_CLOEXEC** property of the file descriptor (system-dependent).<br>Examples:<br>- **"r"**: read mode. Data is read in binary format.<br>- **"rb"**: read mode. Data is read in binary format.<br>- **"wb6"**: write mode. Data is written in binary format with the compression level of 6.<br>- **"wb9f"**: write mode. Data is written in binary format with the maximum compression level and filtering strategy.<br>- **"wbT"**: write mode. Data is not compressed and a common file is generated.<br>- **"wbx"**: write mode. Data is written to the exclusively created file in binary format.<br>- **"abx"**: append mode. Data is appended and written to the exclusively created file in binary format.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|Callback used to return the result. No value is returned.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Unit>|Yes|Callback used to return the result. No value is returned.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1106,11 +1106,11 @@ public func gzputs(str: String, callback: AsyncCallback<Int32>): Unit
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |str|String|Yes|String to write.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the number of characters written.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the number of characters written.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1208,12 +1208,12 @@ public func gzread(buf: ArrayBuffer, callback: AsyncCallback<Int64>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Target buffer for storing the read result.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes actually read.|
+|buf|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Target buffer for storing the read result.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes actually read.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1360,13 +1360,13 @@ public func gzwrite(buf: ArrayBuffer, len: Int64, callback: AsyncCallback<Int64>
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|buf|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer pointed by an object to be written.|
+|buf|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|Data buffer pointed by an object to be written.|
 |len|Int64|Yes|Length of uncompressed bytes, in bytes. Value range: [0, min(buf.byteLength, 2147483647)).|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes written.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int64>|Yes|Callback used to return the number of uncompressed bytes written.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1622,7 +1622,7 @@ public mut prop nextIn: ?ArrayBuffer
 
 **Function:** Input bytes to be compressed.
 
-**Type:** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
+**Type:** ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **Read/Write Permission:** Readable and writable
 
@@ -1638,7 +1638,7 @@ public mut prop nextOut: ?ArrayBuffer
 
 **Function:** Output bytes after compression.
 
-**Type:** ?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)
+**Type:** ?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)
 
 **Read/Write Permission:** Readable and writable
 
@@ -1703,10 +1703,10 @@ public init(
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|nextIn|?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Input bytes to be compressed.|
+|nextIn|?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Input bytes to be compressed.|
 |availableIn|?UInt32|No|None|**Named parameter.** Number of bytes available for **nextIn**.|
 |totalIn|?UInt64|No|None|**Named parameter.** Total number of input bytes read so far.|
-|nextOut|?[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Output bytes after compression.|
+|nextOut|?[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|No|None|**Named parameter.** Output bytes after compression.|
 |availableOut|?UInt32|No|None|**Named parameter.** Number of remaining bytes available for **nextOut**.|
 |totalOut|?UInt64|No|None|**Named parameter.** Total number of output bytes.|
 |dataType|?Int32|No|None|**Named parameter.** Binary or text of **deflate**, or decoding state of **inflate**.|
@@ -1740,14 +1740,14 @@ public func compress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCall
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
-|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
+|dest|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1805,15 +1805,15 @@ public func compress2(dest: ArrayBuffer, source: ArrayBuffer, level: CompressLev
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
-|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
+|dest|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
 |level|[CompressLevel](#enum-compresslevel)|Yes|-|Compression level. For details, see the [CompressLevel](#enum-compresslevel) enumeration definition.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -1874,7 +1874,7 @@ public func compressBound(sourceLen: Int32, callback: AsyncCallback<Int32>): Uni
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |sourceLen|Int32|Yes|Length of the source data.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the maximum size of the compressed data.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|Callback used to return the maximum size of the compressed data.|
 
 **Example:**
 
@@ -1928,11 +1928,11 @@ public func deflate(strm: ZStream, flush: CompressFlushMode, callback: AsyncCall
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
 |flush|[CompressFlushMode](#enum-compressflushmode)|Yes|Data flush mode during compression or decompression.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2025,11 +2025,11 @@ public func deflateEnd(strm: ZStream, callback: AsyncCallback<ReturnStatus>): Un
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2126,11 +2126,11 @@ public func deflateInit2(strm: ZStream, level: CompressLevel, method: CompressMe
 |windowBits|Int32|Yes|Memory window size. The value is restricted in certain range based on the data formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1]|
 |memLevel|[MemLevel](#enum-memlevel)|Yes|Memory level. For details, see the [MemLevel](#enum-memlevel) enumeration definition.|
 |strategy|[CompressStrategy](#enum-compressstrategy)|Yes|Compression strategy. For details, see the [CompressStrategy](#enum-compressstrategy) enumeration definition.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2192,7 +2192,7 @@ public func getZStream(callback: AsyncCallback<ZStream>): Unit
 
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZStream](#class-zstream)>|Yes|Callback used to return the **ZStream** object, which manages the data streams during compression and decompression.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZStream](#class-zstream)>|Yes|Callback used to return the **ZStream** object, which manages the data streams during compression and decompression.|
 
 **Example:**
 
@@ -2262,11 +2262,11 @@ public func inflate(strm: ZStream, flush: CompressFlushMode, callback: AsyncCall
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
 |flush|[CompressFlushMode](#enum-compressflushmode)|Yes|Data flush mode during compression or decompression.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2397,11 +2397,11 @@ public func inflateEnd(strm: ZStream, callback: AsyncCallback<ReturnStatus>): Un
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2490,7 +2490,7 @@ public func inflateInit(strm: ZStream, callback: AsyncCallback<ReturnStatus>): U
 |Parameter|Type|Required|Description|
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Example:**
 
@@ -2544,11 +2544,11 @@ public func inflateInit2(strm: ZStream, windowBits: Int32, callback: AsyncCallba
 |:---|:---|:---|:---|
 |strm|[ZStream](#class-zstream)|Yes|Data stream management object for zlib compression and decompression.|
 |windowBits|Int32|Yes|Memory window size. The value is restricted in certain range based on the data formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1]|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ReturnStatus](#enum-returnstatus)>|Yes|Callback used to return the result status.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
@@ -2608,14 +2608,14 @@ public func uncompress(dest: ArrayBuffer, source: ArrayBuffer, callback: AsyncCa
 
 |Parameter|Type|Required|Default|Description|
 |:---|:---|:---|:---|:---|
-|dest|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
-|source|[ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
-|callback|[AsyncCallback](../../reference/arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
+|dest|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Destination buffer.|
+|source|[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)|Yes|-|Source buffer.|
+|callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<[ZipOutputInfo](#class-zipoutputinfo)>|Yes|-|Callback used to return the result status and the total size of the destination buffer.|
 |sourceLen|?Int64|No|None|**Named parameter.** Length of the source data, in bytes. Value range: [0, source.byteLength]. If this parameter is not specified, source.byteLength is used by default.|
 
 **Error Codes:**
 
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../../reference/cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
+- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [zlib Error Codes](./cj-errorcode-zlib.md).
 
   | Error Code ID| Error Message |
   | :--- | :--- |
