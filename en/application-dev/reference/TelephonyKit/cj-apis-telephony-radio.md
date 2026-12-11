@@ -308,19 +308,7 @@ public func getRadioTechSync(slotId: Int32): NetworkRadioTech
 | :--- | :--- |
 | [NetworkRadioTech](#class-networkradiotech) | Returns the currently connected CS domain and PS domain technologies. The CS domain is the circuit switched domain, and the PS domain is the packet switched domain. |
 
-In the current version, an invalid slot ID or a failed radio technology query returns an object with both csRadioTech and psRadioTech set to RadioTechnologyUnknown, rather than reporting these query failures through a business exception. This value can also indicate an unknown technology and does not identify a specific error. The exception table below retains the error codes specified by the API declaration.
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Telephony Subsystem Error Codes](./cj-errorcode-telephony.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 201 | Permission denied. |
-  | 8300001 | Invalid parameter value. |
-  | 8300002 | Operation failed. Cannot connect to service. |
-  | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+In the current version, an invalid slot ID or a failed radio technology query returns an object with both csRadioTech and psRadioTech set to RadioTechnologyUnknown, rather than reporting these query failures through a business exception. This value can also indicate an unknown technology and does not identify a specific error.
 
 **Example:**
 

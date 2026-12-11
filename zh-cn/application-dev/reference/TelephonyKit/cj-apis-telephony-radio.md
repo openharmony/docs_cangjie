@@ -308,19 +308,7 @@ public func getRadioTechSync(slotId: Int32): NetworkRadioTech
 | :--- | :--- |
 | [NetworkRadioTech](#class-networkradiotech) | 返回当前接入的CS域和PS域技术。CS域为电路交换域，PS为分组交换域。 |
 
-当前版本中，卡槽ID无效或无线接入技术查询失败时，返回对象的csRadioTech和psRadioTech均为RadioTechnologyUnknown，而不是通过业务异常报告这些查询失败。该值也可能表示当前技术未知，不能据此判断具体错误原因。以下异常表保留接口声明的错误码约定。
-
-**异常：**
-
-- BusinessException：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[电话子系统错误码](./cj-errorcode-telephony.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 201 | Permission denied. |
-  | 8300001 | Invalid parameter value. |
-  | 8300002 | Operation failed. Cannot connect to service. |
-  | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+当前版本中，卡槽ID无效或无线接入技术查询失败时，返回对象的csRadioTech和psRadioTech均为RadioTechnologyUnknown，而不是通过业务异常报告这些查询失败。该值也可能表示当前技术未知，不能据此判断具体错误原因。
 
 **示例：**
 
