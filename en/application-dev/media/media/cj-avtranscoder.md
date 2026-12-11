@@ -28,7 +28,7 @@ For detailed API documentation, refer to [AVTranscoder API Reference](../../refe
 
    > **Note:**
    >
-   > - Currently, the output container format supports only MP4, video encoding supports AVC and HEVC, and audio encoding supports AAC.
+   > - Currently, the output container format supports MP4 (video transcoding) and M4A (audio-only transcoding), video encoding supports AVC and HEVC, and audio encoding supports AAC.
    >
    > - The output file must be created and kept open before prepare() is called. The file descriptor can be closed only after transcoding is complete.
 

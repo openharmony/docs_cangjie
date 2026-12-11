@@ -328,7 +328,7 @@ createSoundPool(3, rendererInfo, callback)
 public class AVDataSrcDescriptor {
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 }
 ```
@@ -342,12 +342,12 @@ public class AVDataSrcDescriptor {
 ### prop callback
 
 ```cangjie
-public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
 ```
 
 **功能：** 用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。
 
-**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>
+**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>
 
 **读写能力：** 可读写
 
@@ -371,12 +371,12 @@ public mut prop fileSize: Int64
 
 **起始版本：** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<Array\<UInt8>, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<ArrayBuffer, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 ```
 
@@ -391,7 +391,7 @@ public init(
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |fileSize|Int64|是|-|待播放文件大小（字节），-1代表大小未知。如果fileSize设置为-1，播放模式类似于直播，不能进行seek及setSpeed操作，不能设置loop属性，因此不能重新播放。|
-|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
+|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
 
 **示例：**
 
@@ -401,13 +401,14 @@ public init(
 // index.cj
 
 import kit.MediaKit.AVDataSrcDescriptor
+import kit.CangjieKit.ArrayBuffer
 import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
 
-class DataSourceCallback <: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> {
+class DataSourceCallback <: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> {
     public init() {}
-    public open func invoke(err: ?BusinessException, buffer: Array<UInt8>, length: UInt32, pos: Int64): Int32 {
+    public open func invoke(err: ?BusinessException, buffer: ArrayBuffer, length: UInt32, pos: Int64): Int32 {
         if (let Some(e) <- err) {
             Hilog.error(0, "MediaDemo", e.message)
             return -2
@@ -1030,8 +1031,8 @@ public mut prop videoWidth: ?String
 public class AVMetadataExtractor {}
 ```
 
-**功能：** 元数据获取类，用于从媒体资源中获取元数据、缩略图。在调用AVMetadataExtractor的方法前，需要先通过createAVMetadataExtractor()构建一个AVMetadataExtractor实例。
-获取音频或视频元数据、视频缩略图的demo可参考：[使用AVMetadataExtractor提取音视频元数据信息](../../media/media/cj-avmetadataextractor.md)。
+**功能：** 元数据获取类，用于从媒体资源中获取元数据。在调用AVMetadataExtractor的方法前，需要先通过createAVMetadataExtractor()构建一个AVMetadataExtractor实例。
+获取音频或视频元数据的demo可参考：[使用AVMetadataExtractor提取音视频元数据信息](../../media/media/cj-avmetadataextractor.md)。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVMetadataExtractor
 
@@ -1043,7 +1044,7 @@ public class AVMetadataExtractor {}
 public mut prop fdSrc: ?AVFileDescriptor
 ```
 
-**功能：** 媒体文件描述，通过该属性设置数据源。在获取元数据之前，必须设置数据源属性，只能设置fdSrc和dataSrc的其中一个。 使用示例： 假设一个连续存储的媒体文件，地址偏移：0，字节长度：100。其文件描述为AVFileDescriptor { fd = 资源句柄; offset = 0; length = 100; }。 将资源句柄（fd）传递给AVMetadataExtractor实例之后，不允许通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer/[AVMetadataExtractor](#class-avmetadataextractor)/[AVImageGenerator](#class-avimagegenerator)/[AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致音视频元数据获取异常。
+**功能：** 媒体文件描述，通过该属性设置数据源。在获取元数据之前，必须设置数据源属性。 使用示例： 假设一个连续存储的媒体文件，地址偏移：0，字节长度：100。其文件描述为AVFileDescriptor { fd = 资源句柄; offset = 0; length = 100; }。 将资源句柄（fd）传递给AVMetadataExtractor实例之后，不允许通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer/[AVMetadataExtractor](#class-avmetadataextractor)/[AVImageGenerator](#class-avimagegenerator)/[AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致音视频元数据获取异常。
 
 **类型：** ?[AVFileDescriptor](#class-avfiledescriptor)
 
@@ -5220,7 +5221,7 @@ public class AVTranscoder {}
 ```
 
 **功能：** 视频转码管理接口，用于视频转码。在调用AVTranscoder的方法前，需要先通过createAVTranscoder()构建一个AVTranscoder实例。
-视频转码demo可参考：视频转码开发指导。
+视频转码开发指导可参考：[使用AVTranscoder转码音视频](../../media/media/cj-avtranscoder.md)。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5242,6 +5243,14 @@ public mut prop fdDst: Int32
 
 **起始版本：** 26.1.0
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Media错误码](./cj-errorcode-multimedia-media.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :---- |
+  | 5400102 | Operation not allowed. |
+
 ### prop fdSrc
 
 ```cangjie
@@ -5257,6 +5266,14 @@ public mut prop fdSrc: AVFileDescriptor
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
 **起始版本：** 26.1.0
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Media错误码](./cj-errorcode-multimedia-media.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :---- |
+  | 5400102 | Operation not allowed. |
 
 ### func cancel(AsyncCallback\<Unit>)
 
@@ -5356,7 +5373,7 @@ createAVTranscoder { _, instance =>
 public func offError(callback!: ?Callback0Argument = None): Unit
 ```
 
-**功能：** 取消监听播放的错误事件。
+**功能：** 取消监听转码的错误事件。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5366,7 +5383,7 @@ public func offError(callback!: ?Callback0Argument = None): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|?[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|否|None|**命名参数。** 错误事件回调方法，使用播放器的过程中发生错误，会提供错误码ID和错误信息。如果填写该参数，仅取消注册此回调方法，否则取消注册error事件的所有回调方法。|
+|callback|?[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|否|None|**命名参数。** 错误事件回调方法，转码过程中发生错误，会提供错误码ID和错误信息。如果填写该参数，仅取消注册此回调方法，否则取消注册error事件的所有回调方法。|
 
 **示例：**
 
@@ -5426,7 +5443,7 @@ createAVTranscoder { _, instance =>
 public func onComplete(callback: Callback0Argument): Unit
 ```
 
-**功能：** 注册转码完成事件，并通过注册的回调方法通知开发者。开发者只能注册一个完成事件的回调方法，当开发者重复注册时，以最后一次注册的回调接口为准。
+**功能：** 注册转码完成事件，并通过注册的回调方法通知开发者。开发者只能注册一个完成事件的回调方法，当开发者重复注册同一回调时，重复注册将被忽略；注册不同的回调时，以最后一次注册的回调接口为准。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5483,7 +5500,7 @@ public func onError(callback: Callback0Argument): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|是|-|错误事件回调方法，使用播放器的过程中发生错误，会提供错误码ID和错误信息。|
+|callback|[Callback0Argument](../arkinterop/cj-api-callback_invoke.md#class-callback0argument)|是|-|错误事件回调方法，转码过程中发生错误，会提供错误码ID和错误信息。|
 
 **异常：**
 
@@ -5534,7 +5551,7 @@ createAVTranscoder { _, instance =>
 public func onProgressUpdate(callback: Callback1Argument<Int32>): Unit
 ```
 
-**功能：** 注册转码进度更新事件，并通过注册的回调方法通知开发者。开发者只能注册一个进度更新事件的回调方法，当开发者重复注册时，以最后一次注册的回调接口为准。
+**功能：** 注册转码进度更新事件，并通过注册的回调方法通知开发者。开发者只能注册一个进度更新事件的回调方法，当开发者重复注册同一回调时，重复注册将被忽略；注册不同的回调时，以最后一次注册的回调接口为准。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVTranscoder
 
@@ -5918,7 +5935,7 @@ public mut prop audioCodec: ?CodecMimeType
 public mut prop fileFormat: ContainerFormatType
 ```
 
-**功能：** 输出视频文件的封装格式，当前视频文件仅支持MP4。
+**功能：** 输出视频文件的封装格式，当前支持MP4（视频转码）与M4A（纯音频转码）。
 
 **类型：** [ContainerFormatType](#enum-containerformattype)
 
@@ -5966,7 +5983,7 @@ public mut prop videoCodec: ?CodecMimeType
 public mut prop videoFrameHeight: ?Int32
 ```
 
-**功能：** 输出视频帧的高，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的高。
+**功能：** 输出视频帧的高，单位为像素（px），下限为240，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。
 
 **类型：** ?Int32
 
@@ -5982,7 +5999,7 @@ public mut prop videoFrameHeight: ?Int32
 public mut prop videoFrameWidth: ?Int32
 ```
 
-**功能：** 输出视频帧的宽，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的宽。
+**功能：** 输出视频帧的宽，单位为像素（px），下限为240，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。
 
 **类型：** ?Int32
 
@@ -6018,11 +6035,11 @@ public init(
 |:---|:---|:---|:---|:---|
 |audioBitrate|?Int32|否|None|**命名参数。** 输出音频的码率，单位为比特率（bps），支持范围[1, 500000]。默认设置为48Kbps。|
 |audioCodec|?[CodecMimeType](#enum-codecmimetype)|否|None|**命名参数。** 输出音频的编码格式，当前仅支持AAC。默认设置为AAC。|
-|fileFormat|?[ContainerFormatType](#enum-containerformattype)|是|-|**命名参数。** 输出视频文件的封装格式，当前视频文件仅支持MP4。|
+|fileFormat|?[ContainerFormatType](#enum-containerformattype)|是|-|**命名参数。** 输出视频文件的封装格式，当前支持MP4（视频转码）与M4A（纯音频转码）。|
 |videoBitrate|?Int32|否|None|**命名参数。** 输出视频的码率，单位为比特率（bps）。默认码率按输出视频的分辨率设置，[240p, 480P]默认码率值为1Mbps，(480P, 720P]默认码率值为2Mbps，(720P, 1080P]默认码率值为4Mbps，1080P及以上默认值为8Mbps。|
 |videoCodec|?[CodecMimeType](#enum-codecmimetype)|否|None|**命名参数。** 输出视频的编码格式，当前仅支持AVC和HEVC。若源视频编码格式为HEVC，则默认设置为HEVC，否则默认设置为AVC。|
-|videoFrameWidth|?Int32|否|None|**命名参数。** 输出视频帧的宽，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的宽。|
-|videoFrameHeight|?Int32|否|None|**命名参数。** 输出视频帧的高，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的高。|
+|videoFrameWidth|?Int32|否|None|**命名参数。** 输出视频帧的宽，单位为像素（px），下限为240，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。|
+|videoFrameHeight|?Int32|否|None|**命名参数。** 输出视频帧的高，单位为像素（px），下限为240，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。|
 
 **示例：**
 
@@ -6038,7 +6055,7 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 try {
-    let obj = AVTranscoderConfig(audioBitrate: Some(0), audioCodec: Some(CodecMimeType.VideoH263), fileFormat: Some(ContainerFormatType.CftMpeg4), videoBitrate: Some(0), videoCodec: Some(CodecMimeType.VideoH263), videoFrameWidth: Some(0), videoFrameHeight: Some(0))
+    let obj = AVTranscoderConfig(audioBitrate: Some(48000), audioCodec: Some(CodecMimeType.AudioAac), fileFormat: Some(ContainerFormatType.CftMpeg4), videoBitrate: Some(1000000), videoCodec: Some(CodecMimeType.VideoAvc), videoFrameWidth: Some(320), videoFrameHeight: Some(240))
     Hilog.info(0, "MediaDemo", "created")
 } catch (e: BusinessException) {
     Hilog.error(0, "MediaDemo", e.message)
@@ -11139,8 +11156,8 @@ public operator func !=(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a != b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11180,8 +11197,8 @@ public operator func ==(other: ValueType): Bool
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let a = ValueType.INT
-let b = ValueType.INT64
+let a = ValueType.INT(12)
+let b = ValueType.INT64(12)
 let result = a == b
 Hilog.info(0, "MediaDemo", "${result}")
 
@@ -11231,7 +11248,7 @@ public func toString(): String
 import kit.MediaKit.ValueType
 import kit.PerformanceAnalysisKit.Hilog
 
-let value = ValueType.INT
+let value = ValueType.INT(12)
 Hilog.info(0, "MediaDemo", value.toString())
 
 ```
