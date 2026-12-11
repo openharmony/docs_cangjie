@@ -170,6 +170,14 @@ public static func getCallState(): CallState
 |:----|:----|
 | [CallState](#enum-callstate) | Returns the obtained call status. |
 
+**Exceptions:**
+
+- BusinessException. For details, see [Telephony Error Codes](./cj-errorcode-telephony.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 8300001 | Parameter error. |
+
 **Example:**
 
 <!-- compile -->
